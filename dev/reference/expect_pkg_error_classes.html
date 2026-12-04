@@ -9,7 +9,7 @@ test that those errors are generated as expected."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9003</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,6 +71,12 @@ most.</p></dd>
     <p>The classes of the error invisibly on success or the error on
 failure. Unlike most testthat expectations, this expectation cannot be
 usefully chained.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>If <code>package</code> is not <code>"stbl"</code>, any <code>stbl</code> classes left on the error
+(for example, by <code><a href="replace_stbl_error.html">replace_stbl_error()</a></code>, which only removes the <code>stbl</code>
+classes it replaces) are ignored.</p>
     </div>
 
     <div class="section level2">

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9003</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>New <code><a href="../reference/reconcile.html">reconcile()</a></code> returns the narrowest common representation of equivalent values, or errors if they are not equivalent (<a href="https://github.com/wranglezone/stbl/issues/408" class="external-link">#408</a>).</li>
+<ul><li>New <code><a href="../reference/compile_pkg_error_classes.html">compile_pkg_error_classes()</a></code> builds an error class chain for a package. Use it for the new <code>new_error_class</code> argument of <code><a href="../reference/replace_stbl_error.html">replace_stbl_error()</a></code> to create errors that are compatible with <code><a href="../reference/expect_pkg_error_classes.html">expect_pkg_error_classes()</a></code>. <code><a href="../reference/replace_stbl_error.html">replace_stbl_error()</a></code> keeps the original <a href="https://stbl.wrangle.zone/">stbl</a> classes on the new error (so calls can be chained), and <code><a href="../reference/expect_pkg_error_classes.html">expect_pkg_error_classes()</a></code> ignores <a href="https://stbl.wrangle.zone/">stbl</a> classes when testing errors from other packages. The <code>subclass</code> argument of <code><a href="../reference/ignore_stbl_error.html">ignore_stbl_error()</a></code> and <code><a href="../reference/replace_stbl_error.html">replace_stbl_error()</a></code> is soft-deprecated in favor of <code>stbl_error_subclass</code>, and <code>additional_class</code> in <code><a href="../reference/replace_stbl_error.html">replace_stbl_error()</a></code> in favor of <code>new_error_class</code> (<a href="https://github.com/wranglezone/stbl/issues/430" class="external-link">#430</a>).</li>
+<li>New <code><a href="../reference/reconcile.html">reconcile()</a></code> returns the narrowest common representation of equivalent values, or errors if they are not equivalent (<a href="https://github.com/wranglezone/stbl/issues/408" class="external-link">#408</a>).</li>
 <li>
 <code><a href="../reference/reconcile.html">reconcile()</a></code> and <code><a href="../reference/stabilize_all_of.html">stabilize_all_of()</a></code> now do their comparisons in C, which is faster for large inputs: in benchmarks on 1e6-element vectors, comparing integer and double vectors was about 9x faster, and comparing nested lists of 1e4 elements was about 150x faster. Comparisons that are dominated by converting between character and numeric values are not noticeably faster. <code>stbl_reconcile()</code> is also registered as a C callable in the public C API (<a href="https://github.com/wranglezone/stbl/issues/414" class="external-link">#414</a>).</li>
 <li>

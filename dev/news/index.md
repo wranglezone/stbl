@@ -36,6 +36,27 @@
 ### New features
 
 - New
+  [`compile_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.md)
+  builds an error class chain for a package. Use it for the new
+  `new_error_class` argument of
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  to create errors that are compatible with
+  [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md).
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  keeps the original [stbl](https://stbl.wrangle.zone/) classes on the
+  new error (so calls can be chained), and
+  [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md)
+  ignores [stbl](https://stbl.wrangle.zone/) classes when testing errors
+  from other packages. The `subclass` argument of
+  [`ignore_stbl_error()`](https://stbl.wrangle.zone/dev/reference/ignore_stbl_error.md)
+  and
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  is soft-deprecated in favor of `stbl_error_subclass`, and
+  `additional_class` in
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  in favor of `new_error_class`
+  ([\#430](https://github.com/wranglezone/stbl/issues/430)).
+- New
   [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
   returns the narrowest common representation of equivalent values, or
   errors if they are not equivalent

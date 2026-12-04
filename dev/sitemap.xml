@@ -21,6 +21,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/assert_not.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/assert_present.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/c_x_to_y.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/doc_errors.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-abort_extra_named.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-abort_unnamed.html</loc></url>
@@ -89,7 +90,6 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-collapse_dash.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_dash.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_pkg_condition_classes.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_pkg_error_classes.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_pkg_message_classes.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_pkg_warning_classes.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-construct_specification_fn.html</loc></url>

@@ -1656,7 +1656,7 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <span id="cb32-5"><a href aria-label="5"></a>        <span class="st">&quot;{.arg prices} must be numeric&quot;</span>,</span>
 <span id="cb32-6"><a href aria-label="6"></a>        <span class="at">i =</span> <span class="st">&quot;Check that the input CSV is formatted correctly&quot;</span></span>
 <span id="cb32-7"><a href aria-label="7"></a>      ),</span>
-<span id="cb32-8"><a href aria-label="8"></a>      <span class="at">subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>)</span>
+<span id="cb32-8"><a href aria-label="8"></a>      <span class="at">stbl_error_subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>)</span>
 <span id="cb32-9"><a href aria-label="9"></a>    )</span>
 <span id="cb32-10"><a href aria-label="10"></a>  sales_tax <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(prices <span class="sc">*</span> tax_rate <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="dv">100</span></span>
 <span id="cb32-11"><a href aria-label="11"></a>  total_price <span class="ot">&lt;-</span> prices <span class="sc">+</span> sales_tax</span>
@@ -1679,7 +1679,7 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <span id="cb33-5"><a href aria-label="5"></a>        <span class="st">&quot;{.arg prices} must be numeric&quot;</span>,</span>
 <span id="cb33-6"><a href aria-label="6"></a>        <span class="at">i =</span> <span class="st">&quot;Check that the input CSV is formatted correctly&quot;</span></span>
 <span id="cb33-7"><a href aria-label="7"></a>      ),</span>
-<span id="cb33-8"><a href aria-label="8"></a>      <span class="at">subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>, <span class="st">&quot;double&quot;</span>)</span>
+<span id="cb33-8"><a href aria-label="8"></a>      <span class="at">stbl_error_subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>, <span class="st">&quot;double&quot;</span>)</span>
 <span id="cb33-9"><a href aria-label="9"></a>    )</span>
 <span id="cb33-10"><a href aria-label="10"></a>  sales_tax <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(prices <span class="sc">*</span> tax_rate <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="dv">100</span></span>
 <span id="cb33-11"><a href aria-label="11"></a>  total_price <span class="ot">&lt;-</span> prices <span class="sc">+</span> sales_tax</span>

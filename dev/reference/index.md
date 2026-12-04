@@ -346,6 +346,8 @@
   : Replace a stbl error with a custom message
 - [`pkg_abort()`](https://stbl.wrangle.zone/dev/reference/pkg_abort.md)
   : Signal an error with standards applied
+- [`compile_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.md)
+  : Compile an error class chain
 - [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md)
   : Test package error classes
 - [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md)

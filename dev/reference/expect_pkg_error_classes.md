@@ -32,6 +32,13 @@ The classes of the error invisibly on success or the error on failure.
 Unlike most testthat expectations, this expectation cannot be usefully
 chained.
 
+## Details
+
+If `package` is not `"stbl"`, any `stbl` classes left on the error (for
+example, by
+[`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md),
+which only removes the `stbl` classes it replaces) are ignored.
+
 ## Examples
 
 ``` r

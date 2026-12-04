@@ -1,10 +1,10 @@
 # Replace a stbl error with a custom message
 
-Catches a `stbl` error with the specified `subclass` and replaces its
-message with a new one. Use this to provide more context-specific error
-messages when calling `stbl` functions inside your own functions. See
-the documentation of each `stabilize_*()` or `to_*()` function for the
-types of errors it throws.
+Catches a `stbl` error with the specified `stbl_error_subclass` and
+replaces its message with a new one. Use this to provide more
+context-specific error messages when calling `stbl` functions inside
+your own functions. See the documentation of each `stabilize_*()` or
+`to_*()` function for the types of errors it throws.
 
 ## Usage
 
@@ -12,9 +12,11 @@ types of errors it throws.
 replace_stbl_error(
   expr,
   message,
-  subclass = character(),
-  additional_class = character(),
-  message_env = caller_env()
+  stbl_error_subclass = character(),
+  new_error_class = character(),
+  message_env = caller_env(),
+  subclass = lifecycle::deprecated(),
+  additional_class = lifecycle::deprecated()
 )
 ```
 
@@ -29,7 +31,7 @@ replace_stbl_error(
   (`character`) The replacement error message. Formatted with
   [`cli::cli_bullets()`](https://cli.r-lib.org/reference/cli_bullets.html).
 
-- subclass:
+- stbl_error_subclass:
 
   (`character`) The subclass(es) of the `stbl` error to ignore or
   replace. Combined with `"stbl-error"` to form the class name to
@@ -40,25 +42,34 @@ replace_stbl_error(
   [`character()`](https://rdrr.io/r/base/character.html) (the default)
   catches any `stbl` error.
 
-- additional_class:
+- new_error_class:
 
-  (`character`) Additional classes to prepend to the error class list.
-  Useful for the `class` argument of
-  [`testthat::expect_error()`](https://testthat.r-lib.org/reference/expect_error.html).
+  (`character`) Class(es) for the replacement error, from most to least
+  specific. When using this in a package, we recommend building these
+  classes with
+  [`compile_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.md).
+  The replacement error also keeps the `stbl` classes of the original
+  error, so calls to `replace_stbl_error()` can be chained.
 
 - message_env:
 
   (`environment`) The execution environment to use to evaluate variables
   in error messages.
 
+- subclass:
+
+  **\[deprecated\]** Use `stbl_error_subclass`.
+
+- additional_class:
+
+  **\[deprecated\]** Use `new_error_class`.
+
 ## Value
 
 The result of `expr`, or an error with the replacement message if a
 matching `{stbl}` error is thrown. The replacement error has the classes
-in `additional_class`, followed by the `stbl` classes of the original
-error (such as `<stbl-error-coerce-character>`, `<stbl-error-coerce>`,
-`<stbl-error>`, and `<stbl-condition>`), `<rlang_error>`, `<error>`, and
-`<condition>`.
+in `new_error_class`, followed by any remaining `stbl` classes of the
+original error, `<rlang_error>`, `<error>`, and `<condition>`.
 
 ## Examples
 
@@ -67,27 +78,28 @@ my_fn <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(
       message = "{.arg x} must be a character vector of widgets",
-      subclass = c("coerce", "character")
+      stbl_error_subclass = c("coerce", "character")
     )
 }
 try(my_fn(data.frame()))
 #> Error in my_fn(data.frame()) : 
 #>   `x` must be a character vector of widgets
 
-# Specify a class to check for expected errors with testthat::expect_error()
+# Specify a class to check for expected errors with
+# expect_pkg_error_classes().
 my_fn2 <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(
       message = "{.arg x} must be a character vector of widgets",
-      subclass = c("coerce", "character"),
-      additional_class = "mypkg-error-bad_widget"
+      stbl_error_subclass = c("coerce", "character"),
+      new_error_class = compile_pkg_error_classes("mypkg", "bad_widget")
     )
 }
 try(my_fn2(data.frame()))
 #> Error in my_fn2(data.frame()) : 
 #>   `x` must be a character vector of widgets
 
-# Omit subclass to catch any stbl error
+# Omit stbl_error_subclass to catch any stbl error
 my_fn3 <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(message = "{.arg x} must be a character vector of widgets")
