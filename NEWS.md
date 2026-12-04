@@ -8,6 +8,7 @@
 
 ## New features
 
+* New `compile_pkg_error_classes()` builds an error class chain for a package. Use it for the new `new_error_class` argument of `replace_stbl_error()` to create errors that are compatible with `expect_pkg_error_classes()`. `replace_stbl_error()` keeps the original `{stbl}` classes on the new error (so calls can be chained), and `expect_pkg_error_classes()` ignores `{stbl}` classes when testing errors from other packages. The `subclass` argument of `ignore_stbl_error()` and `replace_stbl_error()` is soft-deprecated in favor of `stbl_error_subclass`, and `additional_class` in `replace_stbl_error()` in favor of `new_error_class` (#430).
 * New `reconcile()` returns the narrowest common representation of equivalent values, or errors if they are not equivalent (#408).
 * `reconcile()` and `stabilize_all_of()` now do their comparisons in C, which is faster for large inputs: in benchmarks on 1e6-element vectors, comparing integer and double vectors was about 9x faster, and comparing nested lists of 1e4 elements was about 150x faster. Comparisons that are dominated by converting between character and numeric values are not noticeably faster. `stbl_reconcile()` is also registered as a C callable in the public C API (#414).
 * `stabilize_all_of()` now accepts specs whose results are equivalent but differ in type (such as integer and double), and returns the same result regardless of spec order (#408).

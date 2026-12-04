@@ -39,8 +39,20 @@ test_that("ignore_stbl_error() does not catch non-stbl errors (#178)", {
   expect_error(
     ignore_stbl_error(
       stop("a plain error"),
-      subclass = c("coerce", "character")
+      stbl_error_subclass = c("coerce", "character")
     ),
     "a plain error"
   )
+})
+
+test_that("ignore_stbl_error() soft-deprecates subclass (#430)", {
+  withr::local_options(lifecycle_verbosity = "warning")
+  lifecycle::expect_deprecated(
+    result <- ignore_stbl_error(
+      to_chr(data.frame()),
+      subclass = c("coerce", "character")
+    ),
+    "stbl_error_subclass"
+  )
+  expect_null(result)
 })

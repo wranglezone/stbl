@@ -1,4 +1,4 @@
-# pkg_abort() throws the expected error (#136)
+# pkg_abort() throws the expected error (#136, #430)
 
     Code
       wrapped_abort("A message.", "a_subclass")

@@ -13,18 +13,18 @@ test_that(".compile_pkg_condition_classes() compiles condition class chains (#13
   )
 })
 
-test_that(".compile_pkg_error_classes() compiles error class chains (#136)", {
+test_that("compile_pkg_error_classes() compiles error class chains (#136, #430)", {
   expect_setequal(
-    .compile_pkg_error_classes("wrapped"),
+    compile_pkg_error_classes("wrapped"),
     c("wrapped-error", "wrapped-condition")
   )
   expect_setequal(
-    .compile_pkg_error_classes("wrapped", "my_subclass"),
+    compile_pkg_error_classes("wrapped", "my_subclass"),
     c("wrapped-error-my_subclass", "wrapped-error", "wrapped-condition")
   )
 })
 
-test_that("pkg_abort() throws the expected error (#136)", {
+test_that("pkg_abort() throws the expected error (#136, #430)", {
   wrapped_abort <- function(message, subclass, ...) {
     pkg_abort("wrapped", message, subclass, ...)
   }
@@ -34,7 +34,7 @@ test_that("pkg_abort() throws the expected error (#136)", {
   expect_s3_class(
     error_cnd,
     c(
-      .compile_pkg_error_classes("wrapped", "a_subclass"),
+      compile_pkg_error_classes("wrapped", "a_subclass"),
       # Added by rlang::abort()
       "rlang_error",
       "error",
@@ -99,13 +99,13 @@ test_that("pkg_abort() uses message_env when provided (#136)", {
   )
 })
 
-test_that("expect_pkg_error_classes() tests expressions for classes (#136)", {
+test_that("expect_pkg_error_classes() tests expressions for classes (#136, #430)", {
   expect_success({
     expect_pkg_error_classes(
       {
         rlang::abort(
           "A message.",
-          class = .compile_pkg_error_classes("a_pkg", "a_class")
+          class = compile_pkg_error_classes("a_pkg", "a_class")
         )
       },
       "a_pkg",
@@ -118,7 +118,7 @@ test_that("expect_pkg_error_classes() tests expressions for classes (#136)", {
         {
           rlang::abort(
             "A message.",
-            class = .compile_pkg_error_classes("a_pkg", "a_class")
+            class = compile_pkg_error_classes("a_pkg", "a_class")
           )
         },
         "a_pkg",
@@ -229,11 +229,11 @@ test_that("expect_pkg_error_snapshot() works from an env without stbl attached (
   )
 })
 
-test_that("expect_pkg_error_classes() works from an env without stbl attached (#188)", {
+test_that("expect_pkg_error_classes() works from an env without stbl attached (#188, #430)", {
   foreign_env <- new.env(parent = baseenv())
   foreign_env$pkg_abort <- pkg_abort
   foreign_env$expect_pkg_error_classes <- expect_pkg_error_classes
-  foreign_env$.compile_pkg_error_classes <- .compile_pkg_error_classes
+  foreign_env$compile_pkg_error_classes <- compile_pkg_error_classes
   expect_success(
     local(
       expect_pkg_error_classes(

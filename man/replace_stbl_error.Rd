@@ -7,9 +7,11 @@
 replace_stbl_error(
   expr,
   message,
-  subclass = character(),
-  additional_class = character(),
-  message_env = caller_env()
+  stbl_error_subclass = character(),
+  new_error_class = character(),
+  message_env = caller_env(),
+  subclass = lifecycle::deprecated(),
+  additional_class = lifecycle::deprecated()
 )
 }
 \arguments{
@@ -18,56 +20,64 @@ replace_stbl_error(
 \item{message}{(\code{character}) The replacement error message. Formatted with
 \code{\link[cli:cli_bullets]{cli::cli_bullets()}}.}
 
-\item{subclass}{(\code{character}) The subclass(es) of the \code{stbl} error to ignore
-or replace. Combined with \code{"stbl-error"} to form the class name to
-intercept. For example, \code{c("coerce", "character")} catches errors of class
-\code{stbl-error-coerce-character} (\code{\link[=stabilize_chr]{stabilize_chr()}}), \code{c("coerce")} catches
-any \code{stbl-error-coerce} error, and \code{character()} (the default) catches any
-\code{stbl} error.}
+\item{stbl_error_subclass}{(\code{character}) The subclass(es) of the \code{stbl} error
+to ignore or replace. Combined with \code{"stbl-error"} to form the class name
+to intercept. For example, \code{c("coerce", "character")} catches errors of
+class \code{stbl-error-coerce-character} (\code{\link[=stabilize_chr]{stabilize_chr()}}), \code{c("coerce")}
+catches any \code{stbl-error-coerce} error, and \code{character()} (the default)
+catches any \code{stbl} error.}
 
-\item{additional_class}{(\code{character}) Additional classes to prepend to the
-error class list. Useful for the \code{class} argument of
-\code{\link[testthat:expect_error]{testthat::expect_error()}}.}
+\item{new_error_class}{(\code{character}) Class(es) for the replacement error,
+from most to least specific. When using this in a package, we recommend
+building these classes with \code{\link[=compile_pkg_error_classes]{compile_pkg_error_classes()}}. The replacement
+error also keeps the \code{stbl} classes of the original error, so calls to
+\code{replace_stbl_error()} can be chained.}
 
 \item{message_env}{(\code{environment}) The execution environment to use to
 evaluate variables in error messages.}
+
+\item{subclass}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use
+\code{stbl_error_subclass}.}
+
+\item{additional_class}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use
+\code{new_error_class}.}
 }
 \value{
 The result of \code{expr}, or an error with the replacement message if a
 matching \code{{stbl}} error is thrown. The replacement error has the classes in
-\code{additional_class}, followed by the \code{stbl} classes of the original error
-(such as \verb{<stbl-error-coerce-character>}, \verb{<stbl-error-coerce>},
-\verb{<stbl-error>}, and \verb{<stbl-condition>}), \verb{<rlang_error>}, \verb{<error>}, and
-\verb{<condition>}.
+\code{new_error_class}, followed by any remaining \code{stbl} classes of the original
+error, \verb{<rlang_error>}, \verb{<error>}, and \verb{<condition>}.
 }
 \description{
-Catches a \code{stbl} error with the specified \code{subclass} and replaces its message
-with a new one. Use this to provide more context-specific error messages when
-calling \code{stbl} functions inside your own functions. See the documentation of
-each \verb{stabilize_*()} or \verb{to_*()} function for the types of errors it throws.
+Catches a \code{stbl} error with the specified \code{stbl_error_subclass} and replaces
+its message with a new one. Use this to provide more context-specific error
+messages when calling \code{stbl} functions inside your own functions. See the
+documentation of each \verb{stabilize_*()} or \verb{to_*()} function for the types of
+errors it throws.
 }
 \examples{
 my_fn <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(
       message = "{.arg x} must be a character vector of widgets",
-      subclass = c("coerce", "character")
+      stbl_error_subclass = c("coerce", "character")
     )
 }
 try(my_fn(data.frame()))
 
-# Specify a class to check for expected errors with testthat::expect_error()
+# Specify a class to check for expected errors with
+# expect_pkg_error_classes().
 my_fn2 <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(
       message = "{.arg x} must be a character vector of widgets",
-      subclass = c("coerce", "character"),
-      additional_class = "mypkg-error-bad_widget"
+      stbl_error_subclass = c("coerce", "character"),
+      new_error_class = compile_pkg_error_classes("mypkg", "bad_widget")
     )
 }
 try(my_fn2(data.frame()))
 
-# Omit subclass to catch any stbl error
+# Omit stbl_error_subclass to catch any stbl error
 my_fn3 <- function(x) {
   x <- to_chr(x) |>
     replace_stbl_error(message = "{.arg x} must be a character vector of widgets")

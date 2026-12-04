@@ -82,6 +82,7 @@ reference:
   - ignore_stbl_error
   - replace_stbl_error
   - pkg_abort
+  - compile_pkg_error_classes
   - expect_pkg_error_classes
   - expect_pkg_error_snapshot
   - pkg_warn

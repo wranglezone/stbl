@@ -1,4 +1,4 @@
-# replace_stbl_error() replaces the message of a matching stbl error (#178)
+# replace_stbl_error() replaces the message of a matching stbl error (#178, #430)
 
     Code
       result_fn(data.frame())
@@ -6,7 +6,7 @@
       Error in `result_fn()`:
       ! Custom message.
 
-# replace_stbl_error() formats message with cli markup (#178)
+# replace_stbl_error() formats message with cli markup (#178, #430)
 
     Code
       my_fn(data.frame())

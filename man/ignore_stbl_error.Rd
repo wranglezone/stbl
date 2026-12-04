@@ -4,32 +4,45 @@
 \alias{ignore_stbl_error}
 \title{Ignore a stbl error class}
 \usage{
-ignore_stbl_error(expr, subclass = character())
+ignore_stbl_error(
+  expr,
+  stbl_error_subclass = character(),
+  subclass = lifecycle::deprecated()
+)
 }
 \arguments{
 \item{expr}{An expression to evaluate.}
 
-\item{subclass}{(\code{character}) The subclass(es) of the \code{stbl} error to ignore
-or replace. Combined with \code{"stbl-error"} to form the class name to
-intercept. For example, \code{c("coerce", "character")} catches errors of class
-\code{stbl-error-coerce-character} (\code{\link[=stabilize_chr]{stabilize_chr()}}), \code{c("coerce")} catches
-any \code{stbl-error-coerce} error, and \code{character()} (the default) catches any
-\code{stbl} error.}
+\item{stbl_error_subclass}{(\code{character}) The subclass(es) of the \code{stbl} error
+to ignore or replace. Combined with \code{"stbl-error"} to form the class name
+to intercept. For example, \code{c("coerce", "character")} catches errors of
+class \code{stbl-error-coerce-character} (\code{\link[=stabilize_chr]{stabilize_chr()}}), \code{c("coerce")}
+catches any \code{stbl-error-coerce} error, and \code{character()} (the default)
+catches any \code{stbl} error.}
+
+\item{subclass}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use
+\code{stbl_error_subclass}.}
 }
 \value{
 The result of \code{expr} if no matching error is thrown, or \code{NULL} if a
 matching \code{stbl} error is caught.
 }
 \description{
-Silences a \code{stbl} error with the specified \code{subclass}. Other errors
-(including other \code{stbl} errors) are not caught and propagate normally. See
-the documentation of each \verb{stabilize_*()} or \verb{to_*()} function for the types
-of errors it throws.
+Silences a \code{stbl} error with the specified \code{stbl_error_subclass}. Other
+errors (including other \code{stbl} errors) are not caught and propagate normally.
+See the documentation of each \verb{stabilize_*()} or \verb{to_*()} function for the
+types of errors it throws.
 }
 \examples{
-ignore_stbl_error(to_chr(data.frame()), subclass = c("coerce", "character"))
-ignore_stbl_error(to_chr("hello"), subclass = c("coerce", "character"))
+ignore_stbl_error(
+  to_chr(data.frame()),
+  stbl_error_subclass = c("coerce", "character")
+)
+ignore_stbl_error(
+  to_chr("hello"),
+  stbl_error_subclass = c("coerce", "character")
+)
 
-# Omit subclass to catch any stbl error
+# Omit stbl_error_subclass to catch any stbl error
 ignore_stbl_error(to_chr(data.frame()))
 }
