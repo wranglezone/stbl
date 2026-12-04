@@ -418,7 +418,7 @@ compile_sales_df <- function(items, prices, tax_rate = 0.0825) {
         "{.arg prices} must be numeric",
         i = "Check that the input CSV is formatted correctly"
       ),
-      subclass = c("incompatible_values")
+      stbl_error_subclass = c("incompatible_values")
     )
   sales_tax <- ceiling(prices * tax_rate * 100) / 100
   total_price <- prices + sales_tax
@@ -443,7 +443,7 @@ compile_sales_df <- function(items, prices, tax_rate = 0.0825) {
         "{.arg prices} must be numeric",
         i = "Check that the input CSV is formatted correctly"
       ),
-      subclass = c("incompatible_values", "double")
+      stbl_error_subclass = c("incompatible_values", "double")
     )
   sales_tax <- ceiling(prices * tax_rate * 100) / 100
   total_price <- prices + sales_tax

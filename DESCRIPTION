@@ -1,6 +1,6 @@
 Package: stbl
 Title: Stabilize Objects
-Version: 0.6.0.9003
+Version: 0.6.0.9004
 Authors@R:
     person("Jon", "Harmon", , "jonthegeek@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0003-4781-4346"))
@@ -33,7 +33,7 @@ Suggests:
 VignetteBuilder:
     knitr
 Config/Needs/website: quarto
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8

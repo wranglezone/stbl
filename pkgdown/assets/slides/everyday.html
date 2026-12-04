@@ -1470,7 +1470,7 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <span id="cb32-5"><a href></a>        <span class="st">&quot;{.arg prices} must be numeric&quot;</span>,</span>
 <span id="cb32-6"><a href></a>        <span class="at">i =</span> <span class="st">&quot;Check that the input CSV is formatted correctly&quot;</span></span>
 <span id="cb32-7"><a href></a>      ),</span>
-<span id="cb32-8"><a href></a>      <span class="at">subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>)</span>
+<span id="cb32-8"><a href></a>      <span class="at">stbl_error_subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>)</span>
 <span id="cb32-9"><a href></a>    )</span>
 <span id="cb32-10"><a href></a>  sales_tax <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(prices <span class="sc">*</span> tax_rate <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="dv">100</span></span>
 <span id="cb32-11"><a href></a>  total_price <span class="ot">&lt;-</span> prices <span class="sc">+</span> sales_tax</span>
@@ -1493,7 +1493,7 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <span id="cb33-5"><a href></a>        <span class="st">&quot;{.arg prices} must be numeric&quot;</span>,</span>
 <span id="cb33-6"><a href></a>        <span class="at">i =</span> <span class="st">&quot;Check that the input CSV is formatted correctly&quot;</span></span>
 <span id="cb33-7"><a href></a>      ),</span>
-<span id="cb33-8"><a href></a>      <span class="at">subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>, <span class="st">&quot;double&quot;</span>)</span>
+<span id="cb33-8"><a href></a>      <span class="at">stbl_error_subclass =</span> <span class="fu">c</span>(<span class="st">&quot;incompatible_values&quot;</span>, <span class="st">&quot;double&quot;</span>)</span>
 <span id="cb33-9"><a href></a>    )</span>
 <span id="cb33-10"><a href></a>  sales_tax <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(prices <span class="sc">*</span> tax_rate <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="dv">100</span></span>
 <span id="cb33-11"><a href></a>  total_price <span class="ot">&lt;-</span> prices <span class="sc">+</span> sales_tax</span>
@@ -1523,9 +1523,8 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <span id="cb35-3"><a href></a>  <span class="at">prices =</span> <span class="fu">c</span>(<span class="st">&quot;paper towels&quot;</span>, <span class="st">&quot;12.33&quot;</span>, <span class="st">&quot;toilet paper&quot;</span>, <span class="st">&quot;20.77&quot;</span>)</span>
 <span id="cb35-4"><a href></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
-<pre><code>Error in `compile_sales_df()`:
-! `prices` must be numeric
-ℹ Check that the input CSV is formatted correctly</code></pre>
+<pre><code>Error in `stbl::replace_stbl_error()`:
+! unused argument (stbl_error_subclass = c(&quot;incompatible_values&quot;, &quot;double&quot;))</code></pre>
 </div>
 </div>
 </section>
@@ -1533,9 +1532,8 @@ c(&quot;paper towels&quot;, : NAs introduced by coercion</code></pre>
 <h2>Help users fix mistakes</h2>
 <div class="cell">
 <div class="cell-output cell-output-error">
-<pre><code>Error in `compile_sales_df()`:
-! `prices` must be numeric
-ℹ Check that the input CSV is formatted correctly</code></pre>
+<pre><code>Error in `stbl::replace_stbl_error()`:
+! unused argument (stbl_error_subclass = c(&quot;incompatible_values&quot;, &quot;double&quot;))</code></pre>
 </div>
 </div>
 <div class="fragment">

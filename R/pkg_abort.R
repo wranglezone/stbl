@@ -43,7 +43,7 @@ pkg_abort <- function(
 ) {
   cli::cli_abort(
     message,
-    class = .compile_pkg_error_classes(package, subclass),
+    class = compile_pkg_error_classes(package, subclass),
     call = call,
     .envir = message_env,
     parent = parent,
@@ -53,10 +53,18 @@ pkg_abort <- function(
 
 #' Compile an error class chain
 #'
+#' Builds the class vector for an error from a package name and a series of
+#' subclass components. This is the vector that [pkg_abort()] uses, and that
+#' [expect_pkg_error_classes()] expects.
+#'
 #' @inheritParams .compile_pkg_condition_classes
-#' @returns A character vector of classes.
-#' @keywords internal
-.compile_pkg_error_classes <- function(package, ...) {
+#' @returns A character vector of classes, from most to least specific.
+#' @export
+#'
+#' @examples
+#' compile_pkg_error_classes("mypkg", "bad_widget")
+#' compile_pkg_error_classes("mypkg", "bad_widget", "too_big")
+compile_pkg_error_classes <- function(package, ...) {
   .compile_pkg_condition_classes(
     package,
     "error",
@@ -70,7 +78,11 @@ pkg_abort <- function(
 #' test that those errors are generated as expected.
 #'
 #' @param object An expression that is expected to throw an error.
-#' @inheritParams .compile_pkg_error_classes
+#' @inheritParams compile_pkg_error_classes
+#'
+#' @details If `package` is not `"stbl"`, any `stbl` classes left on the error
+#'   (for example, by [replace_stbl_error()], which only removes the `stbl`
+#'   classes it replaces) are ignored.
 #'
 #' @returns The classes of the error invisibly on success or the error on
 #'   failure. Unlike most testthat expectations, this expectation cannot be
@@ -97,7 +109,7 @@ expect_pkg_error_classes <- function(
 ) {
   rlang::check_installed("testthat", "to check error class expectations")
   expected_classes <- c(
-    .compile_pkg_error_classes(package, ...),
+    compile_pkg_error_classes(package, ...),
     "rlang_error",
     "error",
     "condition"
@@ -105,6 +117,11 @@ expect_pkg_error_classes <- function(
   rlang::try_fetch(
     object,
     error = function(e) {
+      # Leftover stbl classes (from replace_stbl_error()) are not part of the
+      # package's own hierarchy.
+      if (!identical(package, "stbl")) {
+        class(e) <- class(e)[!startsWith(class(e), "stbl-")]
+      }
       testthat::expect_s3_class(e, expected_classes, exact = TRUE)
     }
   )

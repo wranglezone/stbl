@@ -23,6 +23,11 @@ usefully chained.
 When you use \code{\link[=pkg_abort]{pkg_abort()}} to signal errors, you can use this function to
 test that those errors are generated as expected.
 }
+\details{
+If \code{package} is not \code{"stbl"}, any \code{stbl} classes left on the error
+(for example, by \code{\link[=replace_stbl_error]{replace_stbl_error()}}, which only removes the \code{stbl}
+classes it replaces) are ignored.
+}
 \examples{
 \dontshow{if (rlang::is_installed("testthat")) withAutoprint(\{ # examplesIf}
 expect_pkg_error_classes(
