@@ -406,9 +406,12 @@ test_that("to() passes Date through unchanged (#366)", {
   expect_identical(to(given, as.Date("2024-01-01")), given)
 })
 
-test_that("to() converts POSIXct to Date (#366)", {
+test_that("to() converts POSIXct to Date (#366, #435)", {
   given <- as.POSIXct("2024-01-01 12:00:00", tz = "UTC")
-  expect_identical(to(given, as.Date("2024-01-01")), as.Date("2024-01-01"))
+  expect_identical(
+    to(given, as.Date("2024-01-01"), tz = "UTC"),
+    as.Date("2024-01-01")
+  )
 })
 
 test_that("to() errors for incompatible character -> Date (#366, #401)", {
@@ -420,10 +423,10 @@ test_that("to() errors for incompatible character -> Date (#366, #401)", {
   )
 })
 
-test_that("treat_number_as passes through to() (#381)", {
+test_that("treat_number_as passes through to() (#381, #435)", {
   expected <- as.Date("2024-01-01")
   expect_identical(
-    to(1704110400, expected, treat_number_as = "seconds"),
+    to(1704110400, expected, treat_number_as = "seconds", tz = "UTC"),
     expected
   )
 })

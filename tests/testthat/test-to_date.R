@@ -322,6 +322,50 @@ test_that("tz passes through to_date_scalar() (#381)", {
   )
 })
 
+test_that("to_date() ignores the session time zone unless tz is set (#435)", {
+  # 12:00 UTC on Jan 1 is already Jan 2 (01:00) in Auckland.
+  dttm <- as.POSIXct("2024-01-01 12:00:00", tz = "UTC")
+  secs <- 1704110400
+  withr::local_timezone("Pacific/Auckland")
+
+  expect_identical(to_date(dttm), as.Date("2024-01-01"))
+  expect_identical(
+    to_date(secs, treat_number_as = "seconds"),
+    as.Date("2024-01-01")
+  )
+  expect_identical(
+    to_date(secs * 1000, treat_number_as = "milliseconds"),
+    as.Date("2024-01-01")
+  )
+  expect_identical(
+    to_date(dttm, tz = "Pacific/Auckland"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date(secs, tz = "Pacific/Auckland", treat_number_as = "seconds"),
+    as.Date("2024-01-02")
+  )
+  # to() defaults tz to the local time zone for a Date `.to`.
+  expect_identical(to(dttm, as.Date("2024-01-01")), as.Date("2024-01-02"))
+  expect_identical(
+    to(dttm, as.Date("2024-01-01"), tz = "UTC"),
+    as.Date("2024-01-01")
+  )
+  expect_identical(
+    to(secs, as.Date("2024-01-01"), tz = "UTC", treat_number_as = "seconds"),
+    as.Date("2024-01-01")
+  )
+  expect_identical(
+    to(
+      secs,
+      as.Date("2024-01-01"),
+      tz = "Pacific/Auckland",
+      treat_number_as = "seconds"
+    ),
+    as.Date("2024-01-02")
+  )
+})
+
 test_that("to_date() converts an empty list to an empty date (#392)", {
   expect_identical(to_date(list()), as.Date(character()))
 })
