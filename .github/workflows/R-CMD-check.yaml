@@ -13,7 +13,7 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     container: ${{ matrix.config.container }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}${{ matrix.config.tz != '' && format(', {0}', matrix.config.tz) || '' }})
 
     strategy:
       fail-fast: false
@@ -23,6 +23,7 @@ jobs:
           - {os: windows-latest, r: 'release'}
           - {os: ubuntu-latest,  r: 'devel',    http-user-agent: 'release', container: 'ghcr.io/api2r/pkgskills-ci:devel'}
           - {os: ubuntu-latest,  r: 'release',  container: 'ghcr.io/api2r/pkgskills-ci:release'}
+          - {os: ubuntu-latest,  r: 'release',  container: 'ghcr.io/api2r/pkgskills-ci:release', tz: 'Pacific/Auckland'}
           - {os: ubuntu-latest,  r: 'oldrel-1', container: 'ghcr.io/api2r/pkgskills-ci:oldrel-1'}
 
     steps:
@@ -37,6 +38,18 @@ jobs:
           needs: check
           extra-packages: any::rcmdcheck
           cache-version: "1"
+
+      # Catches tests that depend on the session time zone (#435).
+      - name: Set time zone
+        if: matrix.config.tz != ''
+        shell: bash
+        run: echo "TZ=${{ matrix.config.tz }}" >> "$GITHUB_ENV"
+
+      # An unknown TZ silently falls back to UTC, so confirm R picked it up.
+      - name: Verify time zone
+        if: matrix.config.tz != ''
+        shell: Rscript {0}
+        run: stopifnot(identical(Sys.timezone(), "${{ matrix.config.tz }}"))
 
       - uses: r-lib/actions/check-r-package@v2
         with:
