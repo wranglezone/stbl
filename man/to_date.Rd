@@ -15,6 +15,7 @@ to_date(
   ...,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "\%Y-\%m-\%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -33,6 +34,7 @@ to_date(
 \method{to_date}{character}(
   x,
   ...,
+  accepted_datetime_formats = "\%Y-\%m-\%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -79,6 +81,16 @@ time zone if it doesn't have one, use \code{tz = resolve_tz(x)} (see
 \code{"seconds"} or \code{"milliseconds"} since the Unix epoch, \code{"days"} since the
 Unix epoch, or \code{"error"} to reject numbers. Ignored for non-numeric input.}
 
+\item{accepted_datetime_formats}{(\code{character}) \code{strptime()}-style format
+strings to try, in order, when parsing a character \code{x}. The first format
+that parses every non-\code{NA} element of \code{x} is used; if none do, the result
+(and any error) is based on the first format tried. The \verb{stabilize_*()}
+functions default to \code{\link[=locale_datetime_formats]{locale_datetime_formats()}}, which starts with the
+unambiguous RFC 3339 shape (\code{"\%Y-\%m-\%d"}, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. \code{to_date()} defaults to \code{"\%Y-\%m-\%d"}, and \code{to_dttm()} defaults to
+\code{NULL} (strict RFC 3339 \code{date-time} parsing).}
+
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
@@ -117,16 +129,16 @@ information, returning it silently if so. Otherwise an informative error
 message is signaled.
 }
 \details{
-Character vectors must use the \href{https://datatracker.ietf.org/doc/html/rfc3339}{RFC 3339} \code{full-date} format
-(\code{"YYYY-MM-DD"}); any other shape (such as \code{"11/13/2018"}) is rejected (but
-see \code{\link[=stabilize_date]{stabilize_date()}}). \code{POSIXct} and \code{POSIXlt} values are truncated to
-their date component, discarding the time-of-day and timezone offset. Numeric
-and integer values are interpreted according to \code{treat_number_as}, by default
-as the number of days since the Unix epoch (\code{"1970-01-01"}). Seconds and
-milliseconds since the epoch are converted to the date in the time zone named
-by \code{tz} (\code{"UTC"} by default), rounding down. \code{POSIXct} values are likewise
-converted to \code{tz} before truncating. \code{tz} is ignored for other types of
-input, and \code{treat_number_as} is ignored for non-numeric input.
+By default, character vectors must use the \href{https://datatracker.ietf.org/doc/html/rfc3339}{RFC 3339} \code{full-date} format
+(\code{"YYYY-MM-DD"}); any other shape (such as \code{"11/13/2018"}) is rejected unless
+it matches one of the \code{accepted_datetime_formats}. \code{POSIXct} and \code{POSIXlt}
+values are truncated to their date component, discarding the time-of-day and
+timezone offset. Numeric and integer values are interpreted according to
+\code{treat_number_as}, by default as the number of days since the Unix epoch
+(\code{"1970-01-01"}). Seconds and milliseconds since the epoch are converted to
+the date in the time zone named by \code{tz} (\code{"UTC"} by default), rounding down.
+\code{POSIXct} values are likewise converted to \code{tz} before truncating. \code{tz} is
+ignored for other types of input, and \code{treat_number_as} is ignored for non-numeric input.
 }
 \examples{
 to_date(as.Date("2024-01-01"))
@@ -138,6 +150,7 @@ try(to_date(0, treat_number_as = "error"))
 to_date(as.POSIXct("2024-01-01 23:00:00", tz = "UTC"))
 to_date(NULL)
 try(to_date("11/13/2018"))
+to_date("11/13/2018", accepted_datetime_formats = "\%m/\%d/\%Y")
 try(to_date(c("2024-01-01", "not-a-date")))
 }
 \seealso{

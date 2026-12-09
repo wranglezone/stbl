@@ -6,17 +6,17 @@
 #' information, returning it silently if so. Otherwise an informative error
 #' message is signaled.
 #'
-#' Character vectors must use the [RFC
+#' By default, character vectors must use the [RFC
 #' 3339](https://datatracker.ietf.org/doc/html/rfc3339) `full-date` format
-#' (`"YYYY-MM-DD"`); any other shape (such as `"11/13/2018"`) is rejected (but
-#' see [stabilize_date()]). `POSIXct` and `POSIXlt` values are truncated to
-#' their date component, discarding the time-of-day and timezone offset. Numeric
-#' and integer values are interpreted according to `treat_number_as`, by default
-#' as the number of days since the Unix epoch (`"1970-01-01"`). Seconds and
-#' milliseconds since the epoch are converted to the date in the time zone named
-#' by `tz` (`"UTC"` by default), rounding down. `POSIXct` values are likewise
-#' converted to `tz` before truncating. `tz` is ignored for other types of
-#' input, and `treat_number_as` is ignored for non-numeric input.
+#' (`"YYYY-MM-DD"`); any other shape (such as `"11/13/2018"`) is rejected unless
+#' it matches one of the `accepted_datetime_formats`. `POSIXct` and `POSIXlt`
+#' values are truncated to their date component, discarding the time-of-day and
+#' timezone offset. Numeric and integer values are interpreted according to
+#' `treat_number_as`, by default as the number of days since the Unix epoch
+#' (`"1970-01-01"`). Seconds and milliseconds since the epoch are converted to
+#' the date in the time zone named by `tz` (`"UTC"` by default), rounding down.
+#' `POSIXct` values are likewise converted to `tz` before truncating. `tz` is
+#' ignored for other types of input, and `treat_number_as` is ignored for non-numeric input.
 #'
 #' @inheritParams .shared-params
 #'
@@ -48,12 +48,14 @@
 #' to_date(as.POSIXct("2024-01-01 23:00:00", tz = "UTC"))
 #' to_date(NULL)
 #' try(to_date("11/13/2018"))
+#' to_date("11/13/2018", accepted_datetime_formats = "%m/%d/%Y")
 #' try(to_date(c("2024-01-01", "not-a-date")))
 to_date <- function(
   x,
   ...,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -85,21 +87,18 @@ to_date.NULL <- function(
 to_date.character <- function(
   x,
   ...,
+  accepted_datetime_formats = "%Y-%m-%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  # Only non-NA elements can fail; NA elements pass through as NA dates.
-  not_na <- !is.na(x)
-  # Enforce the RFC 3339 full-date shape up front so ambiguous formats such as
-  # "11/13/2018" are rejected rather than silently reinterpreted.
-  well_shaped <- grepl("^\\d{4}-\\d{2}-\\d{2}$", x)
-  parsed <- as.Date(x, format = "%Y-%m-%d")
-  failures <- not_na & (!well_shaped | is.na(parsed))
+  # Each format is shape-checked before parsing so ambiguous input such as
+  # "11/13/2018" is rejected rather than silently reinterpreted.
+  result <- .try_date_formats(x, accepted_datetime_formats)
   .check_conversion_failures(
     x,
-    failures,
+    result$failures,
     x_class,
     .date_type_obj(),
     "invalid or ambiguous date format",
@@ -107,7 +106,7 @@ to_date.character <- function(
     call,
     to_arg
   )
-  return(parsed)
+  return(.copy_names(result$parsed, x))
 }
 
 #' @export
@@ -299,6 +298,7 @@ to_date_scalar <- function(
   ...,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
   allow_null = FALSE,
   allow_zero_length = FALSE,
   x_arg = caller_arg(x),
@@ -311,7 +311,11 @@ to_date_scalar <- function(
     is_rlang_cls_scalar = .is_scalar_date,
     to_cls_fn = to_date,
     to_cls_args = c(
-      list(tz = tz, treat_number_as = treat_number_as),
+      list(
+        tz = tz,
+        treat_number_as = treat_number_as,
+        accepted_datetime_formats = accepted_datetime_formats
+      ),
       list(...)
     ),
     allow_null = allow_null,

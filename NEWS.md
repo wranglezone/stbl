@@ -18,6 +18,7 @@
 * `stabilize_names()`, `stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions accept a list for `required` / `.required` to express conditional requirements, similar to JSON Schema `dependentRequired` (#291).
 * New `stabilize_names()` (and its synonym `stabilise_names()`) and `specify_names()` validate and optionally convert only the names of an object, leaving its class and values alone (#26).
 * `to()` gains an explicit `allow_null` argument. `to_each()` gains `to_arg` and `x_class` arguments (forwarded to `spec` when supplied), and `to_one_of()` and `to_any_of()` gain a `to_arg` argument (#419).
+* `to_date()`, `to_dttm()`, `to_date_scalar()`, and `to_dttm_scalar()` (and their synonyms and methods) gain an `accepted_datetime_formats` argument to parse character input with custom `strptime()`-style formats. Defaults preserve the previous behavior (#437).
 
 ## Bug fixes
 
