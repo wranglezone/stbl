@@ -11,7 +11,7 @@ message is signaled. to_datetime() is a synonym of to_dttm()."><meta property="o
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,6 +54,7 @@ message is signaled. <code>to_datetime()</code> is a synonym of <code>to_dttm()<
 <span>  <span class="va">...</span>,</span>
 <span>  tz <span class="op">=</span> <span class="st">"UTC"</span>,</span>
 <span>  treat_number_as <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"seconds"</span>, <span class="st">"milliseconds"</span>, <span class="st">"days"</span>, <span class="st">"error"</span><span class="op">)</span>,</span>
+<span>  accepted_datetime_formats <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -65,6 +66,7 @@ message is signaled. <code>to_datetime()</code> is a synonym of <code>to_dttm()<
 <span>  <span class="va">...</span>,</span>
 <span>  tz <span class="op">=</span> <span class="st">"UTC"</span>,</span>
 <span>  treat_number_as <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"seconds"</span>, <span class="st">"milliseconds"</span>, <span class="st">"days"</span>, <span class="st">"error"</span><span class="op">)</span>,</span>
+<span>  accepted_datetime_formats <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -89,6 +91,7 @@ message is signaled. <code>to_datetime()</code> is a synonym of <code>to_dttm()<
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  tz <span class="op">=</span> <span class="st">"UTC"</span>,</span>
+<span>  accepted_datetime_formats <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -152,6 +155,18 @@ time zone if it doesn't have one, use <code>tz = resolve_tz(x)</code> (see
 Unix epoch, or <code>"error"</code> to reject numbers. Ignored for non-numeric input.</p></dd>
 
 
+<dt id="arg-accepted-datetime-formats">accepted_datetime_formats<a class="anchor" aria-label="anchor" href="#arg-accepted-datetime-formats"></a></dt>
+<dd><p>(<code>character</code>) <code><a href="https://rdrr.io/r/base/strptime.html" class="external-link">strptime()</a></code>-style format
+strings to try, in order, when parsing a character <code>x</code>. The first format
+that parses every non-<code>NA</code> element of <code>x</code> is used; if none do, the result
+(and any error) is based on the first format tried. The <code>stabilize_*()</code>
+functions default to <code><a href="locale_datetime_formats.html">locale_datetime_formats()</a></code>, which starts with the
+unambiguous RFC 3339 shape (<code>"%Y-%m-%d"</code>, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. <code><a href="to_date.html">to_date()</a></code> defaults to <code>"%Y-%m-%d"</code>, and <code>to_dttm()</code> defaults to
+<code>NULL</code> (strict RFC 3339 <code>date-time</code> parsing).</p></dd>
+
+
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
 <dd><p>(<code>character(1)</code>) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
@@ -196,10 +211,10 @@ classes</p>
     <p>Character vectors must use the <a href="https://datatracker.ietf.org/doc/html/rfc3339" class="external-link">RFC 3339</a> <code>date-time</code> format
 (<code>"YYYY-MM-DDTHH:MM:SS"</code>, optionally followed by fractional seconds and
 either <code>"Z"</code> or a numeric offset such as <code>"+05:00"</code>); any other shape is
-rejected (but see <code><a href="stabilize_dttm.html">stabilize_dttm()</a></code>). A space may be used instead of <code>"T"</code>
-to separate the date and time. All values are normalized to the time zone
-named by <code>tz</code> (<code>"UTC"</code> by default); the underlying instant in time is
-preserved, only its display time zone changes.</p>
+rejected unless <code>accepted_datetime_formats</code> is supplied (see below). A space
+may be used instead of <code>"T"</code> to separate the date and time. All values are
+normalized to the time zone named by <code>tz</code> (<code>"UTC"</code> by default); the
+underlying instant in time is preserved, only its display time zone changes.</p>
 <p>Numeric and integer values are interpreted according to <code>treat_number_as</code>, by
 default as the number of seconds since the Unix epoch (<code>"1970-01-01 00:00:00 UTC"</code>). Milliseconds are converted to seconds by dividing by 1000, which
 preserves whole milliseconds for realistic dates. Doubles can't represent
@@ -209,6 +224,11 @@ rather than rounds fractional seconds, so a value such as <code>12:00:00.1228</c
 display as <code>12:00:00.122</code>; the stored value is not affected.
 With <code>treat_number_as = "days"</code>, numbers are days since the epoch, giving
 midnight UTC. <code>treat_number_as</code> is ignored for other types of input.</p>
+<p>If <code>accepted_datetime_formats</code> is not <code>NULL</code>, character vectors are tried
+against each <code><a href="https://rdrr.io/r/base/strptime.html" class="external-link">strptime()</a></code>-style format in turn (with an optional trailing
+<code>"Z"</code> or numeric UTC offset), and the first format that parses every non-<code>NA</code>
+element is used. Values without an offset are interpreted as wall-clock time
+in <code>tz</code>.</p>
 <p><a href="https://rdrr.io/r/base/Dates.html" class="external-link">base::Date</a> values are treated as midnight UTC on that date.</p>
     </div>
     <div class="section level2">
@@ -302,6 +322,8 @@ midnight UTC. <code>treat_number_as</code> is ignored for other types of input.<
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Can't convert some values due to invalid or ambiguous date-time format.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">•</span> Locations: 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">•</span> Values: <span style="color: #0000BB;">"2024-01-01 12:00:00"</span></span>
+<span class="r-in"><span><span class="fu">to_dttm</span><span class="op">(</span><span class="st">"11/13/2018 12:00:00"</span>, accepted_datetime_formats <span class="op">=</span> <span class="st">"%m/%d/%Y %H:%M:%S"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2018-11-13 12:00:00 UTC"</span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">to_dttm</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2024-01-01T12:00:00Z"</span>, <span class="st">"not-a-datetime"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in eval(expr, envir) : </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   `c("2024-01-01T12:00:00Z", "not-a-datetime")` <span style="color: #0000BB;">&lt;character&gt;</span> must be</span>

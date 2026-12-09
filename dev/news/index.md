@@ -135,6 +135,16 @@
   [`to_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md)
   gain a `to_arg` argument
   ([\#419](https://github.com/wranglezone/stbl/issues/419)).
+- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
+  [`to_date_scalar()`](https://stbl.wrangle.zone/dev/reference/to_date_scalar.md),
+  and
+  [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md)
+  (and their synonyms and methods) gain an `accepted_datetime_formats`
+  argument to parse character input with custom
+  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style formats.
+  Defaults preserve the previous behavior
+  ([\#437](https://github.com/wranglezone/stbl/issues/437)).
 
 ### Bug fixes
 

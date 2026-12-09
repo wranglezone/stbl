@@ -11,7 +11,7 @@ call stabilize_date_scalar() with the provided arguments."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -155,10 +155,12 @@ independently of <code>allowed_values</code>, subject to <code>allow_na</code>.<
 <dd><p>(<code>character</code>) <code><a href="https://rdrr.io/r/base/strptime.html" class="external-link">strptime()</a></code>-style format
 strings to try, in order, when parsing a character <code>x</code>. The first format
 that parses every non-<code>NA</code> element of <code>x</code> is used; if none do, the result
-(and any error) is based on the first format tried. Defaults to
-<code><a href="locale_datetime_formats.html">locale_datetime_formats()</a></code>, which starts with the unambiguous RFC 3339
-shape (<code>"%Y-%m-%d"</code>, optionally with a time-of-day component) before
-falling back to the current locale's conventional date order.</p></dd>
+(and any error) is based on the first format tried. The <code>stabilize_*()</code>
+functions default to <code><a href="locale_datetime_formats.html">locale_datetime_formats()</a></code>, which starts with the
+unambiguous RFC 3339 shape (<code>"%Y-%m-%d"</code>, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. <code><a href="to_date.html">to_date()</a></code> defaults to <code>"%Y-%m-%d"</code>, and <code><a href="to_dttm.html">to_dttm()</a></code> defaults to
+<code>NULL</code> (strict RFC 3339 <code>date-time</code> parsing).</p></dd>
 
 
 <dt id="arg-allow-zero-length">allow_zero_length<a class="anchor" aria-label="anchor" href="#arg-allow-zero-length"></a></dt>

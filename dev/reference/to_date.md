@@ -13,6 +13,7 @@ to_date(
   ...,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -33,6 +34,7 @@ to_date(
 to_date(
   x,
   ...,
+  accepted_datetime_formats = "%Y-%m-%d",
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -95,6 +97,22 @@ to_date(
   `"milliseconds"` since the Unix epoch, `"days"` since the Unix epoch,
   or `"error"` to reject numbers. Ignored for non-numeric input.
 
+- accepted_datetime_formats:
+
+  (`character`)
+  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style format
+  strings to try, in order, when parsing a character `x`. The first
+  format that parses every non-`NA` element of `x` is used; if none do,
+  the result (and any error) is based on the first format tried. The
+  `stabilize_*()` functions default to
+  [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
+  which starts with the unambiguous RFC 3339 shape (`"%Y-%m-%d"`,
+  optionally with a time-of-day component) before falling back to the
+  current locale's conventional date order. `to_date()` defaults to
+  `"%Y-%m-%d"`, and
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md)
+  defaults to `NULL` (strict RFC 3339 `date-time` parsing).
+
 - x_arg:
 
   (`character(1)`) The name of the object being stabilized to use in
@@ -149,19 +167,18 @@ or an error condition with classes
 
 ## Details
 
-Character vectors must use the [RFC
+By default, character vectors must use the [RFC
 3339](https://datatracker.ietf.org/doc/html/rfc3339) `full-date` format
 (`"YYYY-MM-DD"`); any other shape (such as `"11/13/2018"`) is rejected
-(but see
-[`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md)).
-`POSIXct` and `POSIXlt` values are truncated to their date component,
-discarding the time-of-day and timezone offset. Numeric and integer
-values are interpreted according to `treat_number_as`, by default as the
-number of days since the Unix epoch (`"1970-01-01"`). Seconds and
-milliseconds since the epoch are converted to the date in the time zone
-named by `tz` (`"UTC"` by default), rounding down. `POSIXct` values are
-likewise converted to `tz` before truncating. `tz` is ignored for other
-types of input, and `treat_number_as` is ignored for non-numeric input.
+unless it matches one of the `accepted_datetime_formats`. `POSIXct` and
+`POSIXlt` values are truncated to their date component, discarding the
+time-of-day and timezone offset. Numeric and integer values are
+interpreted according to `treat_number_as`, by default as the number of
+days since the Unix epoch (`"1970-01-01"`). Seconds and milliseconds
+since the epoch are converted to the date in the time zone named by `tz`
+(`"UTC"` by default), rounding down. `POSIXct` values are likewise
+converted to `tz` before truncating. `tz` is ignored for other types of
+input, and `treat_number_as` is ignored for non-numeric input.
 
 ## See also
 
@@ -252,6 +269,8 @@ try(to_date("11/13/2018"))
 #> ✖ Can't convert some values due to invalid or ambiguous date format.
 #> • Locations: 1
 #> • Values: "11/13/2018"
+to_date("11/13/2018", accepted_datetime_formats = "%m/%d/%Y")
+#> [1] "2018-11-13"
 try(to_date(c("2024-01-01", "not-a-date")))
 #> Error in eval(expr, envir) : 
 #>   `c("2024-01-01", "not-a-date")` <character> must be convertible to

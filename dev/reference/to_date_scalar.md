@@ -11,6 +11,7 @@ to_date_scalar(
   ...,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
   allow_null = FALSE,
   allow_zero_length = FALSE,
   x_arg = caller_arg(x),
@@ -46,6 +47,23 @@ to_date_scalar(
   (`character(1)`) How to interpret numeric input: `"seconds"` or
   `"milliseconds"` since the Unix epoch, `"days"` since the Unix epoch,
   or `"error"` to reject numbers. Ignored for non-numeric input.
+
+- accepted_datetime_formats:
+
+  (`character`)
+  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style format
+  strings to try, in order, when parsing a character `x`. The first
+  format that parses every non-`NA` element of `x` is used; if none do,
+  the result (and any error) is based on the first format tried. The
+  `stabilize_*()` functions default to
+  [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
+  which starts with the unambiguous RFC 3339 shape (`"%Y-%m-%d"`,
+  optionally with a time-of-day component) before falling back to the
+  current locale's conventional date order.
+  [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md)
+  defaults to `"%Y-%m-%d"`, and
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md)
+  defaults to `NULL` (strict RFC 3339 `date-time` parsing).
 
 - allow_null:
 

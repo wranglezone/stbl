@@ -158,12 +158,16 @@ stabilise_datetime_scalar(
   [`strptime()`](https://rdrr.io/r/base/strptime.html)-style format
   strings to try, in order, when parsing a character `x`. The first
   format that parses every non-`NA` element of `x` is used; if none do,
-  the result (and any error) is based on the first format tried.
-  Defaults to
+  the result (and any error) is based on the first format tried. The
+  `stabilize_*()` functions default to
   [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
   which starts with the unambiguous RFC 3339 shape (`"%Y-%m-%d"`,
   optionally with a time-of-day component) before falling back to the
   current locale's conventional date order.
+  [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md)
+  defaults to `"%Y-%m-%d"`, and
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md)
+  defaults to `NULL` (strict RFC 3339 `date-time` parsing).
 
 - x_arg:
 

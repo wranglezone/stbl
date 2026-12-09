@@ -14,6 +14,7 @@ to_dttm(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -25,6 +26,7 @@ to_datetime(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -49,6 +51,7 @@ to_dttm(
   x,
   ...,
   tz = "UTC",
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -112,6 +115,22 @@ to_dttm(
   `"milliseconds"` since the Unix epoch, `"days"` since the Unix epoch,
   or `"error"` to reject numbers. Ignored for non-numeric input.
 
+- accepted_datetime_formats:
+
+  (`character`)
+  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style format
+  strings to try, in order, when parsing a character `x`. The first
+  format that parses every non-`NA` element of `x` is used; if none do,
+  the result (and any error) is based on the first format tried. The
+  `stabilize_*()` functions default to
+  [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
+  which starts with the unambiguous RFC 3339 shape (`"%Y-%m-%d"`,
+  optionally with a time-of-day component) before falling back to the
+  current locale's conventional date order.
+  [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md)
+  defaults to `"%Y-%m-%d"`, and `to_dttm()` defaults to `NULL` (strict
+  RFC 3339 `date-time` parsing).
+
 - x_arg:
 
   (`character(1)`) The name of the object being stabilized to use in
@@ -169,9 +188,8 @@ Character vectors must use the [RFC
 3339](https://datatracker.ietf.org/doc/html/rfc3339) `date-time` format
 (`"YYYY-MM-DDTHH:MM:SS"`, optionally followed by fractional seconds and
 either `"Z"` or a numeric offset such as `"+05:00"`); any other shape is
-rejected (but see
-[`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md)).
-A space may be used instead of `"T"` to separate the date and time. All
+rejected unless `accepted_datetime_formats` is supplied (see below). A
+space may be used instead of `"T"` to separate the date and time. All
 values are normalized to the time zone named by `tz` (`"UTC"` by
 default); the underlying instant in time is preserved, only its display
 time zone changes.
@@ -188,6 +206,13 @@ rounds fractional seconds, so a value such as `12:00:00.1228` may
 display as `12:00:00.122`; the stored value is not affected. With
 `treat_number_as = "days"`, numbers are days since the epoch, giving
 midnight UTC. `treat_number_as` is ignored for other types of input.
+
+If `accepted_datetime_formats` is not `NULL`, character vectors are
+tried against each
+[`strptime()`](https://rdrr.io/r/base/strptime.html)-style format in
+turn (with an optional trailing `"Z"` or numeric UTC offset), and the
+first format that parses every non-`NA` element is used. Values without
+an offset are interpreted as wall-clock time in `tz`.
 
 [base::Date](https://rdrr.io/r/base/Dates.html) values are treated as
 midnight UTC on that date.
@@ -284,6 +309,8 @@ try(to_dttm("2024-01-01 12:00:00"))
 #> ✖ Can't convert some values due to invalid or ambiguous date-time format.
 #> • Locations: 1
 #> • Values: "2024-01-01 12:00:00"
+to_dttm("11/13/2018 12:00:00", accepted_datetime_formats = "%m/%d/%Y %H:%M:%S")
+#> [1] "2018-11-13 12:00:00 UTC"
 try(to_dttm(c("2024-01-01T12:00:00Z", "not-a-datetime")))
 #> Error in eval(expr, envir) : 
 #>   `c("2024-01-01T12:00:00Z", "not-a-datetime")` <character> must be
