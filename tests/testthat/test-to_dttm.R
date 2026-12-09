@@ -369,3 +369,165 @@ test_that("to_dttm() converts an empty list to an empty datetime (#392)", {
 test_that("to_dttm() still rejects non-empty lists (#392)", {
   expect_pkg_error_classes(to_dttm(list(1)), "stbl", "coerce", "datetime")
 })
+
+test_that("to_dttm() accepts custom accepted_datetime_formats (#437)", {
+  expect_identical(
+    to_dttm(
+      "11/13/2018 08:00:00",
+      accepted_datetime_formats = "%m/%d/%Y %H:%M:%S"
+    ),
+    as.POSIXct("2018-11-13 08:00:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm(
+      factor("11/13/2018 08:00:00"),
+      accepted_datetime_formats = "%m/%d/%Y %H:%M:%S"
+    ),
+    as.POSIXct("2018-11-13 08:00:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm_scalar(
+      "11/13/2018 08:00:00",
+      accepted_datetime_formats = "%m/%d/%Y %H:%M:%S"
+    ),
+    as.POSIXct("2018-11-13 08:00:00", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() treats a missing offset as wall-clock time in tz (#437)", {
+  expect_identical(
+    to_dttm(
+      "2024-01-01 12:00:00",
+      tz = "America/Chicago",
+      accepted_datetime_formats = "%Y-%m-%d %H:%M:%S"
+    ),
+    as.POSIXct("2024-01-01 12:00:00", tz = "America/Chicago")
+  )
+  expect_identical(
+    to_dttm(
+      "2024-01-01 12:00:00-05:00",
+      accepted_datetime_formats = "%Y-%m-%d %H:%M:%S"
+    ),
+    as.POSIXct("2024-01-01 17:00:00", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() requires one format to work for every element (#437)", {
+  expect_pkg_error_classes(
+    to_dttm(
+      c("2024-01-01 00:00:00", "11/13/2018 08:00:00"),
+      accepted_datetime_formats = "%Y-%m-%d %H:%M:%S"
+    ),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+})
+
+test_that(".format_to_capture_regex() tracks field order (#326)", {
+  parts <- .format_to_capture_regex("%m/%d/%Y")
+  expect_equal(parts$regex, "(\\d{2})/(\\d{2})/(\\d{4})")
+  expect_equal(parts$fields, c("m", "d", "Y"))
+})
+
+test_that(".format_to_capture_regex() handles all specifiers and reordering (#326)", {
+  parts <- .format_to_capture_regex("%Y-%m-%d %H:%M:%S")
+  expect_equal(
+    parts$regex,
+    "(\\d{4})-(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})"
+  )
+  expect_equal(parts$fields, c("Y", "m", "d", "H", "M", "S"))
+})
+
+test_that(".try_dttm_formats() returns early when the first format succeeds (#326)", {
+  result <- .try_dttm_formats(
+    c(
+      "2024-01-01T12:00:00Z",
+      "2024-01-01T12:00:00+05:00",
+      "2024-01-01T12:00:00"
+    ),
+    "%Y-%m-%dT%H:%M:%S",
+    tz = "UTC"
+  )
+  expect_equal(
+    result$parsed,
+    as.POSIXct(
+      c("2024-01-01 12:00:00", "2024-01-01 07:00:00", "2024-01-01 12:00:00"),
+      tz = "UTC"
+    )
+  )
+  expect_equal(result$failures, c(FALSE, FALSE, FALSE))
+})
+
+test_that(".try_dttm_formats() falls back to a later format (#326)", {
+  result <- .try_dttm_formats(
+    c("2024-01-01", "2024-01-02"),
+    c("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"),
+    tz = "UTC"
+  )
+  expect_equal(
+    result$parsed,
+    as.POSIXct(c("2024-01-01", "2024-01-02"), tz = "UTC")
+  )
+  expect_equal(result$failures, c(FALSE, FALSE))
+})
+
+test_that(".try_dttm_formats() treats a missing offset as wall-clock time in tz (#326)", {
+  result <- .try_dttm_formats(
+    "2024-01-01T12:00:00",
+    "%Y-%m-%dT%H:%M:%S",
+    tz = "America/Chicago"
+  )
+  expect_equal(
+    result$parsed,
+    as.POSIXct("2024-01-01 12:00:00", tz = "America/Chicago")
+  )
+  expect_false(result$failures)
+})
+
+test_that(".try_dttm_formats() skips elements that are NA or the wrong shape (#326)", {
+  result <- .try_dttm_formats(
+    c(NA_character_, "not-a-date"),
+    "%Y-%m-%dT%H:%M:%S",
+    tz = "UTC"
+  )
+  expect_true(all(is.na(result$parsed)))
+  expect_equal(result$failures, c(FALSE, TRUE))
+})
+
+test_that(".try_dttm_formats() returns the first format's result when none succeed (#326)", {
+  result <- .try_dttm_formats(
+    "2024-02-30T12:00:00",
+    "%Y-%m-%dT%H:%M:%S",
+    tz = "UTC"
+  )
+  expect_true(is.na(result$parsed))
+  expect_true(result$failures)
+})
+
+test_that(".parse_dttm_matches() defaults missing time fields to midnight (#326)", {
+  parts <- .format_to_capture_regex("%Y-%m-%d")
+  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
+  x <- c("2024-01-01", "2024-06-15")
+  matches <- regmatches(x, regexec(pattern, x))
+  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
+  expect_equal(parsed, as.POSIXct(c("2024-01-01", "2024-06-15"), tz = "UTC"))
+})
+
+test_that(".parse_dttm_matches() returns NA for calendar-invalid dates (#326)", {
+  parts <- .format_to_capture_regex("%Y-%m-%dT%H:%M:%S")
+  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
+  x <- "2024-02-30T12:00:00"
+  matches <- regmatches(x, regexec(pattern, x))
+  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
+  expect_true(is.na(parsed))
+})
+
+test_that(".parse_dttm_matches() applies an explicit UTC offset (#326)", {
+  parts <- .format_to_capture_regex("%Y-%m-%dT%H:%M:%S")
+  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
+  x <- "2024-01-01T12:00:00+05:00"
+  matches <- regmatches(x, regexec(pattern, x))
+  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
+  expect_equal(parsed, as.POSIXct("2024-01-01 07:00:00", tz = "UTC"))
+})

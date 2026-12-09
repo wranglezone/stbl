@@ -373,3 +373,47 @@ test_that("to_date() converts an empty list to an empty date (#392)", {
 test_that("to_date() still rejects non-empty lists (#392)", {
   expect_pkg_error_classes(to_date(list(1)), "stbl", "coerce", "date")
 })
+
+test_that("to_date() accepts custom accepted_datetime_formats (#437)", {
+  expect_identical(
+    to_date("11/13/2018", accepted_datetime_formats = "%m/%d/%Y"),
+    as.Date("2018-11-13")
+  )
+  expect_identical(
+    to_date(
+      "13/11/2018",
+      accepted_datetime_formats = locale_datetime_formats("en_GB.UTF-8")
+    ),
+    as.Date("2018-11-13")
+  )
+  expect_identical(
+    to_date(
+      "2024-01-01T10:30:00",
+      accepted_datetime_formats = locale_datetime_formats("en_US.UTF-8")
+    ),
+    as.Date("2024-01-01")
+  )
+})
+
+test_that("to_date() accepts accepted_datetime_formats for factors and scalars (#437)", {
+  expect_identical(
+    to_date(factor("11/13/2018"), accepted_datetime_formats = "%m/%d/%Y"),
+    as.Date("2018-11-13")
+  )
+  expect_identical(
+    to_date_scalar("11/13/2018", accepted_datetime_formats = "%m/%d/%Y"),
+    as.Date("2018-11-13")
+  )
+})
+
+test_that("to_date() requires one format to work for every element (#437)", {
+  expect_pkg_error_classes(
+    to_date(
+      c("2024-01-01", "11/13/2018"),
+      accepted_datetime_formats = "%m/%d/%Y"
+    ),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+})

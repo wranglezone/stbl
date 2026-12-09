@@ -17,6 +17,7 @@ to_dttm(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -28,6 +29,7 @@ to_datetime(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -49,6 +51,7 @@ to_datetime(
   x,
   ...,
   tz = "UTC",
+  accepted_datetime_formats = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -96,6 +99,16 @@ time zone if it doesn't have one, use \code{tz = resolve_tz(x)} (see
 \code{"seconds"} or \code{"milliseconds"} since the Unix epoch, \code{"days"} since the
 Unix epoch, or \code{"error"} to reject numbers. Ignored for non-numeric input.}
 
+\item{accepted_datetime_formats}{(\code{character}) \code{strptime()}-style format
+strings to try, in order, when parsing a character \code{x}. The first format
+that parses every non-\code{NA} element of \code{x} is used; if none do, the result
+(and any error) is based on the first format tried. The \verb{stabilize_*()}
+functions default to \code{\link[=locale_datetime_formats]{locale_datetime_formats()}}, which starts with the
+unambiguous RFC 3339 shape (\code{"\%Y-\%m-\%d"}, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. \code{to_date()} defaults to \code{"\%Y-\%m-\%d"}, and \code{to_dttm()} defaults to
+\code{NULL} (strict RFC 3339 \code{date-time} parsing).}
+
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
@@ -137,10 +150,10 @@ message is signaled. \code{to_datetime()} is a synonym of \code{to_dttm()}.
 Character vectors must use the \href{https://datatracker.ietf.org/doc/html/rfc3339}{RFC 3339} \code{date-time} format
 (\code{"YYYY-MM-DDTHH:MM:SS"}, optionally followed by fractional seconds and
 either \code{"Z"} or a numeric offset such as \code{"+05:00"}); any other shape is
-rejected (but see \code{\link[=stabilize_dttm]{stabilize_dttm()}}). A space may be used instead of \code{"T"}
-to separate the date and time. All values are normalized to the time zone
-named by \code{tz} (\code{"UTC"} by default); the underlying instant in time is
-preserved, only its display time zone changes.
+rejected unless \code{accepted_datetime_formats} is supplied (see below). A space
+may be used instead of \code{"T"} to separate the date and time. All values are
+normalized to the time zone named by \code{tz} (\code{"UTC"} by default); the
+underlying instant in time is preserved, only its display time zone changes.
 
 Numeric and integer values are interpreted according to \code{treat_number_as}, by
 default as the number of seconds since the Unix epoch (\code{"1970-01-01 00:00:00 UTC"}). Milliseconds are converted to seconds by dividing by 1000, which
@@ -151,6 +164,12 @@ rather than rounds fractional seconds, so a value such as \code{12:00:00.1228} m
 display as \code{12:00:00.122}; the stored value is not affected.
 With \code{treat_number_as = "days"}, numbers are days since the epoch, giving
 midnight UTC. \code{treat_number_as} is ignored for other types of input.
+
+If \code{accepted_datetime_formats} is not \code{NULL}, character vectors are tried
+against each \code{strptime()}-style format in turn (with an optional trailing
+\code{"Z"} or numeric UTC offset), and the first format that parses every non-\code{NA}
+element is used. Values without an offset are interpreted as wall-clock time
+in \code{tz}.
 
 \link[base:Date]{base::Date} values are treated as midnight UTC on that date.
 }
@@ -165,6 +184,7 @@ try(to_dttm(0, treat_number_as = "error"))
 to_dttm(as.Date("2024-01-01"))
 to_dttm(NULL)
 try(to_dttm("2024-01-01 12:00:00"))
+to_dttm("11/13/2018 12:00:00", accepted_datetime_formats = "\%m/\%d/\%Y \%H:\%M:\%S")
 try(to_dttm(c("2024-01-01T12:00:00Z", "not-a-datetime")))
 }
 \seealso{

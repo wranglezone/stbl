@@ -10,6 +10,7 @@ to_dttm_scalar(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   allow_null = FALSE,
   allow_zero_length = FALSE,
   x_arg = caller_arg(x),
@@ -23,6 +24,7 @@ to_datetime_scalar(
   ...,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  accepted_datetime_formats = NULL,
   allow_null = FALSE,
   allow_zero_length = FALSE,
   x_arg = caller_arg(x),
@@ -46,6 +48,16 @@ time zone if it doesn't have one, use \code{tz = resolve_tz(x)} (see
 \item{treat_number_as}{(\code{character(1)}) How to interpret numeric input:
 \code{"seconds"} or \code{"milliseconds"} since the Unix epoch, \code{"days"} since the
 Unix epoch, or \code{"error"} to reject numbers. Ignored for non-numeric input.}
+
+\item{accepted_datetime_formats}{(\code{character}) \code{strptime()}-style format
+strings to try, in order, when parsing a character \code{x}. The first format
+that parses every non-\code{NA} element of \code{x} is used; if none do, the result
+(and any error) is based on the first format tried. The \verb{stabilize_*()}
+functions default to \code{\link[=locale_datetime_formats]{locale_datetime_formats()}}, which starts with the
+unambiguous RFC 3339 shape (\code{"\%Y-\%m-\%d"}, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. \code{to_date()} defaults to \code{"\%Y-\%m-\%d"}, and \code{to_dttm()} defaults to
+\code{NULL} (strict RFC 3339 \code{date-time} parsing).}
 
 \item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 

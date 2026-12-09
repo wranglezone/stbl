@@ -82,10 +82,12 @@ independently of \code{allowed_values}, subject to \code{allow_na}.}
 \item{accepted_datetime_formats}{(\code{character}) \code{strptime()}-style format
 strings to try, in order, when parsing a character \code{x}. The first format
 that parses every non-\code{NA} element of \code{x} is used; if none do, the result
-(and any error) is based on the first format tried. Defaults to
-\code{\link[=locale_datetime_formats]{locale_datetime_formats()}}, which starts with the unambiguous RFC 3339
-shape (\code{"\%Y-\%m-\%d"}, optionally with a time-of-day component) before
-falling back to the current locale's conventional date order.}
+(and any error) is based on the first format tried. The \verb{stabilize_*()}
+functions default to \code{\link[=locale_datetime_formats]{locale_datetime_formats()}}, which starts with the
+unambiguous RFC 3339 shape (\code{"\%Y-\%m-\%d"}, optionally with a time-of-day
+component) before falling back to the current locale's conventional date
+order. \code{to_date()} defaults to \code{"\%Y-\%m-\%d"}, and \code{to_dttm()} defaults to
+\code{NULL} (strict RFC 3339 \code{date-time} parsing).}
 
 \item{allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 }
