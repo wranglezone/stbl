@@ -541,9 +541,12 @@ test_that("to_dttm() handles leap seconds, 24:00:00, and year 0000 (#440)", {
     to_dttm("2024-01-01T24:00:00Z"),
     as.POSIXct("2024-01-02 00:00:00", tz = "UTC")
   )
+  # Compare components: format()'s zero-padding of %Y for years < 1000 varies by
+  # platform.
+  year_zero <- as.POSIXlt(to_dttm("0000-01-01T00:00:00Z"))
   expect_identical(
-    format(to_dttm("0000-01-01T00:00:00Z"), "%Y-%m-%d"),
-    "0000-01-01"
+    c(year_zero$year + 1900L, year_zero$mon, year_zero$mday),
+    c(0L, 0L, 1L)
   )
 })
 
@@ -579,6 +582,13 @@ test_that("to_dttm() matches a literal '.' in accepted formats (#440)", {
   )
   expect_error(
     to_dttm("2024-01-01x05", accepted_datetime_formats = fmt, tz = "UTC")
+  )
+})
+
+test_that(".try_dttm_formats() delegates unsupported formats to R (#440)", {
+  expect_identical(
+    .try_dttm_formats("24-01-01 05", "%y-%m-%d %H", tz = "UTC"),
+    .try_dttm_formats_r("24-01-01 05", "%y-%m-%d %H", tz = "UTC")
   )
 })
 
