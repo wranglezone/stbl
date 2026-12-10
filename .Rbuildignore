@@ -20,3 +20,4 @@
 ^\.posit/assistant$
 ^\.quarto$
 ^man/rmd$
+^scratch$

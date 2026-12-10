@@ -17,8 +17,10 @@
 * New `stabilize_lst_positional()` (and its synonyms `stabilise_lst_positional()`, `stabilize_list_positional()`, `stabilise_list_positional()`, `stabilize_tuple()`, and `stabilise_tuple()`) and `specify_lst_positional()` (with synonyms `specify_list_positional()` and `specify_tuple()`) validate a list positionally, applying a different spec to each element, like JSON Schema tuple arrays (#284).
 * `stabilize_names()`, `stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions accept a list for `required` / `.required` to express conditional requirements, similar to JSON Schema `dependentRequired` (#291).
 * New `stabilize_names()` (and its synonym `stabilise_names()`) and `specify_names()` validate and optionally convert only the names of an object, leaving its class and values alone (#26).
+* The C API gains `stbl_chr_to_date()`, `stbl_chr_to_dttm()`, `stbl_chr_to_time()`, and `stbl_chr_to_dur()` for parsing character vectors in C, and `stbl_check_range_dbl()` for checking whether a number falls within a range. All are declared in `stbl.h` (#440, #441).
 * `to()` gains an explicit `allow_null` argument. `to_each()` gains `to_arg` and `x_class` arguments (forwarded to `spec` when supplied), and `to_one_of()` and `to_any_of()` gain a `to_arg` argument (#419).
 * `to_date()`, `to_dttm()`, `to_date_scalar()`, and `to_dttm_scalar()` (and their synonyms and methods) gain an `accepted_datetime_formats` argument to parse character input with custom `strptime()`-style formats. Defaults preserve the previous behavior (#437).
+* `to_date()`, `to_dttm()`, `to_time()`, and `to_dur()` parse character input in C, making them up to about 100 times faster on large vectors. `stabilize_date()`, `stabilize_dttm()`, and `stabilize_time()` use C for range checks, and an `NA` bound is now ignored instead of failing with an obscure error (#440).
 
 ## Bug fixes
 
@@ -26,6 +28,7 @@
 * `specify_lst()` gains the `.allow_duplicate_names` argument of `stabilize_lst()`, so a specified list stabilizer can allow duplicate names (#400).
 * `to_lst()` and the `to_df()` and `to_fn()` methods now accept an `x_class` argument, like the other `to_*()` functions, and `to()` now passes `x_class` along to `to_lst()` and `to_df()` (#419).
 * `to_date()`, `to_dttm()`, `to_dur()`, `to_time()`, `to_df()`, and `to()` for those classes now convert an empty list to an empty vector of the target type (or a zero-row, zero-column data frame for `to_df()`), consistent with the other `to_*()` functions (#392).
+* `to_dttm()` now errors for wall-clock times that fall in a daylight-saving gap (such as `"2024-03-10 02:30:00"` in `America/New_York`) when parsed with `accepted_datetime_formats`, instead of silently returning midnight of that day. A literal `.` (or other regex metacharacter) in `accepted_datetime_formats` is now matched exactly, and (with multiple formats) a nonexistent local time no longer falls through to a later format (#440).
 * `to_dttm_scalar()`, `stabilize_dttm_scalar()`, and their synonyms and `specify_*()` versions now apply and validate `tz` for length-1 date-times, consistent with `to_dttm()`. Previously a length-1 date-time was returned unchanged, so `tz` was ignored and an invalid `tz` did not error (#423).
 * `specify_chr()` and `specify_chr_scalar()` (and their synonyms) and `to()` now return the function's name instead of `"x"` when `coerce_function = TRUE`, e.g., `specify_chr(coerce_function = TRUE)(mean)` returns `"base::mean"`, as does `to(mean, "a", coerce_function = TRUE)` (#394, #395).
 

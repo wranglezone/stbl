@@ -162,6 +162,19 @@ test_that("to_dur() converts difftime values, preserving their unit (#295)", {
   )
 })
 
+test_that("to_dur() matches lubridate for every difftime unit (#440)", {
+  given <- c(1, -1, 0.5, -2.75, 0, NA, NaN, 90.123, 1e6)
+  for (unit in c("secs", "mins", "hours", "days", "weeks")) {
+    x <- as.difftime(given, units = unit)
+    expect_identical(to_dur(x), lubridate::as.period(x))
+  }
+})
+
+test_that("to_dur() keeps names on difftime input (#440)", {
+  given <- as.difftime(c(a = 1, b = 2), units = "hours")
+  expect_identical(names(to_dur(given)), c("a", "b"))
+})
+
 test_that("to_dur() converts hms values via the difftime path (#295)", {
   given <- hms::hms(0, 20, 13)
   expect_identical(to_dur(given), lubridate::as.period(given))
@@ -311,4 +324,33 @@ test_that("to_dur() converts an empty list to an empty duration (#392)", {
 
 test_that("to_dur() still rejects non-empty lists (#392)", {
   expect_pkg_error_classes(to_dur(list(1)), "stbl", "coerce", "duration")
+})
+
+test_that("to_dur() rejects empty duration designators (#440)", {
+  expect_pkg_error_classes(
+    to_dur("PT"),
+    "stbl",
+    "incompatible_values",
+    "duration"
+  )
+  expect_pkg_error_classes(
+    to_dur("P"),
+    "stbl",
+    "incompatible_values",
+    "duration"
+  )
+})
+
+test_that("to_dur() parses all components (#440)", {
+  expect_identical(
+    to_dur("P1Y2M3DT4H5M6S"),
+    lubridate::period(
+      year = 1,
+      month = 2,
+      day = 3,
+      hour = 4,
+      minute = 5,
+      second = 6
+    )
+  )
 })

@@ -8,6 +8,11 @@ expected_c_symbols <- c(
   "stbl_chr_are_dblish",
   "stbl_chr_are_fctish",
   "stbl_chr_to_fct",
+  # chr -> date/time
+  "stbl_chr_to_date",
+  "stbl_chr_to_dttm",
+  "stbl_chr_to_time",
+  "stbl_chr_to_dur",
   # dbl -> *
   "stbl_dbl_to_int",
   "stbl_dbl_are_intish",
@@ -54,6 +59,7 @@ expected_c_symbols <- c(
   "stbl_check_max_dbl",
   "stbl_check_min_dbl_exclusive",
   "stbl_check_max_dbl_exclusive",
+  "stbl_check_range_dbl",
   # reconcile
   "stbl_reconcile"
 )

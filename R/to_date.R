@@ -186,7 +186,9 @@ to_date.numeric <- function(
 #' @returns A [base::Date] vector.
 #' @keywords internal
 .days_to_date <- function(x) {
-  as.Date(x, origin = "1970-01-01")
+  # Same result as as.Date(x, origin = "1970-01-01"), without the round trip
+  # through the origin date.
+  .Date(unclass(x) + 0)
 }
 
 #' Convert seconds or milliseconds since the Unix epoch to dates

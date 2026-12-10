@@ -130,24 +130,10 @@ to_dttm.character <- function(
       x_class = x_class
     ))
   }
-  not_na <- !is.na(x)
-  # RFC 3339 date-time, with an optional space instead of "T" and optional
-  # fractional seconds.
-  pattern <- paste0(
-    "^(\\d{4})-(\\d{2})-(\\d{2})[Tt ](\\d{2}):(\\d{2}):(\\d{2})",
-    "(\\.\\d+)?(Z|z|[+-]\\d{2}:\\d{2})$"
-  )
-  matches <- regmatches(x, regexec(pattern, x))
-  well_shaped <- lengths(matches) > 0L
-  parsed <- as.POSIXct(rep(NA_character_, length(x)), tz = tz)
-  to_parse <- not_na & well_shaped
-  if (any(to_parse)) {
-    parsed[to_parse] <- .parse_dttm_parts(matches[to_parse])
-  }
-  failures <- not_na & (!well_shaped | is.na(parsed))
+  res <- .Call(stbl_chr_to_dttm, x, NULL)
   .check_conversion_failures(
     x,
-    failures,
+    !res[["valid"]],
     x_class,
     .datetime_type_obj(),
     "invalid or ambiguous date-time format",
@@ -155,7 +141,7 @@ to_dttm.character <- function(
     call,
     to_arg
   )
-  attr(parsed, "tzone") <- tz
+  parsed <- .POSIXct(res[["result"]], tz = tz)
   return(.copy_names(parsed, x))
 }
 
@@ -187,36 +173,6 @@ to_dttm.character <- function(
   )
   attr(result$parsed, "tzone") <- tz
   return(.copy_names(result$parsed, x))
-}
-
-#' Parse the regex captures from `to_dttm.character()` into instants
-#'
-#' @param matches `(list)` A list of character vectors, each the result of
-#'   [regmatches()] on a single well-shaped RFC 3339 date-time string: the full
-#'   match followed by year, month, day, hour, minute, second, optional
-#'   fractional seconds, and the time zone offset.
-#' @returns A [base::POSIXct] vector (in UTC) the same length as `matches`, with
-#'   `NA` at any position that describes an impossible date-time (such as
-#'   `"2024-02-30"`).
-#' @keywords internal
-.parse_dttm_parts <- function(matches) {
-  parts <- do.call(rbind, matches)
-  frac_chr <- parts[, 8]
-  frac_seconds <- ifelse(frac_chr == "", 0, as.numeric(paste0("0", frac_chr)))
-  # ISOdatetime() (unlike as.POSIXct(format = ...)) returns NA for out-of-range
-  # components instead of rolling over, so it doubles as the calendar validity
-  # check.
-  naive_utc <- ISOdatetime(
-    year = as.integer(parts[, 2]),
-    month = as.integer(parts[, 3]),
-    day = as.integer(parts[, 4]),
-    hour = as.integer(parts[, 5]),
-    min = as.integer(parts[, 6]),
-    sec = as.integer(parts[, 7]),
-    tz = "UTC"
-  )
-  offset_seconds <- .parse_dttm_offset(parts[, 9])
-  return(naive_utc - offset_seconds + frac_seconds)
 }
 
 #' Convert an RFC 3339 time-offset to a number of seconds
@@ -315,7 +271,9 @@ to_dttm.numeric <- function(
   if (treat_number_as == "milliseconds") {
     x <- x / 1000
   }
-  return(as.POSIXct(x, origin = "1970-01-01", tz = tz))
+  # Same result as as.POSIXct(x, origin = "1970-01-01", tz = tz), without the
+  # round trip through the origin date-time.
+  return(.POSIXct(unclass(x) + 0, tz = tz))
 }
 
 #' @export
@@ -495,6 +453,50 @@ to_datetime_scalar <- to_dttm_scalar
 #'   `failures` (a logical vector, the same length as `x`).
 #' @keywords internal
 .try_dttm_formats <- function(x, formats, tz) {
+  res <- .Call(stbl_chr_to_dttm, x, formats)
+  if (is.null(res)) {
+    # The formats use something the C parser doesn't handle (for example %y or
+    # %b, or the same specifier twice).
+    return(.try_dttm_formats_r(x, formats, tz))
+  }
+  parsed <- res[["result"]]
+  failures <- !res[["valid"]]
+  local <- res[["local"]]
+  if (any(local)) {
+    parsed[local] <- .wall_clock_to_instant(parsed[local], tz)
+    failures <- failures | (local & is.na(parsed))
+  }
+  list(parsed = .POSIXct(parsed, tz = tz), failures = failures)
+}
+
+#' Reinterpret wall-clock readings as local time in a time zone
+#'
+#' @param secs `(numeric)` Seconds since the epoch, where each value is the
+#'   wall-clock reading (date and time of day) to interpret as if it were in
+#'   UTC.
+#' @param tz `(character(1))` A validated time zone.
+#' @returns A numeric vector of seconds since the epoch for the same
+#'   wall-clock readings in `tz`; `NA` for readings that don't exist in `tz`.
+#' @keywords internal
+.wall_clock_to_instant <- function(secs, tz) {
+  if (tz %in% c("UTC", "GMT", "Etc/UTC", "Etc/GMT")) {
+    return(secs)
+  }
+  fields <- as.POSIXlt(.POSIXct(secs, tz = "UTC"))
+  # Let the time zone decide whether daylight saving time applies.
+  fields$isdst <- -1L
+  as.numeric(as.POSIXct(fields, tz = tz))
+}
+
+#' Try candidate date-time formats against a character vector, in base R
+#'
+#' The general (slower) implementation of [.try_dttm_formats()], used for
+#' formats that the C parser doesn't support.
+#'
+#' @inheritParams .try_dttm_formats
+#' @returns A list with `parsed` and `failures`, as for [.try_dttm_formats()].
+#' @keywords internal
+.try_dttm_formats_r <- function(x, formats, tz) {
   not_na <- !is.na(x)
   offset_group <- "(Z|z|[+-]\\d{2}:\\d{2})?"
   first <- NULL

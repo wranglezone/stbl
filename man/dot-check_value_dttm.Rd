@@ -38,9 +38,9 @@ source of error messages.}
 \code{NULL}, invisibly, if \code{x} passes all checks.
 }
 \description{
-Base R has no C-level range routines for \link[base:POSIXct]{base::POSIXct} as it does for
-double, so the comparisons are performed in plain R. \code{min_value},
-\code{max_value}, and \code{allowed_values} are converted to \link[base:POSIXct]{base::POSIXct} first so
-that character or numeric bounds are accepted.
+The range comparisons are performed on the underlying doubles with the C
+routines used for double vectors. \code{min_value}, \code{max_value}, and
+\code{allowed_values} are converted to \link[base:POSIXct]{base::POSIXct} first so that character or
+numeric bounds are accepted.
 }
 \keyword{internal}

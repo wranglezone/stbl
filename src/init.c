@@ -19,6 +19,12 @@ SEXP stbl_chr_are_dblish(SEXP x);
 SEXP stbl_chr_are_fctish(SEXP x, SEXP levels, SEXP to_na);
 SEXP stbl_chr_to_fct(SEXP value, SEXP levels, SEXP ordered);
 
+/* chr -> date/time */
+SEXP stbl_chr_to_date(SEXP x, SEXP formats);
+SEXP stbl_chr_to_dttm(SEXP x, SEXP formats);
+SEXP stbl_chr_to_time(SEXP x);
+SEXP stbl_chr_to_dur(SEXP x);
+
 /* dbl -> * */
 SEXP stbl_dbl_to_int(SEXP x);
 SEXP stbl_dbl_are_intish(SEXP x);
@@ -82,6 +88,7 @@ SEXP stbl_check_min_dbl(SEXP x, SEXP min_val);
 SEXP stbl_check_max_dbl(SEXP x, SEXP max_val);
 SEXP stbl_check_min_dbl_exclusive(SEXP x, SEXP min_val);
 SEXP stbl_check_max_dbl_exclusive(SEXP x, SEXP max_val);
+SEXP stbl_check_range_dbl(SEXP x, SEXP bound, SEXP direction, SEXP exclusive);
 
 /* reconcile */
 SEXP stbl_reconcile(SEXP values);
@@ -93,6 +100,11 @@ static const R_CallMethodDef callMethods[] = {
   /* chr -> fn */
   {"stbl_chr_are_fnish",   (DL_FUNC) &stbl_chr_are_fnish,   1},
   {"stbl_chr_to_fn",       (DL_FUNC) &stbl_chr_to_fn,       2},
+  /* chr -> date/time */
+  {"stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date,     2},
+  {"stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm,     2},
+  {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
+  {"stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur,      1},
   /* chr -> * */
   {"stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl,      1},
   {"stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish,  1},
@@ -148,6 +160,7 @@ static const R_CallMethodDef callMethods[] = {
   {"stbl_check_max_dbl",             (DL_FUNC) &stbl_check_max_dbl,             2},
   {"stbl_check_min_dbl_exclusive",   (DL_FUNC) &stbl_check_min_dbl_exclusive,   2},
   {"stbl_check_max_dbl_exclusive",   (DL_FUNC) &stbl_check_max_dbl_exclusive,   2},
+  {"stbl_check_range_dbl",           (DL_FUNC) &stbl_check_range_dbl,           4},
   /* reconcile */
   {"stbl_reconcile",      (DL_FUNC) &stbl_reconcile,      1},
   /* to */
@@ -172,6 +185,11 @@ void R_init_stbl(DllInfo* dll) {
   R_RegisterCCallable("stbl", "stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish);
   R_RegisterCCallable("stbl", "stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish);
   R_RegisterCCallable("stbl", "stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct);
+  /* chr -> date/time */
+  R_RegisterCCallable("stbl", "stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date);
+  R_RegisterCCallable("stbl", "stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm);
+  R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
+  R_RegisterCCallable("stbl", "stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur);
   /* dbl -> * */
   R_RegisterCCallable("stbl", "stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int);
   R_RegisterCCallable("stbl", "stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish);
@@ -218,6 +236,7 @@ void R_init_stbl(DllInfo* dll) {
   R_RegisterCCallable("stbl", "stbl_check_max_dbl",           (DL_FUNC) &stbl_check_max_dbl);
   R_RegisterCCallable("stbl", "stbl_check_min_dbl_exclusive", (DL_FUNC) &stbl_check_min_dbl_exclusive);
   R_RegisterCCallable("stbl", "stbl_check_max_dbl_exclusive", (DL_FUNC) &stbl_check_max_dbl_exclusive);
+  R_RegisterCCallable("stbl", "stbl_check_range_dbl",         (DL_FUNC) &stbl_check_range_dbl);
   /* reconcile */
   R_RegisterCCallable("stbl", "stbl_reconcile",      (DL_FUNC) &stbl_reconcile);
   /* to */

@@ -213,3 +213,8 @@ test_that("stabilize_time_scalar() respects treat_number_as (#387)", {
     hms::hms(0, 20, 13)
   )
 })
+
+test_that("stabilize_time() ignores an NA bound (#440)", {
+  given <- hms::hms(c(60, NA))
+  expect_identical(stabilize_time(given, min_value = NA), given)
+})

@@ -531,3 +531,72 @@ test_that(".parse_dttm_matches() applies an explicit UTC offset (#326)", {
   parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
   expect_equal(parsed, as.POSIXct("2024-01-01 07:00:00", tz = "UTC"))
 })
+
+test_that("to_dttm() handles leap seconds, 24:00:00, and year 0000 (#440)", {
+  expect_identical(
+    to_dttm("2016-12-31T23:59:60Z"),
+    as.POSIXct("2017-01-01 00:00:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm("2024-01-01T24:00:00Z"),
+    as.POSIXct("2024-01-02 00:00:00", tz = "UTC")
+  )
+  # Compare components: format()'s zero-padding of %Y for years < 1000 varies by
+  # platform.
+  year_zero <- as.POSIXlt(to_dttm("0000-01-01T00:00:00Z"))
+  expect_identical(
+    c(year_zero$year + 1900L, year_zero$mon, year_zero$mday),
+    c(0L, 0L, 1L)
+  )
+})
+
+test_that("to_dttm() applies RFC 3339 offsets (#440)", {
+  expect_identical(
+    to_dttm("2024-01-01T12:00:00+05:30"),
+    as.POSIXct("2024-01-01 06:30:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm("2024-01-01T00:00:00-01:00"),
+    as.POSIXct("2024-01-01 01:00:00", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() errors for wall-clock times in a DST gap (#440)", {
+  expect_pkg_error_classes(
+    to_dttm(
+      "2024-03-10 02:30:00",
+      accepted_datetime_formats = "%Y-%m-%d %H:%M:%S",
+      tz = "America/New_York"
+    ),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+})
+
+test_that("to_dttm() matches a literal '.' in accepted formats (#440)", {
+  fmt <- "%Y-%m-%d.%H"
+  expect_identical(
+    to_dttm("2024-01-01.05", accepted_datetime_formats = fmt, tz = "UTC"),
+    as.POSIXct("2024-01-01 05:00:00", tz = "UTC")
+  )
+  expect_error(
+    to_dttm("2024-01-01x05", accepted_datetime_formats = fmt, tz = "UTC")
+  )
+})
+
+test_that(".try_dttm_formats() delegates unsupported formats to R (#440)", {
+  expect_identical(
+    .try_dttm_formats("24-01-01 05", "%y-%m-%d %H", tz = "UTC"),
+    .try_dttm_formats_r("24-01-01 05", "%y-%m-%d %H", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() falls back to R for unsupported formats (#440)", {
+  expect_null(.Call(stbl_chr_to_dttm, "2024-01-01 5PM", "%Y-%m-%d %I%p"))
+  expect_null(.Call(stbl_chr_to_dttm, "2024-01-01", "%Y-%m-%d-%d"))
+  expect_identical(
+    .try_dttm_formats("2024-01-01 05", "%Y-%m-%d %H", tz = "UTC"),
+    .try_dttm_formats_r("2024-01-01 05", "%Y-%m-%d %H", tz = "UTC")
+  )
+})

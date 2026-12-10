@@ -24,9 +24,16 @@
 #'   vector, and `valid`, a logical vector indicating whether each element was
 #'   successfully converted without losing information. `.x_are_yish()`: A
 #'   logical vector indicating whether each element of `x` can be converted to
-#'   the target type. `.check_min_dbl()`, `.check_max_dbl()`,
-#'   `.check_min_dbl_exclusive()`, and `.check_max_dbl_exclusive()`: `NULL` if
-#'   all values pass the check, otherwise a vector of failing indices.
+#'   the target type. `.chr_to_date()`, `.chr_to_dttm()`, `.chr_to_time()`, and
+#'   `.chr_to_dur()` also return a list with `result` and `valid`, but `result`
+#'   is a number of days (`.chr_to_date()`) or seconds since the epoch
+#'   (`.chr_to_dttm()`, `.chr_to_time()`), or a list of six vectors of duration
+#'   components (`.chr_to_dur()`). `.chr_to_dttm()` adds `local`, a logical
+#'   vector flagging elements parsed without a UTC offset. `.chr_to_date()` and
+#'   `.chr_to_dttm()` return `NULL` if `formats` contains an unsupported format.
+#'   `.check_min_dbl()`, `.check_max_dbl()`, `.check_min_dbl_exclusive()`,
+#'   `.check_max_dbl_exclusive()`, and `.check_range_dbl()`: `NULL` if all
+#'   values pass the check, otherwise a vector of failing indices.
 #' @keywords internal
 #' @name c_x_to_y
 .chr_to_lgl <- function(x) {
@@ -46,6 +53,26 @@
 #' @rdname c_x_to_y
 .chr_are_fctish <- function(x, levels = NULL, to_na = character()) {
   .Call(stbl_chr_are_fctish, x, levels, to_na)
+}
+
+#' @rdname c_x_to_y
+.chr_to_date <- function(x, formats = "%Y-%m-%d") {
+  .Call(stbl_chr_to_date, x, formats)
+}
+
+#' @rdname c_x_to_y
+.chr_to_dttm <- function(x, formats = NULL) {
+  .Call(stbl_chr_to_dttm, x, formats)
+}
+
+#' @rdname c_x_to_y
+.chr_to_time <- function(x) {
+  .Call(stbl_chr_to_time, x)
+}
+
+#' @rdname c_x_to_y
+.chr_to_dur <- function(x) {
+  .Call(stbl_chr_to_dur, x)
 }
 
 # dbl -> * ----
@@ -249,4 +276,9 @@
 #' @rdname c_x_to_y
 .check_max_dbl_exclusive <- function(x, max_val) {
   .Call(stbl_check_max_dbl_exclusive, x, max_val)
+}
+
+#' @rdname c_x_to_y
+.check_range_dbl <- function(x, bound, direction, exclusive = FALSE) {
+  .Call(stbl_check_range_dbl, x, bound, direction, exclusive)
 }

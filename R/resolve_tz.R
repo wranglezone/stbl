@@ -66,7 +66,7 @@ resolve_tz <- function(
   if (is_local) {
     tz <- Sys.timezone()
   }
-  if (!is.na(tz) && tz %in% OlsonNames()) {
+  if (!is.na(tz) && tz %in% .olson_names()) {
     return(tz)
   }
   .stop_bad_tz(tz, is_local, x_arg, call)
@@ -117,3 +117,20 @@ resolve_tz <- function(
     )
   )
 }
+
+#' Cached time zone names
+#'
+#' [OlsonNames()] reads the time zone database from disk on every call, which
+#' takes tens of milliseconds, so the result is computed once per session.
+#'
+#' @returns A character vector of time zone names.
+#' @keywords internal
+.olson_names <- local({
+  cache <- NULL
+  function() {
+    if (is.null(cache)) {
+      cache <<- OlsonNames()
+    }
+    cache
+  }
+})

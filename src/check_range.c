@@ -1,6 +1,7 @@
 #include <R.h>
 #include <Rinternals.h>
 #include <R_ext/Arith.h>
+#include <string.h>
 
 /*
  * Scan a REALSXP or INTSXP vector for values below (type=0) or above
@@ -167,4 +168,31 @@ SEXP stbl_check_min_dbl_exclusive(SEXP x, SEXP min_val) {
  */
 SEXP stbl_check_max_dbl_exclusive(SEXP x, SEXP max_val) {
   return check_range_impl(x, max_val, 1, 1);
+}
+
+/*
+ * stbl_check_range_dbl: one entry point for all four range checks above.
+ *
+ * x         - a REALSXP or INTSXP vector
+ * bound     - a length-1 REALSXP scalar
+ * direction - "low" (fail below the bound) or "high" (fail above the bound)
+ * exclusive - TRUE if the bound itself also fails
+ *
+ * Returns R_NilValue (NULL) if all values pass, otherwise an INTSXP of
+ * 1-based failure indices.
+ */
+SEXP stbl_check_range_dbl(SEXP x, SEXP bound, SEXP direction, SEXP exclusive) {
+  if (TYPEOF(direction) != STRSXP || XLENGTH(direction) != 1) {
+    Rf_error("`direction` must be a single string.");
+  }
+  const char* dir = CHAR(STRING_ELT(direction, 0));
+  int type;
+  if (strcmp(dir, "low") == 0) {
+    type = 0;
+  } else if (strcmp(dir, "high") == 0) {
+    type = 1;
+  } else {
+    Rf_error("`direction` must be \"low\" or \"high\".");
+  }
+  return check_range_impl(x, bound, type, Rf_asLogical(exclusive) == 1);
 }

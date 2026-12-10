@@ -306,3 +306,23 @@ test_that("stabilize_date*() respect tz for epoch numbers (#381)", {
     expected
   )
 })
+
+test_that("stabilize_date() ignores an NA bound and NA values (#440)", {
+  given <- as.Date(c("2024-01-01", NA))
+  expect_identical(stabilize_date(given, min_value = NA), given)
+  expect_identical(stabilize_date(given, max_value = NA), given)
+})
+
+test_that("stabilize_date() reports min and max failure locations (#440)", {
+  given <- as.Date(c("2023-01-01", NA, "2024-06-01", "2025-01-01"))
+  expect_pkg_error_classes(
+    stabilize_date(given, min_value = "2024-01-01", max_value = "2024-12-31"),
+    "stbl",
+    "outside_range"
+  )
+  err <- rlang::catch_cnd(
+    stabilize_date(given, min_value = "2024-01-01", max_value = "2024-12-31"),
+    "rlang_error"
+  )
+  expect_identical(err$locations, c(1L, 4L))
+})

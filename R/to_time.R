@@ -93,22 +93,11 @@ to_time.character <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  rlang::check_installed(
-    "hms",
-    reason = "to parse character time-of-day values"
-  )
-  not_na <- !is.na(x)
   # RFC 3339 full-time: partial-time (with optional fractional seconds)
   # followed by a mandatory time-offset.
-  pattern <- "^(\\d{2}):(\\d{2}):(\\d{2})(\\.\\d+)?(Z|z|[+-]\\d{2}:\\d{2})$"
-  matches <- regmatches(x, regexec(pattern, x))
-  well_shaped <- lengths(matches) > 0L
-  utc_seconds <- rep(NA_real_, length(x))
-  to_parse <- not_na & well_shaped
-  if (any(to_parse)) {
-    utc_seconds[to_parse] <- .parse_time_parts(matches[to_parse])
-  }
-  failures <- not_na & (!well_shaped | is.na(utc_seconds))
+  res <- .Call(stbl_chr_to_time, x)
+  utc_seconds <- res[["result"]]
+  failures <- !res[["valid"]]
   .check_conversion_failures(
     x,
     failures,
@@ -119,34 +108,12 @@ to_time.character <- function(
     call,
     to_arg
   )
+  # Checked last so that invalid input is reported even without hms installed.
+  rlang::check_installed(
+    "hms",
+    reason = "to parse character time-of-day values"
+  )
   return(.copy_names(hms::as_hms(utc_seconds), x))
-}
-
-#' Parse the regex captures from `to_time.character()` into seconds
-#'
-#' @param matches `(list)` A list of character vectors, each the result of
-#'   [regmatches()] on a single well-shaped RFC 3339 `full-time` string: the
-#'   full match followed by hour, minute, second, optional fractional seconds,
-#'   and the time-offset.
-#' @returns A numeric vector the same length as `matches`, giving the UTC
-#'   time-of-day in seconds since midnight (always in `[0, 86400)`), or `NA` at
-#'   any position that describes an impossible time (such as `"25:00:00Z"`).
-#' @keywords internal
-.parse_time_parts <- function(matches) {
-  parts <- do.call(rbind, matches)
-  hour <- as.integer(parts[, 2])
-  minute <- as.integer(parts[, 3])
-  # RFC 3339 permits a value of 60 in the seconds place to represent a leap
-  # second; that case is handled naturally by the modulo wraparound below.
-  second <- as.integer(parts[, 4])
-  frac_chr <- parts[, 5]
-  frac_seconds <- ifelse(frac_chr == "", 0, as.numeric(paste0("0", frac_chr)))
-  valid <- hour <= 23L & minute <= 59L & second <= 60L
-  offset_seconds <- .parse_dttm_offset(parts[, 6])
-  local_seconds <- hour * 3600 + minute * 60 + second + frac_seconds
-  utc_seconds <- (local_seconds - offset_seconds) %% 86400
-  utc_seconds[!valid] <- NA_real_
-  return(utc_seconds)
 }
 
 #' @export
@@ -177,9 +144,9 @@ to_time.POSIXct <- function(x, ..., call = caller_env()) {
     reason = "to extract time-of-day from POSIXct values"
   )
   # Normalize to UTC before extracting the time-of-day so the result does not
-  # depend on the instant's display time zone.
-  attr(x, "tzone") <- "UTC"
-  return(.copy_names(hms::as_hms(x), x))
+  # depend on the instant's display time zone. Time-of-day in UTC is just the
+  # seconds since the last UTC midnight.
+  return(.copy_names(hms::as_hms(as.double(unclass(x)) %% 86400), x))
 }
 
 #' @export
@@ -209,10 +176,6 @@ to_time.numeric <- function(
       call = call
     )
   }
-  rlang::check_installed(
-    "hms",
-    reason = "to convert numeric values to a time of day"
-  )
   # Convert to seconds since midnight. Anything outside a single day doesn't
   # unambiguously resolve to a time of day.
   seconds <- switch(
@@ -238,6 +201,10 @@ to_time.numeric <- function(
     call,
     to_arg
   )
+  rlang::check_installed(
+    "hms",
+    reason = "to convert numeric values to a time of day"
+  )
   return(.copy_names(hms::as_hms(seconds), x))
 }
 
@@ -251,10 +218,6 @@ to_time.difftime <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  rlang::check_installed(
-    "hms",
-    reason = "to convert difftime values to a time of day"
-  )
   # This also handles hms::hms() input (class c("hms", "difftime")), since
   # there is no to_time.hms() method; hms values that are already valid times
   # of day round-trip through this path unchanged.
