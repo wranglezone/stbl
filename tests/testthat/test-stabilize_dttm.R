@@ -317,3 +317,8 @@ test_that("stabilize_dttm_scalar() respects treat_number_as (#372)", {
     as.POSIXct("2024-01-01 12:00:00", tz = "UTC")
   )
 })
+
+test_that("stabilize_dttm() ignores an NA bound (#440)", {
+  given <- as.POSIXct(c("2024-01-01", NA), tz = "UTC")
+  expect_identical(stabilize_dttm(given, max_value = NA), given)
+})

@@ -9,6 +9,10 @@ SEXP (*stbl_chr_to_dbl)(SEXP)                 = NULL;
 SEXP (*stbl_chr_are_dblish)(SEXP)             = NULL;
 SEXP (*stbl_chr_are_fctish)(SEXP, SEXP, SEXP) = NULL;
 SEXP (*stbl_chr_to_fct)(SEXP, SEXP, SEXP)     = NULL;
+SEXP (*stbl_chr_to_date)(SEXP, SEXP)             = NULL;
+SEXP (*stbl_chr_to_dttm)(SEXP, SEXP)             = NULL;
+SEXP (*stbl_chr_to_time)(SEXP)                    = NULL;
+SEXP (*stbl_chr_to_dur)(SEXP)                     = NULL;
 
 /* dbl -> * */
 SEXP (*stbl_dbl_to_int)(SEXP)                 = NULL;
@@ -62,6 +66,7 @@ SEXP (*stbl_check_min_dbl)(SEXP, SEXP)           = NULL;
 SEXP (*stbl_check_max_dbl)(SEXP, SEXP)           = NULL;
 SEXP (*stbl_check_min_dbl_exclusive)(SEXP, SEXP) = NULL;
 SEXP (*stbl_check_max_dbl_exclusive)(SEXP, SEXP) = NULL;
+SEXP (*stbl_check_range_dbl)(SEXP, SEXP, SEXP, SEXP) = NULL;
 
 /* reconcile */
 SEXP (*stbl_reconcile)(SEXP)                                   = NULL;
@@ -79,6 +84,10 @@ void stbl_init_api(void) {
   stbl_chr_are_dblish = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_dblish");
   stbl_chr_are_fctish = (SEXP (*)(SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_are_fctish");
   stbl_chr_to_fct     = (SEXP (*)(SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_to_fct");
+  stbl_chr_to_date = (SEXP (*)(SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_to_date");
+  stbl_chr_to_dttm = (SEXP (*)(SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_to_dttm");
+  stbl_chr_to_time = (SEXP (*)(SEXP)) R_GetCCallable("stbl", "stbl_chr_to_time");
+  stbl_chr_to_dur = (SEXP (*)(SEXP)) R_GetCCallable("stbl", "stbl_chr_to_dur");
   /* dbl -> * */
   stbl_dbl_to_int     = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_dbl_to_int");
   stbl_dbl_are_intish = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_dbl_are_intish");
@@ -125,6 +134,7 @@ void stbl_init_api(void) {
   stbl_check_max_dbl           = (SEXP (*)(SEXP, SEXP)) R_GetCCallable("stbl", "stbl_check_max_dbl");
   stbl_check_min_dbl_exclusive = (SEXP (*)(SEXP, SEXP)) R_GetCCallable("stbl", "stbl_check_min_dbl_exclusive");
   stbl_check_max_dbl_exclusive = (SEXP (*)(SEXP, SEXP)) R_GetCCallable("stbl", "stbl_check_max_dbl_exclusive");
+  stbl_check_range_dbl         = (SEXP (*)(SEXP, SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_check_range_dbl");
   /* reconcile */
   stbl_reconcile      = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_reconcile");
   /* to */

@@ -1546,3 +1546,83 @@ test_that(".reconcile() requires a non-empty list (#414)", {
   expect_error(.reconcile(list()), "non-empty|at least one")
   expect_error(.reconcile(1:3), "at least one")
 })
+
+# chr -> date/time -------------------------------------------------------------
+
+test_that(".chr_to_date() parses dates (#440)", {
+  expect_identical(
+    .chr_to_date(c("2024-01-02", NA, "nope")),
+    list(result = c(19724, NA, NA), valid = c(TRUE, TRUE, FALSE))
+  )
+})
+
+test_that(".chr_to_date() tries each format in turn (#440)", {
+  expect_identical(
+    .chr_to_date("02/01/2024", c("%Y-%m-%d", "%d/%m/%Y"))$result,
+    19724
+  )
+})
+
+test_that(".chr_to_date() returns NULL for unsupported formats (#440)", {
+  expect_null(.chr_to_date("2024-01-02", "%b %d %Y"))
+})
+
+test_that(".chr_to_dttm() parses RFC 3339 date-times (#440)", {
+  expect_identical(
+    .chr_to_dttm("2024-01-02T03:04:05Z"),
+    list(result = 1704164645, valid = TRUE, local = FALSE)
+  )
+})
+
+test_that(".chr_to_dttm() flags local times from custom formats (#440)", {
+  res <- .chr_to_dttm("2024-01-02 03:04:05", "%Y-%m-%d %H:%M:%S")
+  expect_identical(res$result, 1704164645)
+  expect_true(res$local)
+})
+
+test_that(".chr_to_dttm() returns NULL for unsupported formats (#440)", {
+  expect_null(.chr_to_dttm("2024-01-02", "%b %d %Y"))
+})
+
+test_that(".chr_to_time() parses RFC 3339 times (#440)", {
+  expect_identical(
+    .chr_to_time(c("01:00:00Z", "bad")),
+    list(result = c(3600, NA), valid = c(TRUE, FALSE))
+  )
+})
+
+test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
+  res <- .chr_to_dur(c("P1Y2M3DT4H5M6S", "bad"))
+  expect_identical(res$valid, c(TRUE, FALSE))
+  expect_identical(
+    vapply(res$result, function(part) part[[1]], double(1)),
+    c(1, 2, 3, 4, 5, 6)
+  )
+})
+
+# .check_range_dbl() ---------------------------------------------------------
+
+test_that(".check_range_dbl() matches the specific range checks (#440)", {
+  given <- c(0, 1, 2, 3, NA)
+  expect_identical(
+    .check_range_dbl(given, 2, "low"),
+    .check_min_dbl(given, 2)
+  )
+  expect_identical(
+    .check_range_dbl(given, 2, "high"),
+    .check_max_dbl(given, 2)
+  )
+  expect_identical(
+    .check_range_dbl(given, 2, "low", exclusive = TRUE),
+    .check_min_dbl_exclusive(given, 2)
+  )
+  expect_identical(
+    .check_range_dbl(given, 2, "high", exclusive = TRUE),
+    .check_max_dbl_exclusive(given, 2)
+  )
+})
+
+test_that(".check_range_dbl() rejects a bad direction (#440)", {
+  expect_error(.check_range_dbl(1, 1, "middle"), "must be")
+  expect_error(.check_range_dbl(1, 1, c("low", "high")), "single string")
+})

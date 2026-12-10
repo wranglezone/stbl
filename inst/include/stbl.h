@@ -13,6 +13,10 @@ extern SEXP (*stbl_chr_to_dbl)(SEXP);
 extern SEXP (*stbl_chr_are_dblish)(SEXP);
 extern SEXP (*stbl_chr_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_chr_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_chr_to_date)(SEXP, SEXP);
+extern SEXP (*stbl_chr_to_dttm)(SEXP, SEXP);
+extern SEXP (*stbl_chr_to_time)(SEXP);
+extern SEXP (*stbl_chr_to_dur)(SEXP);
 
 /* dbl -> * */
 extern SEXP (*stbl_dbl_to_int)(SEXP);
@@ -66,6 +70,11 @@ extern SEXP (*stbl_check_min_dbl)(SEXP, SEXP);
 extern SEXP (*stbl_check_max_dbl)(SEXP, SEXP);
 extern SEXP (*stbl_check_min_dbl_exclusive)(SEXP, SEXP);
 extern SEXP (*stbl_check_max_dbl_exclusive)(SEXP, SEXP);
+
+/* stbl_check_range_dbl(x, bound, direction, exclusive) is the same check with
+ * the variant chosen by arguments: `direction` is "low" or "high" and
+ * `exclusive` is a logical(1). `bound` must be a length-1 double. */
+extern SEXP (*stbl_check_range_dbl)(SEXP, SEXP, SEXP, SEXP);
 
 /* reconcile
  *

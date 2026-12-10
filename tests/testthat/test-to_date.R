@@ -417,3 +417,27 @@ test_that("to_date() requires one format to work for every element (#437)", {
     "date"
   )
 })
+
+test_that("to_date() C parser matches the R fallback for supported formats (#440)", {
+  given <- c("2024-02-29", "2023-02-29", "0000-01-01", "9999-12-31", NA)
+  expect_identical(
+    .try_date_formats(given, "%Y-%m-%d"),
+    .try_date_formats_r(given, "%Y-%m-%d")
+  )
+})
+
+test_that("to_date() falls back to R for unsupported formats (#440)", {
+  expect_null(.Call(stbl_chr_to_date, "02/01/24", "%d/%m/%y"))
+  expect_null(.Call(stbl_chr_to_date, "2024-01-01", "%Y-%m-%d-%d"))
+  expect_null(.Call(stbl_chr_to_date, "2024-01", "%Y-%m"))
+  expect_identical(
+    .try_date_formats("02/01/24", "%d/%m/%y"),
+    .try_date_formats_r("02/01/24", "%d/%m/%y")
+  )
+})
+
+test_that(".try_date_formats_r() returns the first format that parses everything (#440)", {
+  res <- .try_date_formats_r(c("2024-01-02", NA), c("%d/%m/%Y", "%Y-%m-%d"))
+  expect_identical(res$parsed, as.Date(c("2024-01-02", NA)))
+  expect_identical(res$failures, c(FALSE, FALSE))
+})

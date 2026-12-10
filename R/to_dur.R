@@ -121,51 +121,14 @@ to_dur.character <- function(
     "lubridate",
     reason = "to parse character duration values"
   )
-  not_na <- !is.na(x)
-
   # RFC 3339 duration grammar: an optional Y/M/D date part followed by an
   # optional "T"-prefixed H/M/S time part, or a stand-alone week form; the two
   # forms cannot be mixed, and (unlike full ISO 8601) fractional components are
   # not permitted.
-  date_time_pattern <- paste0(
-    "^P(?:([0-9]+)Y)?(?:([0-9]+)M)?(?:([0-9]+)D)?",
-    "(T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?)?$"
-  )
-  week_pattern <- "^P([0-9]+)W$"
+  res <- .Call(stbl_chr_to_dur, x)
+  parts <- res[["result"]]
+  failures <- !res[["valid"]]
 
-  dt_matches <- regmatches(x, regexec(date_time_pattern, x))
-  dt_shaped <- lengths(dt_matches) > 0L
-  wk_matches <- regmatches(x, regexec(week_pattern, x))
-  wk_shaped <- lengths(wk_matches) > 0L
-
-  year <- month <- day <- hour <- minute <- second <- rep(NA_real_, length(x))
-  well_shaped <- rep(FALSE, length(x))
-
-  to_parse_dt <- not_na & dt_shaped
-  if (any(to_parse_dt)) {
-    parsed <- .parse_dur_date_time_parts(dt_matches[to_parse_dt])
-    year[to_parse_dt] <- parsed$year
-    month[to_parse_dt] <- parsed$month
-    day[to_parse_dt] <- parsed$day
-    hour[to_parse_dt] <- parsed$hour
-    minute[to_parse_dt] <- parsed$minute
-    second[to_parse_dt] <- parsed$second
-    well_shaped[to_parse_dt] <- parsed$valid
-  }
-
-  to_parse_wk <- not_na & wk_shaped & !dt_shaped
-  if (any(to_parse_wk)) {
-    weeks <- as.numeric(vapply(wk_matches[to_parse_wk], `[[`, character(1), 2))
-    year[to_parse_wk] <- 0
-    month[to_parse_wk] <- 0
-    day[to_parse_wk] <- weeks * 7
-    hour[to_parse_wk] <- 0
-    minute[to_parse_wk] <- 0
-    second[to_parse_wk] <- 0
-    well_shaped[to_parse_wk] <- TRUE
-  }
-
-  failures <- not_na & !well_shaped
   .check_conversion_failures(
     x,
     failures,
@@ -177,48 +140,16 @@ to_dur.character <- function(
     to_arg
   )
 
-  .copy_names(.new_period_vec(year, month, day, hour, minute, second), x)
-}
-
-#' Parse the regex captures from `to_dur.character()`'s date/time form
-#'
-#' @param matches `(list)` A list of character vectors, each the result of
-#'   [regmatches()] on a single string that matched the RFC 3339 duration
-#'   date/time pattern: the full match, followed by year, month, day, the whole
-#'   `"T"`-prefixed time block, hour, minute, and second.
-#' @returns A list with numeric `year`, `month`, `day`, `hour`, `minute`, and
-#'   `second` components (each `0` where the corresponding piece was absent),
-#'   and a logical `valid` vector that is `FALSE` where the match does not
-#'   describe a real duration (such as `"P"` or `"PT"`, which have no components
-#'   at all).
-#' @keywords internal
-.parse_dur_date_time_parts <- function(matches) {
-  parts <- do.call(rbind, matches)
-  num <- function(col) ifelse(col == "", 0, as.numeric(col))
-
-  year <- num(parts[, 2])
-  month <- num(parts[, 3])
-  day <- num(parts[, 4])
-  time_block <- parts[, 5]
-  hour <- num(parts[, 6])
-  minute <- num(parts[, 7])
-  second <- num(parts[, 8])
-
-  has_date_component <- parts[, 2] != "" | parts[, 3] != "" | parts[, 4] != ""
-  has_time_component <- parts[, 6] != "" | parts[, 7] != "" | parts[, 8] != ""
-  # A bare "P" (no components at all) or a "T" block with no hour, minute, or
-  # second is not a valid RFC 3339 duration.
-  valid <- (has_date_component | has_time_component) &
-    !(time_block != "" & !has_time_component)
-
-  list(
-    year = year,
-    month = month,
-    day = day,
-    hour = hour,
-    minute = minute,
-    second = second,
-    valid = valid
+  .copy_names(
+    .new_period_vec(
+      year = parts[[1]],
+      month = parts[[2]],
+      day = parts[[3]],
+      hour = parts[[4]],
+      minute = parts[[5]],
+      second = parts[[6]]
+    ),
+    x
   )
 }
 
@@ -249,10 +180,10 @@ to_dur.difftime <- function(x, ..., call = caller_env()) {
     "lubridate",
     reason = "to convert difftime values to a duration"
   )
-  # A difftime carries a single fixed unit (secs, mins, hours, days, or
-  # weeks); as.period() maps that unit onto the matching Period component,
-  # which is lossless (unlike collapsing everything to seconds).
-  return(.copy_names(lubridate::as.period(x), x))
+  # lubridate::as.period() on a difftime also converts to seconds and then
+  # breaks them into days, hours, minutes, and seconds (so 2 weeks is "14d 0H
+  # 0M 0S"), which is exactly what .seconds_to_period() does.
+  return(.copy_names(.seconds_to_period(as.numeric(x, units = "secs")), x))
 }
 
 #' @export
@@ -282,11 +213,43 @@ to_dur.numeric <- function(
   )
   result <- switch(
     treat_number_as,
-    seconds = lubridate::seconds_to_period(x),
-    milliseconds = lubridate::seconds_to_period(x / 1000),
+    seconds = .seconds_to_period(x),
+    milliseconds = .seconds_to_period(x / 1000),
     days = .days_to_dur(x)
   )
   .copy_names(result, x)
+}
+
+#' Convert seconds to durations
+#'
+#' A vectorized equivalent of [lubridate::seconds_to_period()] that builds the
+#' result directly, which is much faster than lubridate's slot-by-slot approach.
+#' Seconds are broken into days, hours, minutes, and seconds (never months or
+#' years), and the sign applies to every component.
+#'
+#' @param x `(numeric)` Seconds.
+#' @returns A [lubridate::Period-class] vector.
+#' @keywords internal
+.seconds_to_period <- function(x) {
+  span <- as.double(x)
+  remainder <- abs(span)
+  day <- remainder %/% 86400
+  remainder <- remainder %% 86400
+  hour <- remainder %/% 3600
+  remainder <- remainder %% 3600
+  minute <- remainder %/% 60
+  second <- remainder %% 60
+  direction <- sign(span)
+  # Multiplying every component (including the always-zero year and month) by
+  # the sign propagates NA and NaN the same way lubridate does.
+  .new_period_vec(
+    year = 0 * direction,
+    month = 0 * direction,
+    day = day * direction,
+    hour = hour * direction,
+    minute = minute * direction,
+    second = second * direction
+  )
 }
 
 #' Convert days to durations
@@ -299,7 +262,7 @@ to_dur.numeric <- function(
 #' @keywords internal
 .days_to_dur <- function(x) {
   whole_days <- trunc(x)
-  remainder <- lubridate::seconds_to_period((x - whole_days) * 86400)
+  remainder <- .seconds_to_period((x - whole_days) * 86400)
   .new_period_vec(
     year = 0,
     month = 0,

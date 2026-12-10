@@ -200,88 +200,26 @@ stabilise_date_scalar <- stabilize_date_scalar
   min_value <- to_date_scalar(min_value, allow_null = TRUE, call = call)
   max_value <- to_date_scalar(max_value, allow_null = TRUE, call = call)
 
-  not_na <- !is.na(x)
-  min_failures <- if (!is.null(min_value)) not_na & x < min_value
-  max_failures <- if (!is.null(max_value)) not_na & x > max_value
-
-  if (!any(min_failures) && !any(max_failures)) {
-    allowed_values <- to_date(allowed_values, allow_null = TRUE, call = call)
-    .check_allowed_values(
-      x,
-      allowed_values = allowed_values,
-      x_arg = x_arg,
-      call = call
-    )
-    return(invisible(NULL))
-  }
-
-  min_msg <- .describe_failure_date_value(
+  .check_range(
     x,
-    failures = min_failures,
-    direction = "low",
-    target_value = min_value,
-    x_arg = x_arg
+    min_value = min_value,
+    max_value = max_value,
+    format_value = as.character,
+    x_arg = x_arg,
+    call = call
   )
-  max_msg <- .describe_failure_date_value(
+  allowed_values <- to_date(
+    allowed_values,
+    allow_null = TRUE,
+    call = call
+  )
+  .check_allowed_values(
     x,
-    failures = max_failures,
-    direction = "high",
-    target_value = max_value,
-    x_arg = x_arg
+    allowed_values = allowed_values,
+    x_arg = x_arg,
+    call = call
   )
-  locations <- sort(unique(c(
-    if (!is.null(min_failures)) which(min_failures),
-    if (!is.null(max_failures)) which(max_failures)
-  )))
-  .stbl_abort(
-    c(min_msg, max_msg),
-    subclass = "outside_range",
-    call = call,
-    message_env = rlang::current_env(),
-    locations = locations
-  )
-}
-
-#' Describe a date value validation failure
-#'
-#' @param x `(Date)` The vector being checked.
-#' @param failures `(logical)` Which elements failed the check.
-#' @param direction `(character)` One of `"low"` or `"high"`.
-#' @param target_value `(Date)` The value against which `x` is being compared.
-#' @inheritParams .shared-params
-#' @returns A named character vector for [.stbl_abort()], or `NULL`.
-#' @keywords internal
-.describe_failure_date_value <- function(
-  x,
-  failures,
-  direction,
-  target_value,
-  x_arg
-) {
-  if (is.null(failures) || !any(failures)) {
-    return(NULL)
-  }
-  direction_sign <- if (direction == "low") ">" else "<"
-  msg_main <- format_inline(
-    "{.arg {x_arg}} must be {direction_sign}= {as.character(target_value)}."
-  )
-  failure_locations <- which(failures)
-  # Convert to character so cli reports the dates rather than their numeric
-  # (days-since-epoch) representation.
-  failure_values <- as.character(x[failure_locations])
-  if (length(x) == 1) {
-    return(c(
-      msg_main,
-      "x" = format_inline("{.val {failure_values}} is too {direction}.")
-    ))
-  }
-  n_failures <- length(failure_locations)
-  c(
-    msg_main,
-    "i" = glue("Some values are too {direction}."),
-    "x" = format_inline("{qty(n_failures)}Location{?s}: {failure_locations}"),
-    "x" = format_inline("{qty(n_failures)}Value{?s}: {failure_values}")
-  )
+  invisible(NULL)
 }
 
 #' Convert a strptime()-style format string to a shape-checking regex
@@ -322,6 +260,24 @@ stabilise_date_scalar <- stabilize_date_scalar
 #'   be parsed with the chosen format).
 #' @keywords internal
 .try_date_formats <- function(x, formats) {
+  res <- .Call(stbl_chr_to_date, x, formats)
+  if (is.null(res)) {
+    # The formats use something the C parser doesn't handle (for example %y or
+    # %b, or a format without %Y, %m, and %d).
+    return(.try_date_formats_r(x, formats))
+  }
+  list(parsed = .Date(res[["result"]]), failures = !res[["valid"]])
+}
+
+#' Try candidate date formats against a character vector, in base R
+#'
+#' The general (slower) implementation of [.try_date_formats()], used for
+#' formats that the C parser doesn't support.
+#'
+#' @inheritParams .try_date_formats
+#' @returns A list with `parsed` and `failures`, as for [.try_date_formats()].
+#' @keywords internal
+.try_date_formats_r <- function(x, formats) {
   not_na <- !is.na(x)
   first <- NULL
   for (fmt in formats) {

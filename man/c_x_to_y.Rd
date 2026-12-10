@@ -8,6 +8,10 @@
 \alias{.chr_to_int}
 \alias{.chr_to_dbl}
 \alias{.chr_are_fctish}
+\alias{.chr_to_date}
+\alias{.chr_to_dttm}
+\alias{.chr_to_time}
+\alias{.chr_to_dur}
 \alias{.dbl_to_chr}
 \alias{.dbl_are_chrish}
 \alias{.dbl_to_int}
@@ -42,6 +46,7 @@
 \alias{.check_max_dbl}
 \alias{.check_min_dbl_exclusive}
 \alias{.check_max_dbl_exclusive}
+\alias{.check_range_dbl}
 \title{Call the C routine to convert a vector to another type}
 \usage{
 .chr_are_fnish(x)
@@ -55,6 +60,14 @@
 .chr_to_dbl(x)
 
 .chr_are_fctish(x, levels = NULL, to_na = character())
+
+.chr_to_date(x, formats = "\%Y-\%m-\%d")
+
+.chr_to_dttm(x, formats = NULL)
+
+.chr_to_time(x)
+
+.chr_to_dur(x)
 
 .dbl_to_chr(x)
 
@@ -123,6 +136,8 @@
 .check_min_dbl_exclusive(x, min_val)
 
 .check_max_dbl_exclusive(x, max_val)
+
+.check_range_dbl(x, bound, direction, exclusive = FALSE)
 }
 \arguments{
 \item{x}{The object to stabilize.}
@@ -155,9 +170,16 @@ source of error messages.}
 vector, and \code{valid}, a logical vector indicating whether each element was
 successfully converted without losing information. \code{.x_are_yish()}: A
 logical vector indicating whether each element of \code{x} can be converted to
-the target type. \code{.check_min_dbl()}, \code{.check_max_dbl()},
-\code{.check_min_dbl_exclusive()}, and \code{.check_max_dbl_exclusive()}: \code{NULL} if
-all values pass the check, otherwise a vector of failing indices.
+the target type. \code{.chr_to_date()}, \code{.chr_to_dttm()}, \code{.chr_to_time()}, and
+\code{.chr_to_dur()} also return a list with \code{result} and \code{valid}, but \code{result}
+is a number of days (\code{.chr_to_date()}) or seconds since the epoch
+(\code{.chr_to_dttm()}, \code{.chr_to_time()}), or a list of six vectors of duration
+components (\code{.chr_to_dur()}). \code{.chr_to_dttm()} adds \code{local}, a logical
+vector flagging elements parsed without a UTC offset. \code{.chr_to_date()} and
+\code{.chr_to_dttm()} return \code{NULL} if \code{formats} contains an unsupported format.
+\code{.check_min_dbl()}, \code{.check_max_dbl()}, \code{.check_min_dbl_exclusive()},
+\code{.check_max_dbl_exclusive()}, and \code{.check_range_dbl()}: \code{NULL} if all
+values pass the check, otherwise a vector of failing indices.
 }
 \description{
 Call the C routine to convert a vector to another type

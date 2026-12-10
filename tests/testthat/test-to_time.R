@@ -328,3 +328,58 @@ test_that("to_time() converts an empty list to an empty time (#392)", {
 test_that("to_time() still rejects non-empty lists (#392)", {
   expect_pkg_error_classes(to_time(list(1)), "stbl", "coerce", "time")
 })
+
+test_that("to_time() handles leap seconds and rejects 24:00:00 (#440)", {
+  expect_identical(to_time("23:59:60Z"), hms::as_hms("00:00:00"))
+  expect_pkg_error_classes(
+    to_time("24:00:00Z"),
+    "stbl",
+    "incompatible_values",
+    "time"
+  )
+})
+
+test_that("to_time() keeps fractional seconds with offsets (#440)", {
+  expect_equal(
+    as.numeric(to_time("00:00:00.5+01:00")),
+    82800.5
+  )
+})
+
+test_that("to_time() reports invalid character input without requiring hms (#440)", {
+  local_mocked_bindings(
+    check_installed = function(pkg, ...) {
+      if (identical(pkg, "hms")) rlang::abort("hms is required.")
+    },
+    .package = "rlang"
+  )
+  expect_pkg_error_classes(
+    to_time("not-a-time"),
+    "stbl",
+    "incompatible_values",
+    "time"
+  )
+})
+
+test_that("to_time() reports out-of-range numbers without requiring hms (#440)", {
+  local_mocked_bindings(
+    check_installed = function(pkg, ...) {
+      if (identical(pkg, "hms")) rlang::abort("hms is required.")
+    },
+    .package = "rlang"
+  )
+  expect_pkg_error_classes(to_time(-1), "stbl", "incompatible_values", "time")
+})
+
+test_that("to_time() requires hms to build a valid result (#440)", {
+  local_mocked_bindings(
+    check_installed = function(pkg, ...) {
+      if (identical(pkg, "hms")) rlang::abort("hms is required.")
+    },
+    .package = "rlang"
+  )
+  expect_error(to_time("13:20:00Z"), "hms is required")
+  expect_error(to_time(3600), "hms is required")
+  expect_error(to_time(Sys.time()), "hms is required")
+  expect_error(to_time(as.difftime(1, units = "hours")), "hms is required")
+})

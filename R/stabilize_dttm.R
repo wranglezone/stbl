@@ -210,10 +210,10 @@ stabilise_datetime_scalar <- stabilize_dttm_scalar
 
 #' Check date-time values against min, max, and allowed values
 #'
-#' Base R has no C-level range routines for [base::POSIXct] as it does for
-#' double, so the comparisons are performed in plain R. `min_value`,
-#' `max_value`, and `allowed_values` are converted to [base::POSIXct] first so
-#' that character or numeric bounds are accepted.
+#' The range comparisons are performed on the underlying doubles with the C
+#' routines used for double vectors. `min_value`, `max_value`, and
+#' `allowed_values` are converted to [base::POSIXct] first so that character or
+#' numeric bounds are accepted.
 #'
 #' @inheritParams .shared-params
 #' @returns `NULL`, invisibly, if `x` passes all checks.
@@ -229,91 +229,24 @@ stabilise_datetime_scalar <- stabilize_dttm_scalar
   min_value <- to_dttm_scalar(min_value, allow_null = TRUE, call = call)
   max_value <- to_dttm_scalar(max_value, allow_null = TRUE, call = call)
 
-  not_na <- !is.na(x)
-  min_failures <- if (!is.null(min_value)) not_na & x < min_value
-  max_failures <- if (!is.null(max_value)) not_na & x > max_value
-
-  if (!any(min_failures) && !any(max_failures)) {
-    allowed_values <- to_dttm(
-      allowed_values,
-      allow_null = TRUE,
-      call = call
-    )
-    .check_allowed_values(
-      x,
-      allowed_values = allowed_values,
-      x_arg = x_arg,
-      call = call
-    )
-    return(invisible(NULL))
-  }
-
-  min_msg <- .describe_failure_dttm_value(
+  .check_range(
     x,
-    failures = min_failures,
-    direction = "low",
-    target_value = min_value,
-    x_arg = x_arg
+    min_value = min_value,
+    max_value = max_value,
+    format_value = function(v) format(v, usetz = TRUE),
+    x_arg = x_arg,
+    call = call
   )
-  max_msg <- .describe_failure_dttm_value(
+  allowed_values <- to_dttm(
+    allowed_values,
+    allow_null = TRUE,
+    call = call
+  )
+  .check_allowed_values(
     x,
-    failures = max_failures,
-    direction = "high",
-    target_value = max_value,
-    x_arg = x_arg
+    allowed_values = allowed_values,
+    x_arg = x_arg,
+    call = call
   )
-  locations <- sort(unique(c(
-    if (!is.null(min_failures)) which(min_failures),
-    if (!is.null(max_failures)) which(max_failures)
-  )))
-  .stbl_abort(
-    c(min_msg, max_msg),
-    subclass = "outside_range",
-    call = call,
-    message_env = rlang::current_env(),
-    locations = locations
-  )
-}
-
-#' Describe a date-time value validation failure
-#'
-#' @param x `(POSIXct)` The vector being checked.
-#' @param failures `(logical)` Which elements failed the check.
-#' @param direction `(character)` One of `"low"` or `"high"`.
-#' @param target_value `(POSIXct)` The value against which `x` is being
-#'   compared.
-#' @inheritParams .shared-params
-#' @returns A named character vector for [.stbl_abort()], or `NULL`.
-#' @keywords internal
-.describe_failure_dttm_value <- function(
-  x,
-  failures,
-  direction,
-  target_value,
-  x_arg
-) {
-  if (is.null(failures) || !any(failures)) {
-    return(NULL)
-  }
-  direction_sign <- if (direction == "low") ">" else "<"
-  msg_main <- format_inline(
-    "{.arg {x_arg}} must be {direction_sign}= {format(target_value, usetz = TRUE)}."
-  )
-  failure_locations <- which(failures)
-  # Format explicitly (with the time zone) so cli reports readable date-times
-  # rather than their numeric (seconds-since-epoch) representation.
-  failure_values <- format(x[failure_locations], usetz = TRUE)
-  if (length(x) == 1) {
-    return(c(
-      msg_main,
-      "x" = format_inline("{.val {failure_values}} is too {direction}.")
-    ))
-  }
-  n_failures <- length(failure_locations)
-  c(
-    msg_main,
-    "i" = glue("Some values are too {direction}."),
-    "x" = format_inline("{qty(n_failures)}Location{?s}: {failure_locations}"),
-    "x" = format_inline("{qty(n_failures)}Value{?s}: {failure_values}")
-  )
+  invisible(NULL)
 }

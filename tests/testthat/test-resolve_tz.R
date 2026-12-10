@@ -65,3 +65,11 @@ test_that(".check_tz() reports an undetermined local time zone (#370)", {
   )
   expect_pkg_error_snapshot(.check_tz(""), "stbl", "bad_tz")
 })
+
+test_that(".olson_names() caches OlsonNames() in a writable closure (#440)", {
+  cache_env <- environment(.olson_names)
+  expect_false(environmentIsLocked(cache_env))
+  expect_identical(.olson_names(), OlsonNames())
+  expect_identical(cache_env$cache, OlsonNames())
+  expect_identical(.olson_names(), .olson_names())
+})
