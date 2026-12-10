@@ -61,6 +61,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_names_spec.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_not_jagged.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_positional_shape.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_range.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_required_have_specs.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_required_leaf.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_required_names.html</loc></url>
@@ -106,14 +107,8 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-days_to_dur.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-define_main_msg.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_chr.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_date_value.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_dbl_value.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_dbl_value_multi.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_dbl_value_single.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_dttm_value.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_dur_value.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_n_characters.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_time_value.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-describe_failure_range.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-detect_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-duration_type_obj.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-element_arg.html</loc></url>
@@ -125,6 +120,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_extra_named.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_failures.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_missing_required.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_range_failures.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_spec_matches.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_missing_required.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_to_capture_regex.html</loc></url>
@@ -155,11 +151,9 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-normalize_patterns.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-normalize_required.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-normalize_required_list.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-olson_names.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dttm_matches.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dttm_offset.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dttm_parts.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dur_date_time_parts.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_time_parts.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-path_step.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-quote_fn_exprs.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-reconcile.html</loc></url>
@@ -173,6 +167,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-resolve_extra_control.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-round_trips.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-same_fn.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-seconds_to_period.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-shared-params-check.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-shared-params-lst.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-shared-params.html</loc></url>
@@ -213,7 +208,9 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-to_null.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-to_num_from_complex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_date_formats.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_date_formats_r.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_dttm_formats.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_dttm_formats_r.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_exactly_one.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-try_fns.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-unranked_equal.html</loc></url>
@@ -223,6 +220,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-validate_positional_elements.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-validate_specified_elements.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-validate_unnamed_elements.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-wall_clock_to_instant.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/expect_pkg_message_classes.html</loc></url>

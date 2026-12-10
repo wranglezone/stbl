@@ -1,9 +1,8 @@
 # Check date-time values against min, max, and allowed values
 
-Base R has no C-level range routines for
-[base::POSIXct](https://rdrr.io/r/base/DateTimeClasses.html) as it does
-for double, so the comparisons are performed in plain R. `min_value`,
-`max_value`, and `allowed_values` are converted to
+The range comparisons are performed on the underlying doubles with the C
+routines used for double vectors. `min_value`, `max_value`, and
+`allowed_values` are converted to
 [base::POSIXct](https://rdrr.io/r/base/DateTimeClasses.html) first so
 that character or numeric bounds are accepted.
 

@@ -125,6 +125,12 @@
   validate and optionally convert only the names of an object, leaving
   its class and values alone
   ([\#26](https://github.com/wranglezone/stbl/issues/26)).
+- The C API gains `stbl_chr_to_date()`, `stbl_chr_to_dttm()`,
+  `stbl_chr_to_time()`, and `stbl_chr_to_dur()` for parsing character
+  vectors in C, and `stbl_check_range_dbl()` for checking whether a
+  number falls within a range. All are declared in `stbl.h`
+  ([\#440](https://github.com/wranglezone/stbl/issues/440),
+  [\#441](https://github.com/wranglezone/stbl/issues/441)).
 - [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) gains an
   explicit `allow_null` argument.
   [`to_each()`](https://stbl.wrangle.zone/dev/reference/to_each.md)
@@ -145,6 +151,19 @@
   [`strptime()`](https://rdrr.io/r/base/strptime.html)-style formats.
   Defaults preserve the previous behavior
   ([\#437](https://github.com/wranglezone/stbl/issues/437)).
+- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
+  [`to_time()`](https://stbl.wrangle.zone/dev/reference/to_time.md), and
+  [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md) parse
+  character input in C, making them up to about 100 times faster on
+  large vectors.
+  [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
+  [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
+  and
+  [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md)
+  use C for range checks, and an `NA` bound is now ignored instead of
+  failing with an obscure error
+  ([\#440](https://github.com/wranglezone/stbl/issues/440)).
 
 ### Bug fixes
 
@@ -181,6 +200,14 @@
   [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)),
   consistent with the other `to_*()` functions
   ([\#392](https://github.com/wranglezone/stbl/issues/392)).
+- [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md) now
+  errors for wall-clock times that fall in a daylight-saving gap (such
+  as `"2024-03-10 02:30:00"` in `America/New_York`) when parsed with
+  `accepted_datetime_formats`, instead of silently returning midnight of
+  that day. A literal `.` (or other regex metacharacter) in
+  `accepted_datetime_formats` is now matched exactly, and (with multiple
+  formats) a nonexistent local time no longer falls through to a later
+  format ([\#440](https://github.com/wranglezone/stbl/issues/440)).
 - [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md),
   [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
   and their synonyms and `specify_*()` versions now apply and validate

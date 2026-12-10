@@ -17,6 +17,14 @@ Call the C routine to convert a vector to another type
 
 .chr_are_fctish(x, levels = NULL, to_na = character())
 
+.chr_to_date(x, formats = "%Y-%m-%d")
+
+.chr_to_dttm(x, formats = NULL)
+
+.chr_to_time(x)
+
+.chr_to_dur(x)
+
 .dbl_to_chr(x)
 
 .dbl_are_chrish(x)
@@ -84,6 +92,8 @@ Call the C routine to convert a vector to another type
 .check_min_dbl_exclusive(x, min_val)
 
 .check_max_dbl_exclusive(x, max_val)
+
+.check_range_dbl(x, bound, direction, exclusive = FALSE)
 ```
 
 ## Arguments
@@ -135,6 +145,14 @@ Call the C routine to convert a vector to another type
 and `valid`, a logical vector indicating whether each element was
 successfully converted without losing information. `.x_are_yish()`: A
 logical vector indicating whether each element of `x` can be converted
-to the target type. `.check_min_dbl()`, `.check_max_dbl()`,
-`.check_min_dbl_exclusive()`, and `.check_max_dbl_exclusive()`: `NULL`
-if all values pass the check, otherwise a vector of failing indices.
+to the target type. `.chr_to_date()`, `.chr_to_dttm()`,
+`.chr_to_time()`, and `.chr_to_dur()` also return a list with `result`
+and `valid`, but `result` is a number of days (`.chr_to_date()`) or
+seconds since the epoch (`.chr_to_dttm()`, `.chr_to_time()`), or a list
+of six vectors of duration components (`.chr_to_dur()`).
+`.chr_to_dttm()` adds `local`, a logical vector flagging elements parsed
+without a UTC offset. `.chr_to_date()` and `.chr_to_dttm()` return
+`NULL` if `formats` contains an unsupported format. `.check_min_dbl()`,
+`.check_max_dbl()`, `.check_min_dbl_exclusive()`,
+`.check_max_dbl_exclusive()`, and `.check_range_dbl()`: `NULL` if all
+values pass the check, otherwise a vector of failing indices.
