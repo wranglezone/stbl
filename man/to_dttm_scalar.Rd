@@ -108,6 +108,7 @@ try(to_dttm_scalar(c(
 }
 \seealso{
 Other datetime functions:
+\code{\link[=are_dttm_ish]{are_dttm_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
 \code{\link[=specify_dttm]{specify_dttm()}},

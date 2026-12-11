@@ -317,6 +317,7 @@ Other data frame functions:
 \code{\link[=to_df]{to_df()}}
 
 Other date functions:
+\code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=specify_date]{specify_date()}},
 \code{\link[=stabilize_date]{stabilize_date()}},
@@ -325,6 +326,7 @@ Other date functions:
 \code{\link[=to_date_scalar]{to_date_scalar()}}
 
 Other datetime functions:
+\code{\link[=are_dttm_ish]{are_dttm_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
 \code{\link[=specify_dttm]{specify_dttm()}},
@@ -334,6 +336,7 @@ Other datetime functions:
 \code{\link[=to_dttm_scalar]{to_dttm_scalar()}}
 
 Other time functions:
+\code{\link[=are_time_ish]{are_time_ish()}},
 \code{\link[=specify_time]{specify_time()}},
 \code{\link[=stabilize_time]{stabilize_time()}},
 \code{\link[=stabilize_time_scalar]{stabilize_time_scalar()}},
@@ -341,6 +344,7 @@ Other time functions:
 \code{\link[=to_time_scalar]{to_time_scalar()}}
 
 Other duration functions:
+\code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},

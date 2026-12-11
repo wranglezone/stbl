@@ -1563,8 +1563,18 @@ test_that(".chr_to_date() tries each format in turn (#440)", {
   )
 })
 
-test_that(".chr_to_date() returns NULL for unsupported formats (#440)", {
-  expect_null(.chr_to_date("2024-01-02", "%b %d %Y"))
+test_that(".chr_to_date() parses %y with the strptime() century pivot (#440, #439)", {
+  res <- .chr_to_date(c("68-01-01", "69-01-01", "00-01-01", "bad"), "%y-%m-%d")
+  expect_identical(
+    res$result,
+    c(
+      as.numeric(as.Date("2068-01-01")),
+      as.numeric(as.Date("1969-01-01")),
+      as.numeric(as.Date("2000-01-01")),
+      NA
+    )
+  )
+  expect_identical(res$valid, c(TRUE, TRUE, TRUE, FALSE))
 })
 
 test_that(".chr_to_dttm() parses RFC 3339 date-times (#440)", {
@@ -1580,8 +1590,13 @@ test_that(".chr_to_dttm() flags local times from custom formats (#440)", {
   expect_true(res$local)
 })
 
-test_that(".chr_to_dttm() returns NULL for unsupported formats (#440)", {
-  expect_null(.chr_to_dttm("2024-01-02", "%b %d %Y"))
+test_that(".chr_to_dttm() parses %y with the strptime() century pivot (#440, #439)", {
+  res <- .chr_to_dttm(c("68-01-01 00", "69-01-01 00"), "%y-%m-%d %H")
+  expect_identical(
+    res$result,
+    as.numeric(as.POSIXct(c("2068-01-01", "1969-01-01"), tz = "UTC"))
+  )
+  expect_identical(res$valid, c(TRUE, TRUE))
 })
 
 test_that(".chr_to_time() parses RFC 3339 times (#440)", {
@@ -1597,6 +1612,37 @@ test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
   expect_identical(
     vapply(res$result, function(part) part[[1]], double(1)),
     c(1, 2, 3, 4, 5, 6)
+  )
+})
+
+test_that(".chr_are_*ish() date/time functions return validity (#439)", {
+  expect_identical(
+    .chr_are_dateish(c("2024-01-02", NA, "nope")),
+    c(TRUE, TRUE, FALSE)
+  )
+  expect_identical(
+    .chr_are_dateish(c("24-01-02", "24-02-30"), "%y-%m-%d"),
+    c(TRUE, FALSE)
+  )
+  expect_identical(
+    .chr_are_dttmish(c("2024-01-02T03:04:05Z", NA, "nope")),
+    c(TRUE, TRUE, FALSE)
+  )
+  expect_identical(
+    .chr_are_dttmish("2024-01-02 03:04:05", "%Y-%m-%d %H:%M:%S"),
+    TRUE
+  )
+  expect_identical(
+    .chr_are_dttmish(c("24-01-02 03", "24-01-02"), "%y-%m-%d %H"),
+    c(TRUE, FALSE)
+  )
+  expect_identical(
+    .chr_are_timeish(c("13:20:00Z", NA, "13:20:00")),
+    c(TRUE, TRUE, FALSE)
+  )
+  expect_identical(
+    .chr_are_durish(c("P1D", NA, "1 day")),
+    c(TRUE, TRUE, FALSE)
   )
 })
 

@@ -118,6 +118,7 @@ stabilize_time_scalar(NULL, allow_null = TRUE)
 }
 \seealso{
 Other time functions:
+\code{\link[=are_time_ish]{are_time_ish()}},
 \code{\link[=specify_time]{specify_time()}},
 \code{\link[=stabilize_time]{stabilize_time()}},
 \code{\link[=to]{to()}},

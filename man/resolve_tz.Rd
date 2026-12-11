@@ -50,6 +50,7 @@ try(resolve_tz(default = "this is not a timezone"))
 }
 \seealso{
 Other datetime functions:
+\code{\link[=are_dttm_ish]{are_dttm_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=specify_dttm]{specify_dttm()}},
 \code{\link[=stabilize_dttm]{stabilize_dttm()}},

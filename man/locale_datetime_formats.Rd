@@ -43,6 +43,7 @@ locale_datetime_formats("en_GB.UTF-8")
 }
 \seealso{
 Other date functions:
+\code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=specify_date]{specify_date()}},
 \code{\link[=stabilize_date]{stabilize_date()}},
 \code{\link[=stabilize_date_scalar]{stabilize_date_scalar()}},
@@ -51,6 +52,7 @@ Other date functions:
 \code{\link[=to_date_scalar]{to_date_scalar()}}
 
 Other datetime functions:
+\code{\link[=are_dttm_ish]{are_dttm_ish()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
 \code{\link[=specify_dttm]{specify_dttm()}},
 \code{\link[=stabilize_dttm]{stabilize_dttm()}},

@@ -24,6 +24,10 @@ SEXP stbl_chr_to_date(SEXP x, SEXP formats);
 SEXP stbl_chr_to_dttm(SEXP x, SEXP formats);
 SEXP stbl_chr_to_time(SEXP x);
 SEXP stbl_chr_to_dur(SEXP x);
+SEXP stbl_chr_are_dateish(SEXP x, SEXP formats);
+SEXP stbl_chr_are_dttmish(SEXP x, SEXP formats);
+SEXP stbl_chr_are_timeish(SEXP x);
+SEXP stbl_chr_are_durish(SEXP x);
 
 /* dbl -> * */
 SEXP stbl_dbl_to_int(SEXP x);
@@ -105,6 +109,10 @@ static const R_CallMethodDef callMethods[] = {
   {"stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm,     2},
   {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
   {"stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur,      1},
+  {"stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish, 2},
+  {"stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish, 2},
+  {"stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish, 1},
+  {"stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish,  1},
   /* chr -> * */
   {"stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl,      1},
   {"stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish,  1},
@@ -190,6 +198,10 @@ void R_init_stbl(DllInfo* dll) {
   R_RegisterCCallable("stbl", "stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm);
   R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
   R_RegisterCCallable("stbl", "stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur);
+  R_RegisterCCallable("stbl", "stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish);
+  R_RegisterCCallable("stbl", "stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish);
+  R_RegisterCCallable("stbl", "stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish);
+  R_RegisterCCallable("stbl", "stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish);
   /* dbl -> * */
   R_RegisterCCallable("stbl", "stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int);
   R_RegisterCCallable("stbl", "stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish);

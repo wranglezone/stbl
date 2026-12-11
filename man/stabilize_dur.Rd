@@ -174,6 +174,7 @@ try(stabilize_dur("P2D", max_value = "P1D"))
 }
 \seealso{
 Other duration functions:
+\code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},
 \code{\link[=to]{to()}},

@@ -282,3 +282,28 @@
 .is_empty_list <- function(x) {
   is.list(x) && !is.object(x) && length(x) == 0L
 }
+
+#' Check non-character, non-numeric input for the date/time `are_*_ish()` family
+#'
+#' The date/time classes accept lists of scalars (checked element-wise, by the
+#' type-specific method) and logical `NA`s (which `vctrs::vec_cast()` converts
+#' to any type). Anything else is not convertible.
+#'
+#' @param are_cls_ish_fn `(function)` The `are_*_ish()` function to apply to the
+#'   elements of a list.
+#' @inheritParams .shared-params-check
+#' @returns A logical vector the same length as `x`, or `FALSE` for input that
+#'   isn't a vector (or a nested list).
+#' @keywords internal
+.are_datetime_ish_default <- function(x, are_cls_ish_fn, ..., depth = 1) {
+  if (!rlang::is_vector(x)) {
+    return(FALSE)
+  }
+  if (is.list(x)) {
+    if (depth != 1) {
+      return(FALSE)
+    }
+    return(.elements_are_cls_ish(x, are_cls_ish_fn, ...))
+  }
+  is.na(x)
+}

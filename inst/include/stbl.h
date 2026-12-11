@@ -17,6 +17,10 @@ extern SEXP (*stbl_chr_to_date)(SEXP, SEXP);
 extern SEXP (*stbl_chr_to_dttm)(SEXP, SEXP);
 extern SEXP (*stbl_chr_to_time)(SEXP);
 extern SEXP (*stbl_chr_to_dur)(SEXP);
+extern SEXP (*stbl_chr_are_dateish)(SEXP, SEXP);
+extern SEXP (*stbl_chr_are_dttmish)(SEXP, SEXP);
+extern SEXP (*stbl_chr_are_timeish)(SEXP);
+extern SEXP (*stbl_chr_are_durish)(SEXP);
 
 /* dbl -> * */
 extern SEXP (*stbl_dbl_to_int)(SEXP);

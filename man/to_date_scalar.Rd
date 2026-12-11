@@ -89,6 +89,7 @@ try(to_date_scalar(c("2024-01-01", "2024-01-02")))
 }
 \seealso{
 Other date functions:
+\code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=specify_date]{specify_date()}},
 \code{\link[=stabilize_date]{stabilize_date()}},
