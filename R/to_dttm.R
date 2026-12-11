@@ -454,7 +454,24 @@ to_datetime_scalar <- to_dttm_scalar
   fields <- as.POSIXlt(.POSIXct(secs, tz = "UTC"))
   # Let the time zone decide whether daylight saving time applies.
   fields$isdst <- -1L
-  as.numeric(as.POSIXct(fields, tz = tz))
+  instant <- as.numeric(as.POSIXct(fields, tz = tz))
+  # Platforms differ: some return NA for a reading in a DST gap, others shift it
+  # to a nearby valid instant. Reading the instant back in `tz` and comparing
+  # with the input catches both.
+  back <- as.POSIXlt(.POSIXct(instant, tz = tz))
+  round_trip <- as.numeric(
+    ISOdatetime(
+      back$year + 1900L,
+      back$mon + 1L,
+      back$mday,
+      back$hour,
+      back$min,
+      floor(back$sec),
+      tz = "UTC"
+    )
+  )
+  instant[!is.na(instant) & round_trip != floor(secs)] <- NA_real_
+  instant
 }
 
 #' Try candidate date-time formats against a character vector, in base R
