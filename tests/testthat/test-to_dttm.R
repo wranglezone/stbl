@@ -424,21 +424,6 @@ test_that("to_dttm() requires one format to work for every element (#437)", {
   )
 })
 
-test_that(".format_to_capture_regex() tracks field order (#326)", {
-  parts <- .format_to_capture_regex("%m/%d/%Y")
-  expect_equal(parts$regex, "(\\d{2})/(\\d{2})/(\\d{4})")
-  expect_equal(parts$fields, c("m", "d", "Y"))
-})
-
-test_that(".format_to_capture_regex() handles all specifiers and reordering (#326)", {
-  parts <- .format_to_capture_regex("%Y-%m-%d %H:%M:%S")
-  expect_equal(
-    parts$regex,
-    "(\\d{4})-(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})"
-  )
-  expect_equal(parts$fields, c("Y", "m", "d", "H", "M", "S"))
-})
-
 test_that(".try_dttm_formats() returns early when the first format succeeds (#326)", {
   result <- .try_dttm_formats(
     c(
@@ -505,33 +490,6 @@ test_that(".try_dttm_formats() returns the first format's result when none succe
   expect_true(result$failures)
 })
 
-test_that(".parse_dttm_matches() defaults missing time fields to midnight (#326)", {
-  parts <- .format_to_capture_regex("%Y-%m-%d")
-  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
-  x <- c("2024-01-01", "2024-06-15")
-  matches <- regmatches(x, regexec(pattern, x))
-  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
-  expect_equal(parsed, as.POSIXct(c("2024-01-01", "2024-06-15"), tz = "UTC"))
-})
-
-test_that(".parse_dttm_matches() returns NA for calendar-invalid dates (#326)", {
-  parts <- .format_to_capture_regex("%Y-%m-%dT%H:%M:%S")
-  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
-  x <- "2024-02-30T12:00:00"
-  matches <- regmatches(x, regexec(pattern, x))
-  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
-  expect_true(is.na(parsed))
-})
-
-test_that(".parse_dttm_matches() applies an explicit UTC offset (#326)", {
-  parts <- .format_to_capture_regex("%Y-%m-%dT%H:%M:%S")
-  pattern <- paste0("^", parts$regex, "(Z|z|[+-]\\d{2}:\\d{2})?$")
-  x <- "2024-01-01T12:00:00+05:00"
-  matches <- regmatches(x, regexec(pattern, x))
-  parsed <- .parse_dttm_matches(matches, parts$fields, tz = "UTC")
-  expect_equal(parsed, as.POSIXct("2024-01-01 07:00:00", tz = "UTC"))
-})
-
 test_that("to_dttm() handles leap seconds, 24:00:00, and year 0000 (#440)", {
   expect_identical(
     to_dttm("2016-12-31T23:59:60Z"),
@@ -585,18 +543,165 @@ test_that("to_dttm() matches a literal '.' in accepted formats (#440)", {
   )
 })
 
-test_that(".try_dttm_formats() delegates unsupported formats to R (#440)", {
+test_that("to_dttm() parses two-digit years with the strptime() pivot (#439)", {
   expect_identical(
-    .try_dttm_formats("24-01-01 05", "%y-%m-%d %H", tz = "UTC"),
-    .try_dttm_formats_r("24-01-01 05", "%y-%m-%d %H", tz = "UTC")
+    to_dttm(
+      c("68-01-01 05", "69-01-01 05", "00-12-31 23", NA),
+      accepted_datetime_formats = "%y-%m-%d %H",
+      tz = "UTC"
+    ),
+    as.POSIXct(
+      c("2068-01-01 05:00", "1969-01-01 05:00", "2000-12-31 23:00", NA),
+      tz = "UTC"
+    )
   )
 })
 
-test_that("to_dttm() falls back to R for unsupported formats (#440)", {
-  expect_null(.Call(stbl_chr_to_dttm, "2024-01-01 5PM", "%Y-%m-%d %I%p"))
-  expect_null(.Call(stbl_chr_to_dttm, "2024-01-01", "%Y-%m-%d-%d"))
+test_that("to_dttm() handles %y with times, offsets, and time zones (#439)", {
+  fmt <- "%d/%m/%y %H:%M:%S"
   expect_identical(
-    .try_dttm_formats("2024-01-01 05", "%Y-%m-%d %H", tz = "UTC"),
-    .try_dttm_formats_r("2024-01-01 05", "%Y-%m-%d %H", tz = "UTC")
+    to_dttm("02/01/24 13:14:15", accepted_datetime_formats = fmt, tz = "UTC"),
+    as.POSIXct("2024-01-02 13:14:15", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm(
+      "02/01/24 13:14:15",
+      accepted_datetime_formats = fmt,
+      tz = "America/New_York"
+    ),
+    as.POSIXct("2024-01-02 13:14:15", tz = "America/New_York")
+  )
+  expect_identical(
+    to_dttm(
+      c("02/01/24 13:14:15+02:00", "02/01/24 13:14:15Z"),
+      accepted_datetime_formats = fmt,
+      tz = "UTC"
+    ),
+    as.POSIXct(c("2024-01-02 11:14:15", "2024-01-02 13:14:15"), tz = "UTC")
+  )
+  expect_pkg_error_classes(
+    to_dttm("30/02/24 13:14:15", accepted_datetime_formats = fmt),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+  expect_pkg_error_classes(
+    to_dttm("02/01/24", accepted_datetime_formats = fmt),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+})
+
+test_that("to_dttm() errors for %y wall-clock times in a DST gap (#439)", {
+  expect_pkg_error_classes(
+    to_dttm(
+      "10/03/24 02:30",
+      accepted_datetime_formats = "%d/%m/%y %H:%M",
+      tz = "America/New_York"
+    ),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+})
+
+test_that("to_dttm() tries multiple formats, including %y (#439)", {
+  expect_identical(
+    to_dttm(
+      c("02/01/24 01:02", NA),
+      accepted_datetime_formats = c("%Y-%m-%dT%H:%M", "%d/%m/%y %H:%M"),
+      tz = "UTC"
+    ),
+    as.POSIXct(c("2024-01-02 01:02", NA), tz = "UTC")
+  )
+})
+
+test_that("to_dttm() accepts month names and other specifiers (#439)", {
+  withr::local_locale(c(LC_TIME = "C"))
+  expect_identical(
+    to_dttm(
+      "02 Jan 2024 13:14",
+      accepted_datetime_formats = "%d %b %Y %H:%M",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 13:14:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm(
+      "2 January 2024 01:14PM",
+      accepted_datetime_formats = "%e %B %Y %I:%M%p",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 13:14:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm(
+      "02 Jan 2024 13:14:15-05:00",
+      accepted_datetime_formats = "%d %b %Y %H:%M:%S",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 18:14:15", tz = "UTC")
+  )
+  expect_pkg_error_classes(
+    to_dttm("32 Jan 2024 13:14", accepted_datetime_formats = "%d %b %Y %H:%M"),
+    "stbl",
+    "incompatible_values",
+    "datetime"
+  )
+})
+
+test_that("to_dttm() handles formats with no date, and a format's own offset (#439)", {
+  expect_identical(
+    to_dttm("13:14", accepted_datetime_formats = "%H:%M", tz = "UTC"),
+    as.POSIXct("1970-01-01 13:14:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm("01:14PM", accepted_datetime_formats = "%I:%M%p", tz = "UTC"),
+    as.POSIXct("1970-01-01 13:14:00", tz = "UTC")
+  )
+  expect_identical(
+    to_dttm(
+      "2024-01-02 13:14:15 +0200",
+      accepted_datetime_formats = "%Y-%m-%d %H:%M:%S %z",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 11:14:15", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() accepts fewer digits in numeric fields, like strptime() (#439)", {
+  fmt <- "%Y-%m-%d %H:%M:%S"
+  x <- c("2024-1-2 1:2:3", "2024-01-02 09:05:06")
+  expect_identical(
+    to_dttm(x, accepted_datetime_formats = fmt, tz = "UTC"),
+    as.POSIXct(x, format = fmt, tz = "UTC")
+  )
+  expect_identical(
+    to_dttm("2024-1-2 9:5:6Z", accepted_datetime_formats = fmt, tz = "UTC"),
+    as.POSIXct("2024-01-02 09:05:06", tz = "UTC")
+  )
+  expect_true(are_dttm_ish("2024-1-2 9:5:6", accepted_datetime_formats = fmt))
+  expect_false(are_dttm_ish("2024-1-2 25:5:6", accepted_datetime_formats = fmt))
+})
+
+test_that("to_dttm() accepts one-digit hours with %I and %p (#439)", {
+  expect_identical(
+    to_dttm(
+      "2024-01-02 1:05 PM",
+      accepted_datetime_formats = "%Y-%m-%d %I:%M %p",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 13:05:00", tz = "UTC")
+  )
+})
+
+test_that("to_dttm() matches adjacent numeric fields greedily (#439)", {
+  expect_identical(
+    to_dttm("2024-01-02 0930", accepted_datetime_formats = "%Y-%m-%d %H%M", tz = "UTC"),
+    as.POSIXct("2024-01-02 09:30:00", tz = "UTC")
+  )
+  expect_false(
+    are_dttm_ish("2024-01-02 930", accepted_datetime_formats = "%Y-%m-%d %H%M")
   )
 })

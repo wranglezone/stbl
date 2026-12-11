@@ -12,6 +12,10 @@
 \alias{.chr_to_dttm}
 \alias{.chr_to_time}
 \alias{.chr_to_dur}
+\alias{.chr_are_dateish}
+\alias{.chr_are_dttmish}
+\alias{.chr_are_timeish}
+\alias{.chr_are_durish}
 \alias{.dbl_to_chr}
 \alias{.dbl_are_chrish}
 \alias{.dbl_to_int}
@@ -68,6 +72,14 @@
 .chr_to_time(x)
 
 .chr_to_dur(x)
+
+.chr_are_dateish(x, formats = "\%Y-\%m-\%d")
+
+.chr_are_dttmish(x, formats = NULL)
+
+.chr_are_timeish(x)
+
+.chr_are_durish(x)
 
 .dbl_to_chr(x)
 
@@ -176,8 +188,15 @@ is a number of days (\code{.chr_to_date()}) or seconds since the epoch
 (\code{.chr_to_dttm()}, \code{.chr_to_time()}), or a list of six vectors of duration
 components (\code{.chr_to_dur()}). \code{.chr_to_dttm()} adds \code{local}, a logical
 vector flagging elements parsed without a UTC offset. \code{.chr_to_date()} and
-\code{.chr_to_dttm()} return \code{NULL} if \code{formats} contains an unsupported format.
-\code{.check_min_dbl()}, \code{.check_max_dbl()}, \code{.check_min_dbl_exclusive()},
+\code{.chr_to_dttm()} return \code{NULL} if \code{formats} contains a specifier other than
+literals and \verb{\%Y}, \verb{\%y}, \verb{\%m}, \verb{\%d}, \verb{\%H}, \verb{\%M}, \verb{\%S} (each at most once;
+\code{.chr_to_date()} also needs a year, month, and day). \code{.chr_are_dateish()},
+\code{.chr_are_dttmish()}, \code{.chr_are_timeish()}, and \code{.chr_are_durish()} return
+a logical vector (the \code{valid} element of the matching \verb{.chr_to_*()}
+function); \code{.chr_are_dateish()} and \code{.chr_are_dttmish()} return \code{NULL} if
+\code{formats} contains an unsupported format, and \code{.chr_are_dttmish()} does not
+check wall-clock times against a time zone. \code{.check_min_dbl()},
+\code{.check_max_dbl()}, \code{.check_min_dbl_exclusive()},
 \code{.check_max_dbl_exclusive()}, and \code{.check_range_dbl()}: \code{NULL} if all
 values pass the check, otherwise a vector of failing indices.
 }

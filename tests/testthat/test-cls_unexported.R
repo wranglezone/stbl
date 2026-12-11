@@ -332,3 +332,16 @@ test_that(".is_empty_list() identifies empty unclassed lists (#392)", {
   expect_false(.is_empty_list(data.frame()))
   expect_false(.is_empty_list(structure(list(), class = "my_class")))
 })
+
+test_that(".are_datetime_ish_default() handles non-vectors, lists, and NAs (#439)", {
+  expect_false(.are_datetime_ish_default(mean, are_date_ish))
+  expect_false(.are_datetime_ish_default(list("a"), are_date_ish, depth = 2))
+  expect_identical(
+    .are_datetime_ish_default(list("2024-01-01", "a"), are_date_ish),
+    c(TRUE, FALSE)
+  )
+  expect_identical(
+    .are_datetime_ish_default(c(NA, TRUE), are_date_ish),
+    c(TRUE, FALSE)
+  )
+})

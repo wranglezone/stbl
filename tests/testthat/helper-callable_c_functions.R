@@ -13,6 +13,10 @@ expected_c_symbols <- c(
   "stbl_chr_to_dttm",
   "stbl_chr_to_time",
   "stbl_chr_to_dur",
+  "stbl_chr_are_dateish",
+  "stbl_chr_are_dttmish",
+  "stbl_chr_are_timeish",
+  "stbl_chr_are_durish",
   # dbl -> *
   "stbl_dbl_to_int",
   "stbl_dbl_are_intish",

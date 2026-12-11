@@ -162,6 +162,7 @@ try(to_dur(c("P1D", "not-a-duration")))
 }
 \seealso{
 Other duration functions:
+\code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},

@@ -4,19 +4,23 @@
 \alias{.format_to_regex}
 \title{Convert a strptime()-style format string to a shape-checking regex}
 \usage{
-.format_to_regex(fmt)
+.format_to_regex(fmt, suffix = "")
 }
 \arguments{
-\item{fmt}{(\code{character(1)}) A \code{strptime()}-style format string built from
-\verb{\%Y}, \verb{\%m}, \verb{\%d}, \verb{\%H}, \verb{\%M}, and \verb{\%S} specifiers and literal separators.}
+\item{fmt}{(\code{character(1)}) A \code{strptime()}-style format string.}
+
+\item{suffix}{(\code{character(1)}) A regex fragment to place between the pattern
+for \code{fmt} and the end anchor.}
 }
 \value{
-A \code{character(1)} regular expression, anchored with \code{^} and \code{$}, that
-matches strings shaped like \code{fmt}.
+A \code{character(1)} regular expression (for \code{perl = TRUE}), anchored
+with \code{^} and \code{$}, that matches strings shaped like \code{fmt}.
 }
 \description{
 Used to verify that a character vector's \emph{shape} matches a candidate format
 before handing it to \code{\link[=as.Date]{as.Date()}}, since that function silently ignores
-unmatched trailing characters rather than failing.
+unmatched trailing characters rather than failing. The regex only checks the
+general shape; base R decides whether the values are valid, so
+locale-dependent names (\verb{\%b}, \verb{\%B}, \verb{\%a}, \verb{\%A}) stay correct.
 }
 \keyword{internal}

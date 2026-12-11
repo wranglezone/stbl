@@ -83,10 +83,14 @@ Other factor functions:
 
 Other check functions:
 \code{\link[=are_chr_ish]{are_chr_ish()}},
+\code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=are_dbl_ish]{are_dbl_ish()}},
+\code{\link[=are_dttm_ish]{are_dttm_ish()}},
+\code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=are_fn_ish]{are_fn_ish()}},
 \code{\link[=are_int_ish]{are_int_ish()}},
-\code{\link[=are_lgl_ish]{are_lgl_ish()}}
+\code{\link[=are_lgl_ish]{are_lgl_ish()}},
+\code{\link[=are_time_ish]{are_time_ish()}}
 }
 \concept{check functions}
 \concept{factor functions}

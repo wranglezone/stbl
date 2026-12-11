@@ -226,22 +226,87 @@ stabilise_date_scalar <- stabilize_date_scalar
 #'
 #' Used to verify that a character vector's *shape* matches a candidate format
 #' before handing it to [as.Date()], since that function silently ignores
-#' unmatched trailing characters rather than failing.
+#' unmatched trailing characters rather than failing. The regex only checks the
+#' general shape; base R decides whether the values are valid, so
+#' locale-dependent names (`%b`, `%B`, `%a`, `%A`) stay correct.
 #'
-#' @param fmt (`character(1)`) A `strptime()`-style format string built from
-#'   `%Y`, `%m`, `%d`, `%H`, `%M`, and `%S` specifiers and literal separators.
-#' @returns A `character(1)` regular expression, anchored with `^` and `$`, that
-#'   matches strings shaped like `fmt`.
+#' @param fmt (`character(1)`) A `strptime()`-style format string.
+#' @param suffix (`character(1)`) A regex fragment to place between the pattern
+#'   for `fmt` and the end anchor.
+#' @returns A `character(1)` regular expression (for `perl = TRUE`), anchored
+#'   with `^` and `$`, that matches strings shaped like `fmt`.
 #' @keywords internal
-.format_to_regex <- function(fmt) {
-  pattern <- gsub("%Y", "\\d{4}", fmt, fixed = TRUE)
-  # Each specifier is substituted separately with fixed = TRUE; a single gsub()
-  # with a specifier-matching regex would need the replacement to go through
-  # non-fixed backslash processing, which mangles "\\d".
-  for (specifier in c("%m", "%d", "%H", "%M", "%S")) {
-    pattern <- gsub(specifier, "\\d{2}", pattern, fixed = TRUE)
+.format_to_regex <- function(fmt, suffix = "") {
+  tokens <- regmatches(fmt, gregexpr("%O[0-9]?S|%[^%]|[^%]+|%", fmt))[[1]]
+  pattern <- vapply(
+    tokens,
+    .fmt_token_to_regex,
+    character(1),
+    USE.NAMES = FALSE
+  )
+  paste0("^", paste(pattern, collapse = ""), suffix, "$")
+}
+
+#' The workhorse for .format_to_regex
+#'
+#' @param token (`character(1)`) A `strptime()`-style format string piece.
+#' @returns A `character(1)` regular expression (for `perl = TRUE`) for this
+#'   piece.
+#' @keywords internal
+.fmt_token_to_regex <- function(token) {
+  if (!startsWith(token, "%") || token == "%") {
+    return(gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", token))
   }
-  paste0("^", pattern, "$")
+
+  if (startsWith(token, "%O")) {
+    return("\\d{1,2}(?:\\.\\d+)?")
+  }
+
+  one_or_two_digit <- c(
+    "%y",
+    "%m",
+    "%d",
+    "%H",
+    "%M",
+    "%S",
+    "%I",
+    "%C",
+    "%U",
+    "%W",
+    "%V",
+    "%g"
+  )
+  if (token %in% one_or_two_digit) {
+    return("\\d{1,2}")
+  }
+
+  alpha <- c("%b", "%B", "%h", "%a", "%A", "%Z")
+  if (token %in% alpha) {
+    return("[[:alpha:]]+")
+  }
+
+  fixed <- c(
+    "%Y" = "\\d{1,4}",
+    "%j" = "\\d{1,3}",
+    "%e" = " ?\\d{1,2}",
+    "%p" = "[[:alpha:]]{2}",
+    "%z" = "[+-]\\d{4}",
+    "%u" = "\\d",
+    "%w" = "\\d",
+    "%F" = "\\d{1,4}-\\d{1,2}-\\d{1,2}",
+    "%T" = "\\d{1,2}:\\d{1,2}:\\d{1,2}",
+    "%R" = "\\d{1,2}:\\d{1,2}",
+    "%D" = "\\d{1,2}/\\d{1,2}/\\d{1,2}",
+    "%n" = "\\s",
+    "%t" = "\\s",
+    "%%" = "%"
+  )
+  if (token %in% names(fixed)) {
+    return(fixed[[token]])
+  }
+
+  # Unknown specifier: leave it to base R to accept or reject the value.
+  ".+"
 }
 
 #' Try candidate date formats against a character vector
@@ -262,8 +327,8 @@ stabilise_date_scalar <- stabilize_date_scalar
 .try_date_formats <- function(x, formats) {
   res <- .Call(stbl_chr_to_date, x, formats)
   if (is.null(res)) {
-    # The formats use something the C parser doesn't handle (for example %y or
-    # %b, or a format without %Y, %m, and %d).
+    # The formats use something the C parser doesn't handle (for example %b,
+    # or a format without %Y, %m, and %d).
     return(.try_date_formats_r(x, formats))
   }
   list(parsed = .Date(res[["result"]]), failures = !res[["valid"]])
@@ -282,7 +347,7 @@ stabilise_date_scalar <- stabilize_date_scalar
   first <- NULL
   for (fmt in formats) {
     regex <- .format_to_regex(fmt)
-    well_shaped <- grepl(regex, x)
+    well_shaped <- grepl(regex, x, perl = TRUE)
     parsed <- as.Date(x, format = fmt)
     failures <- not_na & (!well_shaped | is.na(parsed))
     result <- list(parsed = parsed, failures = failures)

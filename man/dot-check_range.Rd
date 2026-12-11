@@ -40,10 +40,10 @@ source of error messages.}
 \code{NULL}, invisibly, if \code{x} is within every bound.
 }
 \description{
-Finds the elements of \code{x} that fall outside any of the supplied bounds and, if
-there are any, aborts with an \code{outside_range} error that describes every
+Finds the elements of \code{x} that fall outside any of the supplied bounds and,
+if there are any, aborts with an \code{outside_range} error that describes every
 failing bound. Date, POSIXct, and hms vectors are compared as doubles through
-\code{\link[=.find_range_failures]{.find_range_failures()}}. Callers are responsible for converting the bounds to
-the class of \code{x} first.
+\code{\link[=.find_range_failures]{.find_range_failures()}}. Callers are responsible for converting the bounds
+to the class of \code{x} first.
 }
 \keyword{internal}

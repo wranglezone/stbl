@@ -126,7 +126,7 @@ static int parse_offset(const char* s, double* offset) {
 enum { F_Y = 0, F_m, F_d, F_H, F_M, F_S, N_FIELDS };
 
 typedef struct {
-  char kind;     /* 'L' for a literal, otherwise one of Y m d H M S */
+  char kind;     /* 'L' for a literal, otherwise one of Y y m d H M S */
   char lit;      /* the literal character when kind == 'L' */
 } fmt_tok;
 
@@ -140,6 +140,7 @@ typedef struct {
 static inline int field_index(char c) {
   switch (c) {
     case 'Y': return F_Y;
+    case 'y': return F_Y; /* shares the year slot, so %Y and %y can't both appear */
     case 'm': return F_m;
     case 'd': return F_d;
     case 'H': return F_H;
@@ -182,8 +183,8 @@ static fmt_t compile_format(const char* fmt) {
 /*
  * Match `s` against the compiled format. On success, fills `vals` (with -1
  * for fields the format doesn't contain) and sets *rest to the unconsumed
- * remainder of `s`. Fields are fixed-width: four digits for %Y, two for the
- * others.
+ * remainder of `s`. Numeric fields take one to four digits for %Y and one to
+ * two for the others, matching greedily as strptime() does.
  */
 static int match_format(const char* s, const fmt_t* f, int* vals, const char** rest) {
   if (!f->ok) return 0;
@@ -194,9 +195,17 @@ static int match_format(const char* s, const fmt_t* f, int* vals, const char** r
       if (*s != tok->lit) return 0;
       s++;
     } else {
-      int w = tok->kind == 'Y' ? 4 : 2;
-      int v = read_digits(s, w);
-      if (v < 0) return 0;
+      /* Like strptime(): greedy, one to `max_w` digits, no backtracking. */
+      int max_w = tok->kind == 'Y' ? 4 : 2;
+      int v = 0;
+      int w = 0;
+      while (w < max_w && is_digit(s[w])) {
+        v = v * 10 + (s[w] - '0');
+        w++;
+      }
+      if (w == 0) return 0;
+      /* Match strptime()'s century pivot: 00-68 -> 2000s, 69-99 -> 1900s. */
+      if (tok->kind == 'y') v += v <= 68 ? 2000 : 1900;
       vals[field_index(tok->kind)] = v;
       s += w;
     }
@@ -251,7 +260,8 @@ static SEXP build_result_list(SEXP result, SEXP valid, SEXP extra, const char* e
 /*
  * Try one format over all of `x`. Fills p_result (days since the epoch, NA
  * where the element is NA or invalid) and p_valid (0 only for non-NA elements
- * that don't parse). Returns the number of failures.
+ * that don't parse). Returns the number of failures. `p_result` may be NULL
+ * when the caller only needs validity.
  *
  * As strptime() does for a date, a time-of-day in the format must be a valid
  * time, and "24:00:00" counts as the start of the next day.
@@ -262,7 +272,7 @@ static R_xlen_t date_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
   for (R_xlen_t i = 0; i < n; i++) {
     SEXP xi = STRING_ELT(x, i);
     if (xi == NA_STRING) {
-      p_result[i] = NA_REAL;
+      if (p_result != NULL) p_result[i] = NA_REAL;
       p_valid[i] = 1;
       continue;
     }
@@ -281,11 +291,40 @@ static R_xlen_t date_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
           (h == 24 ? 1.0 : 0.0);
       }
     }
-    p_result[i] = ok ? days : NA_REAL;
+    if (p_result != NULL) p_result[i] = ok ? days : NA_REAL;
     p_valid[i] = ok;
     if (!ok) n_fail++;
   }
   return n_fail;
+}
+
+/*
+ * Shared core of stbl_chr_to_date() and stbl_chr_are_dateish(): apply the
+ * "first format that parses every non-NA element, else the first format's
+ * result" rule. `p_result` may be NULL to skip the values. Scratch buffers
+ * come from R_alloc(), so the caller must reset the vmax stack.
+ */
+static void date_parse_formats(SEXP x, R_xlen_t n, const fmt_t* fmts, R_xlen_t n_fmt,
+                      double* p_result, int* p_valid) {
+  double* p_tmp_result = NULL;
+  int* p_tmp_valid = NULL;
+  if (n_fmt > 1) {
+    p_tmp_valid = (int*) R_alloc((size_t) n, sizeof(int));
+    if (p_result != NULL) {
+      p_tmp_result = (double*) R_alloc((size_t) n, sizeof(double));
+    }
+  }
+  for (R_xlen_t k = 0; k < n_fmt; k++) {
+    if (k == 0) {
+      if (date_try_format(x, n, &fmts[k], p_result, p_valid) == 0) break;
+    } else if (date_try_format(x, n, &fmts[k], p_tmp_result, p_tmp_valid) == 0) {
+      if (p_result != NULL) {
+        memcpy(p_result, p_tmp_result, (size_t) n * sizeof(double));
+      }
+      memcpy(p_valid, p_tmp_valid, (size_t) n * sizeof(int));
+      break;
+    }
+  }
 }
 
 /*
@@ -294,8 +333,8 @@ static R_xlen_t date_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
  * does, the first format's result so errors report against it).
  *
  * Every format must be a string made of literal characters and the
- * specifiers %Y, %m, %d, %H, %M, %S, with %Y, %m, and %d each present. The R
- * wrapper guarantees this.
+ * specifiers %Y (or %y), %m, %d, %H, %M, %S, with a year, %m, and %d each
+ * present. The R wrapper guarantees this.
  *
  * Returns list(result = <double days>, valid = <logical>).
  */
@@ -307,30 +346,13 @@ SEXP stbl_chr_to_date(SEXP x, SEXP formats) {
     vmaxset(vmax);
     return R_NilValue;
   }
-  R_xlen_t n_fmt = XLENGTH(formats);
   SEXP result = PROTECT(Rf_allocVector(REALSXP, n));
   SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
-  SEXP tmp_result = PROTECT(Rf_allocVector(REALSXP, n));
-  SEXP tmp_valid = PROTECT(Rf_allocVector(LGLSXP, n));
-
-  for (R_xlen_t k = 0; k < n_fmt; k++) {
-    const fmt_t* f = &fmts[k];
-    if (k == 0) {
-      R_xlen_t n_fail = date_try_format(x, n, f, REAL(result), LOGICAL(valid));
-      if (n_fail == 0) break;
-    } else {
-      R_xlen_t n_fail = date_try_format(x, n, f, REAL(tmp_result), LOGICAL(tmp_valid));
-      if (n_fail == 0) {
-        memcpy(REAL(result), REAL(tmp_result), (size_t) n * sizeof(double));
-        memcpy(LOGICAL(valid), LOGICAL(tmp_valid), (size_t) n * sizeof(int));
-        break;
-      }
-    }
-  }
+  date_parse_formats(x, n, fmts, XLENGTH(formats), REAL(result), LOGICAL(valid));
   vmaxset(vmax);
 
   SEXP out = build_result_list(result, valid, R_NilValue, NULL);
-  UNPROTECT(4);
+  UNPROTECT(2);
   return out;
 }
 
@@ -381,16 +403,17 @@ static int parse_rfc3339_dttm(const char* s, double* secs) {
 /*
  * One format with an optional trailing offset. Elements without an offset
  * are flagged in p_local (wall-clock time in the caller's time zone); their
- * result holds the wall-clock reading as if it were UTC.
+ * result holds the wall-clock reading as if it were UTC. `p_result` and
+ * `p_local` may be NULL when the caller only needs validity.
  */
 static R_xlen_t dttm_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
                                 double* p_result, int* p_valid, int* p_local) {
   R_xlen_t n_fail = 0;
   for (R_xlen_t i = 0; i < n; i++) {
     SEXP xi = STRING_ELT(x, i);
-    p_local[i] = 0;
+    if (p_local != NULL) p_local[i] = 0;
     if (xi == NA_STRING) {
-      p_result[i] = NA_REAL;
+      if (p_result != NULL) p_result[i] = NA_REAL;
       p_valid[i] = 1;
       continue;
     }
@@ -420,10 +443,10 @@ static R_xlen_t dttm_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
       if (ok) {
         secs = days_from_civil(y, m, d) * 86400.0 + h * 3600.0 + mi * 60.0 + s;
         if (has_offset) secs -= offset;
-        else p_local[i] = 1;
+        else if (p_local != NULL) p_local[i] = 1;
       }
     }
-    p_result[i] = ok ? secs : NA_REAL;
+    if (p_result != NULL) p_result[i] = ok ? secs : NA_REAL;
     p_valid[i] = ok;
     if (!ok) n_fail++;
   }
@@ -431,12 +454,64 @@ static R_xlen_t dttm_try_format(SEXP x, R_xlen_t n, const fmt_t* f,
 }
 
 /*
+ * Shared core of stbl_chr_to_dttm() and stbl_chr_are_dttmish(). `fmts` is NULL
+ * for RFC 3339 parsing. `p_result` and `p_local` may be NULL to skip the
+ * values. Scratch buffers come from R_alloc(), so the caller must reset the
+ * vmax stack.
+ */
+static void dttm_parse_formats(SEXP x, R_xlen_t n, const fmt_t* fmts, R_xlen_t n_fmt,
+                      double* p_result, int* p_valid, int* p_local) {
+  if (fmts == NULL) {
+    for (R_xlen_t i = 0; i < n; i++) {
+      SEXP xi = STRING_ELT(x, i);
+      if (p_local != NULL) p_local[i] = 0;
+      if (xi == NA_STRING) {
+        if (p_result != NULL) p_result[i] = NA_REAL;
+        p_valid[i] = 1;
+        continue;
+      }
+      double secs = NA_REAL;
+      int shaped = parse_rfc3339_dttm(CHAR(xi), &secs);
+      if (p_result != NULL) p_result[i] = shaped ? secs : NA_REAL;
+      p_valid[i] = shaped && !ISNAN(secs);
+    }
+    return;
+  }
+  double* p_tmp_result = NULL;
+  int* p_tmp_valid = NULL;
+  int* p_tmp_local = NULL;
+  if (n_fmt > 1) {
+    p_tmp_valid = (int*) R_alloc((size_t) n, sizeof(int));
+    if (p_result != NULL) {
+      p_tmp_result = (double*) R_alloc((size_t) n, sizeof(double));
+    }
+    if (p_local != NULL) {
+      p_tmp_local = (int*) R_alloc((size_t) n, sizeof(int));
+    }
+  }
+  for (R_xlen_t k = 0; k < n_fmt; k++) {
+    if (k == 0) {
+      if (dttm_try_format(x, n, &fmts[k], p_result, p_valid, p_local) == 0) break;
+    } else if (dttm_try_format(x, n, &fmts[k], p_tmp_result, p_tmp_valid, p_tmp_local) == 0) {
+      if (p_result != NULL) {
+        memcpy(p_result, p_tmp_result, (size_t) n * sizeof(double));
+      }
+      memcpy(p_valid, p_tmp_valid, (size_t) n * sizeof(int));
+      if (p_local != NULL) {
+        memcpy(p_local, p_tmp_local, (size_t) n * sizeof(int));
+      }
+      break;
+    }
+  }
+}
+
+/*
  * stbl_chr_to_dttm: parse `x` as date-times.
  *
  * If `formats` is NULL, each element must be an RFC 3339 date-time (see
  * parse_rfc3339_dttm()). Otherwise each element is tried against the
- * strptime-style `formats` in turn (supported: literals and %Y %m %d %H %M %S,
- * each at most once), with an optional trailing offset, and the first format
+ * strptime-style `formats` in turn (supported: literals and %Y %y %m %d %H %M %S,
+ * with a year at most once), with an optional trailing offset, and the first format
  * that parses every non-NA element is used (or, if none does, the first
  * format's result).
  *
@@ -459,42 +534,8 @@ SEXP stbl_chr_to_dttm(SEXP x, SEXP formats) {
   SEXP result = PROTECT(Rf_allocVector(REALSXP, n));
   SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
   SEXP local = PROTECT(Rf_allocVector(LGLSXP, n));
-  double* p_result = REAL(result);
-  int* p_valid = LOGICAL(valid);
-  int* p_local = LOGICAL(local);
-
-  if (formats == R_NilValue) {
-    for (R_xlen_t i = 0; i < n; i++) {
-      SEXP xi = STRING_ELT(x, i);
-      p_local[i] = 0;
-      if (xi == NA_STRING) {
-        p_result[i] = NA_REAL;
-        p_valid[i] = 1;
-        continue;
-      }
-      double secs = NA_REAL;
-      int shaped = parse_rfc3339_dttm(CHAR(xi), &secs);
-      p_result[i] = shaped ? secs : NA_REAL;
-      p_valid[i] = shaped && !ISNAN(secs);
-    }
-  } else {
-    R_xlen_t n_fmt = XLENGTH(formats);
-    SEXP t_result = PROTECT(Rf_allocVector(REALSXP, n));
-    SEXP t_valid = PROTECT(Rf_allocVector(LGLSXP, n));
-    SEXP t_local = PROTECT(Rf_allocVector(LGLSXP, n));
-    for (R_xlen_t k = 0; k < n_fmt; k++) {
-      const fmt_t* f = &fmts[k];
-      if (k == 0) {
-        if (dttm_try_format(x, n, f, p_result, p_valid, p_local) == 0) break;
-      } else if (dttm_try_format(x, n, f, REAL(t_result), LOGICAL(t_valid), LOGICAL(t_local)) == 0) {
-        memcpy(p_result, REAL(t_result), (size_t) n * sizeof(double));
-        memcpy(p_valid, LOGICAL(t_valid), (size_t) n * sizeof(int));
-        memcpy(p_local, LOGICAL(t_local), (size_t) n * sizeof(int));
-        break;
-      }
-    }
-    UNPROTECT(3);
-  }
+  dttm_parse_formats(x, n, fmts, formats == R_NilValue ? 0 : XLENGTH(formats),
+            REAL(result), LOGICAL(valid), LOGICAL(local));
   vmaxset(vmax);
 
   SEXP out = build_result_list(result, valid, local, "local");
@@ -503,6 +544,38 @@ SEXP stbl_chr_to_dttm(SEXP x, SEXP formats) {
 }
 
 /* ── chr -> time of day ───────────────────────────────────────────────── */
+
+/*
+ * Parse one RFC 3339 full-time. Returns 1 if valid; then, if `secs` isn't
+ * NULL, stores the seconds since UTC midnight wrapped into [0, 86400).
+ */
+static int parse_time(const char* s, double* secs) {
+  if (!(is_digit(s[0]) && is_digit(s[1]) && s[2] == ':' &&
+        is_digit(s[3]) && is_digit(s[4]) && s[5] == ':' &&
+        is_digit(s[6]) && is_digit(s[7]))) {
+    return 0;
+  }
+  const char* p = s + 8;
+  double frac = 0.0;
+  if (*p == '.') {
+    const char* q = p + 1;
+    while (is_digit(*q)) q++;
+    if (q == p + 1) return 0;
+    frac = parse_fraction(p, (size_t)(q - p));
+    p = q;
+  }
+  double offset;
+  if (!parse_offset(p, &offset)) return 0;
+  int h = read_digits(s, 2);
+  int mi = read_digits(s + 3, 2);
+  int sec = read_digits(s + 6, 2);
+  if (h > 23 || mi > 59 || sec > 60) return 0;
+  if (secs != NULL) {
+    double local_seconds = h * 3600.0 + mi * 60.0 + sec + frac;
+    *secs = r_mod(local_seconds - offset, 86400.0);
+  }
+  return 1;
+}
 
 /*
  * stbl_chr_to_time: RFC 3339 full-time (HH:MM:SS, optional fractional
@@ -525,32 +598,9 @@ SEXP stbl_chr_to_time(SEXP x) {
       p_valid[i] = 1;
       continue;
     }
-    const char* s = CHAR(xi);
-    p_result[i] = NA_REAL;
-    p_valid[i] = 0;
-    if (!(is_digit(s[0]) && is_digit(s[1]) && s[2] == ':' &&
-          is_digit(s[3]) && is_digit(s[4]) && s[5] == ':' &&
-          is_digit(s[6]) && is_digit(s[7]))) {
-      continue;
-    }
-    const char* p = s + 8;
-    double frac = 0.0;
-    if (*p == '.') {
-      const char* q = p + 1;
-      while (is_digit(*q)) q++;
-      if (q == p + 1) continue;
-      frac = parse_fraction(p, (size_t)(q - p));
-      p = q;
-    }
-    double offset;
-    if (!parse_offset(p, &offset)) continue;
-    int h = read_digits(s, 2);
-    int mi = read_digits(s + 3, 2);
-    int sec = read_digits(s + 6, 2);
-    if (h > 23 || mi > 59 || sec > 60) continue;
-    double local_seconds = h * 3600.0 + mi * 60.0 + sec + frac;
-    p_result[i] = r_mod(local_seconds - offset, 86400.0);
-    p_valid[i] = 1;
+    double secs = NA_REAL;
+    p_valid[i] = parse_time(CHAR(xi), &secs);
+    p_result[i] = p_valid[i] ? secs : NA_REAL;
   }
 
   SEXP out = build_result_list(result, valid, R_NilValue, NULL);
@@ -675,4 +725,86 @@ SEXP stbl_chr_to_dur(SEXP x) {
   SEXP out = build_result_list(parts, valid, R_NilValue, NULL);
   UNPROTECT(2);
   return out;
+}
+
+/* ── chr -> *ish ──────────────────────────────────────────────────────── */
+
+/*
+ * The are_*ish entry points run the same cores as the chr_to_* parsers, so the
+ * two can never disagree about what is convertible, but they pass NULL output
+ * pointers and allocate only the logical result.
+ */
+
+/*
+ * stbl_chr_are_dateish: logical vector, TRUE for each element of `x` that
+ * stbl_chr_to_date() would parse with `formats` (NA is TRUE). Returns NULL if
+ * `formats` contains an unsupported format.
+ */
+SEXP stbl_chr_are_dateish(SEXP x, SEXP formats) {
+  R_xlen_t n = XLENGTH(x);
+  const void* vmax = vmaxget();
+  fmt_t* fmts = compile_formats(formats, 1);
+  if (fmts == NULL) {
+    vmaxset(vmax);
+    return R_NilValue;
+  }
+  SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
+  date_parse_formats(x, n, fmts, XLENGTH(formats), NULL, LOGICAL(valid));
+  vmaxset(vmax);
+  UNPROTECT(1);
+  return valid;
+}
+
+/*
+ * stbl_chr_are_dttmish: logical vector, TRUE for each element of `x` that
+ * stbl_chr_to_dttm() would parse with `formats` (NA is TRUE). Wall-clock times
+ * parsed with `formats` are not checked against a time zone (a reading that
+ * falls in a daylight-saving gap is still TRUE), because the C code doesn't
+ * know the time zone. Returns NULL if `formats` contains an unsupported
+ * format.
+ */
+SEXP stbl_chr_are_dttmish(SEXP x, SEXP formats) {
+  R_xlen_t n = XLENGTH(x);
+  const void* vmax = vmaxget();
+  fmt_t* fmts = NULL;
+  if (formats != R_NilValue) {
+    fmts = compile_formats(formats, 0);
+    if (fmts == NULL) {
+      vmaxset(vmax);
+      return R_NilValue;
+    }
+  }
+  SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
+  dttm_parse_formats(x, n, fmts, formats == R_NilValue ? 0 : XLENGTH(formats),
+            NULL, LOGICAL(valid), NULL);
+  vmaxset(vmax);
+  UNPROTECT(1);
+  return valid;
+}
+
+/* stbl_chr_are_timeish: logical vector of RFC 3339 full-time validity. */
+SEXP stbl_chr_are_timeish(SEXP x) {
+  R_xlen_t n = XLENGTH(x);
+  SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
+  int* p_valid = LOGICAL(valid);
+  for (R_xlen_t i = 0; i < n; i++) {
+    SEXP xi = STRING_ELT(x, i);
+    p_valid[i] = xi == NA_STRING || parse_time(CHAR(xi), NULL);
+  }
+  UNPROTECT(1);
+  return valid;
+}
+
+/* stbl_chr_are_durish: logical vector of RFC 3339 duration validity. */
+SEXP stbl_chr_are_durish(SEXP x) {
+  R_xlen_t n = XLENGTH(x);
+  SEXP valid = PROTECT(Rf_allocVector(LGLSXP, n));
+  int* p_valid = LOGICAL(valid);
+  double comp[6];
+  for (R_xlen_t i = 0; i < n; i++) {
+    SEXP xi = STRING_ELT(x, i);
+    p_valid[i] = xi == NA_STRING || parse_duration(CHAR(xi), comp);
+  }
+  UNPROTECT(1);
+  return valid;
 }

@@ -408,37 +408,6 @@ to_datetime_scalar <- to_dttm_scalar
   structure(double(), class = "datetime")
 }
 
-#' Convert a strptime()-style format string to a field-capturing regex
-#'
-#' Unlike [.format_to_regex()], this keeps track of which calendar field each
-#' capture group corresponds to, so the captured digits can be reassembled
-#' regardless of the order in which the format places them (for example
-#' `"%m/%d/%Y"` vs. `"%Y-%m-%d"`).
-#'
-#' @inheritParams .format_to_regex
-#' @returns A list with:
-#'   - `regex`: the unanchored regex body (not yet wrapped in `^`/`$`).
-#'   - `fields`: a character vector naming the calendar field (one of `"Y"`,
-#'   `"m"`, `"d"`, `"H"`, `"M"`, or `"S"`) captured by each group, in the order
-#'   the groups appear in `regex`.
-#' @keywords internal
-.format_to_capture_regex <- function(fmt) {
-  tokens <- regmatches(fmt, gregexpr("%[YmdHMS]|[^%]+", fmt))[[1]]
-  group_patterns <- c(
-    Y = "(\\d{4})",
-    m = "(\\d{2})",
-    d = "(\\d{2})",
-    H = "(\\d{2})",
-    M = "(\\d{2})",
-    S = "(\\d{2})"
-  )
-  is_specifier <- grepl("^%[YmdHMS]$", tokens)
-  fields <- substr(tokens[is_specifier], 2, 2)
-  regex_parts <- tokens
-  regex_parts[is_specifier] <- group_patterns[fields]
-  list(regex = paste(regex_parts, collapse = ""), fields = fields)
-}
-
 #' Try candidate date-time formats against a character vector
 #'
 #' Like [.try_date_formats()], but for date-time strings, with an optional
@@ -491,31 +460,68 @@ to_datetime_scalar <- to_dttm_scalar
 #' Try candidate date-time formats against a character vector, in base R
 #'
 #' The general (slower) implementation of [.try_dttm_formats()], used for
-#' formats that the C parser doesn't support.
+#' formats that the C parser doesn't support. Shapes are checked with
+#' [.format_to_regex()] and values are parsed by [as.POSIXct()], so any
+#' `strptime()` specifier works. As in the C parser, a format with no date
+#' specifiers reads as 1970-01-01.
 #'
 #' @inheritParams .try_dttm_formats
 #' @returns A list with `parsed` and `failures`, as for [.try_dttm_formats()].
 #' @keywords internal
 .try_dttm_formats_r <- function(x, formats, tz) {
   not_na <- !is.na(x)
-  offset_group <- "(Z|z|[+-]\\d{2}:\\d{2})?"
+  offset_regex <- "(?:Z|z|[+-]\\d{2}:\\d{2})"
   first <- NULL
   for (fmt in formats) {
-    parts <- .format_to_capture_regex(fmt)
-    pattern <- paste0("^", parts$regex, offset_group, "$")
-    matches <- regmatches(x, regexec(pattern, x))
-    well_shaped <- lengths(matches) > 0L
-    parsed <- as.POSIXct(rep(NA_character_, length(x)), tz = tz)
+    # A format with its own %z already carries the offset.
+    has_own_offset <- grepl("%z", fmt, fixed = TRUE)
+    plain <- grepl(.format_to_regex(fmt), x, perl = TRUE)
+    with_offset <- rep(FALSE, length(x))
+    if (!has_own_offset) {
+      with_offset <- !plain &
+        grepl(.format_to_regex(fmt, suffix = offset_regex), x, perl = TRUE)
+    }
+    well_shaped <- plain | with_offset
+    offset_chr <- rep("", length(x))
+    offset_chr[with_offset] <- sub(
+      ".*(Z|z|[+-]\\d{2}:\\d{2})$",
+      "\\1",
+      x[with_offset]
+    )
+    body <- x
+    body[with_offset] <- substr(
+      x[with_offset],
+      1L,
+      nchar(x[with_offset]) - nchar(offset_chr[with_offset])
+    )
+    # Base R fills an unspecified date with today's; use the epoch date instead
+    # so results are reproducible and match the C parser.
+    parse_fmt <- fmt
+    if (!grepl("%[YyCmdejbBhFDUWVuaA]", fmt)) {
+      body <- paste("1970-01-01", body)
+      parse_fmt <- paste("%Y-%m-%d", fmt)
+    }
+    naive <- rep(NA_real_, length(x))
     to_parse <- not_na & well_shaped
     if (any(to_parse)) {
-      parsed[to_parse] <- .parse_dttm_matches(
-        matches[to_parse],
-        parts$fields,
-        tz
-      )
+      naive[to_parse] <- as.numeric(as.POSIXct(
+        body[to_parse],
+        format = parse_fmt,
+        tz = "UTC"
+      ))
+    }
+    has_offset <- offset_chr != ""
+    parsed <- naive
+    parsed[has_offset] <- naive[has_offset] -
+      .parse_dttm_offset(offset_chr[has_offset])
+    # Without an offset, the reading is wall-clock time in `tz`. A format with
+    # %z was already converted to an instant by base R.
+    local <- !has_offset & !is.na(naive) & !has_own_offset
+    if (any(local)) {
+      parsed[local] <- .wall_clock_to_instant(parsed[local], tz)
     }
     failures <- not_na & (!well_shaped | is.na(parsed))
-    result <- list(parsed = parsed, failures = failures)
+    result <- list(parsed = .POSIXct(parsed, tz = tz), failures = failures)
     if (is.null(first)) {
       first <- result
     }
@@ -524,55 +530,4 @@ to_datetime_scalar <- to_dttm_scalar
     }
   }
   first
-}
-
-#' Parse capture-group matches from `.try_dttm_formats()` into instants
-#'
-#' @param matches `(list)` Regex captures from [regmatches()]: the full match,
-#'   one group per calendar field named in `fields`, and a trailing UTC-offset
-#'   group (possibly `""` when absent).
-#' @param fields `(character)` Which calendar field (`"Y"`, `"m"`, `"d"`, `"H"`,
-#'   `"M"`, or `"S"`) each non-offset capture group corresponds to, in the order
-#'   the groups appear.
-#' @param tz `(character(1))` The time zone to assume for elements with no
-#'   explicit offset.
-#' @returns A [base::POSIXct] vector (in `tz`), the same length as `matches`,
-#'   with `NA` at any position that describes an impossible date-time (such as
-#'   `"2024-02-30"`).
-#' @keywords internal
-.parse_dttm_matches <- function(matches, fields, tz) {
-  parts <- do.call(rbind, matches)
-  n_fields <- length(fields)
-  get_field <- function(letter, default) {
-    idx <- which(fields == letter)
-    if (length(idx) == 0L) {
-      return(rep(default, nrow(parts)))
-    }
-    as.integer(parts[, idx + 1L])
-  }
-  # ISOdatetime() (unlike as.POSIXct(format = ...)) returns NA for out-of-range
-  # components instead of rolling over, so it doubles as the calendar validity
-  # check.
-  naive <- ISOdatetime(
-    year = get_field("Y", 1970L),
-    month = get_field("m", 1L),
-    day = get_field("d", 1L),
-    hour = get_field("H", 0L),
-    min = get_field("M", 0L),
-    sec = get_field("S", 0L),
-    tz = "UTC"
-  )
-  offset_chr <- parts[, n_fields + 2L]
-  has_offset <- offset_chr != ""
-  offset_seconds <- ifelse(has_offset, .parse_dttm_offset(offset_chr), 0)
-  from_offset <- as.numeric(naive) - offset_seconds
-  # Elements without an offset are wall-clock time in `tz`; reinterpret the
-  # same digits (currently tagged UTC by ISOdatetime()) as local time in
-  # `tz` instead.
-  from_tz <- as.numeric(as.POSIXct(
-    format(naive, "%Y-%m-%d %H:%M:%S", tz = "UTC"),
-    tz = tz
-  ))
-  result_seconds <- ifelse(has_offset, from_offset, from_tz)
-  as.POSIXct(result_seconds, origin = "1970-01-01", tz = tz)
 }

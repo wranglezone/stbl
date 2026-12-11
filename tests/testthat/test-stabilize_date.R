@@ -138,6 +138,13 @@ test_that("stabilize_date() still rejects formats no candidate matches (#326)", 
   )
 })
 
+test_that(".fmt_token_to_regex works for corner cases (#437)", {
+  expect_identical(
+    .fmt_token_to_regex("%Od"),
+    "\\d{1,2}(?:\\.\\d+)?"
+  )
+})
+
 test_that("stabilise_date() exists (#104)", {
   expect_no_error(stabilise_date("2024-01-01"))
 })
@@ -196,17 +203,18 @@ test_that("stabilise_date_scalar() exists (#104)", {
 
 test_that(".format_to_regex() converts specifiers to a shape-checking regex (#326)", {
   regex <- .format_to_regex("%Y-%m-%d")
-  expect_equal(regex, "^\\d{4}-\\d{2}-\\d{2}$")
-  expect_true(grepl(regex, "2024-01-01"))
+  expect_true(grepl(regex, "2024-01-01", perl = TRUE))
+  expect_true(grepl(regex, "2024-1-1", perl = TRUE))
+  expect_false(grepl(regex, "2024-001-01", perl = TRUE))
   # Trailing characters aren't part of the shape, so they should fail.
   expect_false(grepl(regex, "2024-01-01T12:00:00"))
 })
 
 test_that(".format_to_regex() handles all supported specifiers (#326)", {
   regex <- .format_to_regex("%Y-%m-%d %H:%M:%S")
-  expect_equal(regex, "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$")
-  expect_true(grepl(regex, "2024-01-01 12:30:45"))
-  expect_false(grepl(regex, "2024-01-01 12:30"))
+  expect_true(grepl(regex, "2024-01-01 12:30:45", perl = TRUE))
+  expect_true(grepl(regex, "2024-1-1 1:3:4", perl = TRUE))
+  expect_false(grepl(regex, "2024-01-01 12:30", perl = TRUE))
 })
 
 test_that(".try_date_formats() returns early when the first format succeeds (#326)", {
@@ -325,4 +333,38 @@ test_that("stabilize_date() reports min and max failure locations (#440)", {
     "rlang_error"
   )
   expect_identical(err$locations, c(1L, 4L))
+})
+
+test_that("stabilize_date() accepts %y and month-name formats (#439)", {
+  withr::local_locale(c(LC_TIME = "C"))
+  expect_identical(
+    stabilize_date("02/01/24", accepted_datetime_formats = "%d/%m/%y"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    stabilize_date_scalar(
+      "02 Jan 2024",
+      accepted_datetime_formats = "%d %b %Y"
+    ),
+    as.Date("2024-01-02")
+  )
+})
+
+test_that(".format_to_regex() translates common specifiers (#439)", {
+  expect_true(grepl(.format_to_regex("%d/%m/%y"), "02/01/24", perl = TRUE))
+  expect_false(grepl(.format_to_regex("%d/%m/%y"), "02/01/2024", perl = TRUE))
+  expect_true(grepl(.format_to_regex("%e %b %Y"), " 2 Jan 2024", perl = TRUE))
+  expect_true(grepl(.format_to_regex("%e %b %Y"), "12 Jan 2024", perl = TRUE))
+  expect_false(grepl(.format_to_regex("%d.%m"), "02x01", perl = TRUE))
+  # Unknown specifiers are left to base R to validate.
+  expect_true(grepl(.format_to_regex("%Q"), "anything", perl = TRUE))
+})
+
+test_that(".try_date_formats_r() returns the first format's result when none succeed (#440)", {
+  result <- .try_date_formats_r(
+    c("02 Jan 2024", "nope"),
+    c("%d %b %Y", "%b %d %Y")
+  )
+  expect_identical(result$failures, c(FALSE, TRUE))
+  expect_identical(result$parsed, as.Date(c("2024-01-02", NA)))
 })

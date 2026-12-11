@@ -426,18 +426,190 @@ test_that("to_date() C parser matches the R fallback for supported formats (#440
   )
 })
 
-test_that("to_date() falls back to R for unsupported formats (#440)", {
-  expect_null(.Call(stbl_chr_to_date, "02/01/24", "%d/%m/%y"))
-  expect_null(.Call(stbl_chr_to_date, "2024-01-01", "%Y-%m-%d-%d"))
-  expect_null(.Call(stbl_chr_to_date, "2024-01", "%Y-%m"))
+test_that("to_date() parses two-digit years with the strptime() pivot (#439)", {
   expect_identical(
-    .try_date_formats("02/01/24", "%d/%m/%y"),
-    .try_date_formats_r("02/01/24", "%d/%m/%y")
+    to_date(
+      c("68-01-01", "69-01-01", "00-12-31", "99-06-15", NA),
+      accepted_datetime_formats = "%y-%m-%d"
+    ),
+    as.Date(c("2068-01-01", "1969-01-01", "2000-12-31", "1999-06-15", NA))
+  )
+  expect_identical(
+    to_date("02/01/24", accepted_datetime_formats = "%d/%m/%y"),
+    as.Date("2024-01-02")
   )
 })
 
-test_that(".try_date_formats_r() returns the first format that parses everything (#440)", {
-  res <- .try_date_formats_r(c("2024-01-02", NA), c("%d/%m/%Y", "%Y-%m-%d"))
-  expect_identical(res$parsed, as.Date(c("2024-01-02", NA)))
-  expect_identical(res$failures, c(FALSE, FALSE))
+test_that("to_date() rejects invalid dates and bad shapes with %y (#439)", {
+  # Two digits are read for %y, so a four-digit year doesn't fit.
+  expect_pkg_error_classes(
+    to_date("30/02/24", accepted_datetime_formats = "%d/%m/%y"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+  expect_pkg_error_classes(
+    to_date("02/01/2024", accepted_datetime_formats = "%d/%m/%y"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+})
+
+test_that("to_date() tries multiple formats, including %y (#439)", {
+  expect_identical(
+    to_date(
+      c("02/01/24", NA),
+      accepted_datetime_formats = c("%Y-%m-%d", "%d/%m/%y")
+    ),
+    as.Date(c("2024-01-02", NA))
+  )
+})
+
+test_that("to_date() accepts month names and padded days (#439)", {
+  withr::local_locale(c(LC_TIME = "C"))
+  expect_identical(
+    to_date("02 Jan 2024", accepted_datetime_formats = "%d %b %Y"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date("2 January 2024", accepted_datetime_formats = "%e %B %Y"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date(" 2 Jan 2024", accepted_datetime_formats = "%e %b %Y"),
+    as.Date("2024-01-02")
+  )
+  expect_pkg_error_classes(
+    to_date("32 Jan 2024", accepted_datetime_formats = "%d %b %Y"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+  expect_pkg_error_classes(
+    to_date("02 Foo 2024", accepted_datetime_formats = "%d %b %Y"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+})
+
+test_that("to_date() requires a day in the format (#440, #439)", {
+  expect_pkg_error_classes(
+    to_date("2024-01", accepted_datetime_formats = "%Y-%m"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+})
+
+test_that("to_date() treats regex characters in formats literally (#439)", {
+  expect_identical(
+    to_date("02.01.24", accepted_datetime_formats = "%d.%m.%y"),
+    as.Date("2024-01-02")
+  )
+  expect_pkg_error_classes(
+    to_date("02x01x24", accepted_datetime_formats = "%d.%m.%y"),
+    "stbl",
+    "incompatible_values",
+    "date"
+  )
+  expect_identical(
+    to_date("(02) Jan 2024", accepted_datetime_formats = "(%d) %b %Y"),
+    as.Date("2024-01-02")
+  )
+})
+
+test_that("to_date() handles other strptime() specifiers (#439)", {
+  withr::local_locale(c(LC_TIME = "C"))
+  expect_identical(
+    to_date("2024-02/ 02", accepted_datetime_formats = "%Y-%m/ %d"),
+    as.Date("2024-02-02")
+  )
+  expect_identical(
+    to_date("24/01/02 11PM", accepted_datetime_formats = "%y/%m/%d %I%p"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date("Tue 02 Jan 2024", accepted_datetime_formats = "%a %d %b %Y"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date("2024-01-02", accepted_datetime_formats = "%F"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date("2024-001", accepted_datetime_formats = "%Y-%j"),
+    as.Date("2024-01-01")
+  )
+  expect_identical(
+    to_date("100%: 2024-01-02", accepted_datetime_formats = "100%%: %F"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date(
+      "2024-01-02 12:30:45.5",
+      accepted_datetime_formats = "%F %H:%M:%OS"
+    ),
+    as.Date("2024-01-02")
+  )
+})
+
+test_that("to_date() accepts fewer digits in numeric fields, like strptime() (#439)", {
+  expect_identical(
+    to_date(
+      c("1/2/2024", "01/02/2024", "12/31/2024"),
+      accepted_datetime_formats = "%m/%d/%Y"
+    ),
+    as.Date(c("2024-01-02", "2024-01-02", "2024-12-31"))
+  )
+  expect_identical(
+    to_date("2-1-1", accepted_datetime_formats = "%Y-%m-%d"),
+    as.Date("2-1-1", format = "%Y-%m-%d")
+  )
+  expect_identical(
+    to_date("5/1/4", accepted_datetime_formats = "%d/%m/%y"),
+    as.Date("2004-01-05")
+  )
+  expect_identical(
+    to_date("2024-1-1"),
+    as.Date("2024-01-01")
+  )
+  # Month names and R-only specifiers follow the same rule.
+  expect_identical(
+    to_date("5 Jan 2024", accepted_datetime_formats = "%d %b %Y"),
+    as.Date("2024-01-05")
+  )
+  expect_identical(
+    to_date("2024-1-2", accepted_datetime_formats = "%F"),
+    as.Date("2024-01-02")
+  )
+})
+
+test_that("to_date() matches adjacent numeric fields greedily (#439)", {
+  expect_identical(
+    to_date("2024012", accepted_datetime_formats = "%Y%m%d"),
+    as.Date("2024-01-02")
+  )
+  expect_identical(
+    to_date("20240102", accepted_datetime_formats = "%Y%m%d"),
+    as.Date("2024-01-02")
+  )
+  expect_error(
+    to_date("202412", accepted_datetime_formats = "%Y%m%d"),
+    class = "stbl-error-incompatible_values-date"
+  )
+  expect_error(
+    to_date("1122024", accepted_datetime_formats = "%d%m%Y"),
+    class = "stbl-error-incompatible_values-date"
+  )
+})
+
+test_that("to_date() stays strict about extra digits, whitespace and trailing text (#439)", {
+  for (bad in c("001/2/2024", "1/2/20245", " 1/2/2024", "1/2/2024 ", "1/2/2024x", "1/32/2024", "0/2/2024")) {
+    expect_false(
+      are_date_ish(bad, accepted_datetime_formats = "%m/%d/%Y"),
+      info = bad
+    )
+  }
 })

@@ -152,6 +152,7 @@ stabilize_dur_scalar(NULL, allow_null = TRUE)
 }
 \seealso{
 Other duration functions:
+\code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=to]{to()}},

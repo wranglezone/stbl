@@ -20,6 +20,9 @@ A list with \code{parsed} and \code{failures}, as for \code{\link[=.try_dttm_for
 }
 \description{
 The general (slower) implementation of \code{\link[=.try_dttm_formats]{.try_dttm_formats()}}, used for
-formats that the C parser doesn't support.
+formats that the C parser doesn't support. Shapes are checked with
+\code{\link[=.format_to_regex]{.format_to_regex()}} and values are parsed by \code{\link[=as.POSIXct]{as.POSIXct()}}, so any
+\code{strptime()} specifier works. As in the C parser, a format with no date
+specifiers reads as 1970-01-01.
 }
 \keyword{internal}

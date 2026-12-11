@@ -159,6 +159,7 @@ try(stabilize_date(
 }
 \seealso{
 Other date functions:
+\code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=specify_date]{specify_date()}},
 \code{\link[=stabilize_date_scalar]{stabilize_date_scalar()}},

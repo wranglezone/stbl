@@ -322,3 +322,14 @@ test_that("stabilize_dttm() ignores an NA bound (#440)", {
   given <- as.POSIXct(c("2024-01-01", NA), tz = "UTC")
   expect_identical(stabilize_dttm(given, max_value = NA), given)
 })
+
+test_that("stabilize_dttm() accepts %y formats (#439)", {
+  expect_identical(
+    stabilize_dttm(
+      "02/01/24 13:14:15",
+      accepted_datetime_formats = "%d/%m/%y %H:%M:%S",
+      tz = "UTC"
+    ),
+    as.POSIXct("2024-01-02 13:14:15", tz = "UTC")
+  )
+})
