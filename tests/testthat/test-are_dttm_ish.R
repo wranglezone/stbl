@@ -77,7 +77,13 @@ test_that("are_dttm_ish() agrees with to_dttm() for %y and month names (#439)", 
   withr::local_locale(c(LC_TIME = "C"))
   expect_identical(
     are_dttm_ish(
-      c("02/01/24 01:02:03", "02/01/24 01:02:03+02:00", "30/02/24 01:02:03", "bad", NA),
+      c(
+        "02/01/24 01:02:03",
+        "02/01/24 01:02:03+02:00",
+        "30/02/24 01:02:03",
+        "bad",
+        NA
+      ),
       accepted_datetime_formats = "%d/%m/%y %H:%M:%S"
     ),
     c(TRUE, TRUE, FALSE, FALSE, TRUE)

@@ -698,7 +698,11 @@ test_that("to_dttm() accepts one-digit hours with %I and %p (#439)", {
 
 test_that("to_dttm() matches adjacent numeric fields greedily (#439)", {
   expect_identical(
-    to_dttm("2024-01-02 0930", accepted_datetime_formats = "%Y-%m-%d %H%M", tz = "UTC"),
+    to_dttm(
+      "2024-01-02 0930",
+      accepted_datetime_formats = "%Y-%m-%d %H%M",
+      tz = "UTC"
+    ),
     as.POSIXct("2024-01-02 09:30:00", tz = "UTC")
   )
   expect_false(

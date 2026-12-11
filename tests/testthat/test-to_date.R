@@ -606,7 +606,15 @@ test_that("to_date() matches adjacent numeric fields greedily (#439)", {
 })
 
 test_that("to_date() stays strict about extra digits, whitespace and trailing text (#439)", {
-  for (bad in c("001/2/2024", "1/2/20245", " 1/2/2024", "1/2/2024 ", "1/2/2024x", "1/32/2024", "0/2/2024")) {
+  for (bad in c(
+    "001/2/2024",
+    "1/2/20245",
+    " 1/2/2024",
+    "1/2/2024 ",
+    "1/2/2024x",
+    "1/32/2024",
+    "0/2/2024"
+  )) {
     expect_false(
       are_date_ish(bad, accepted_datetime_formats = "%m/%d/%Y"),
       info = bad
