@@ -220,6 +220,7 @@ midnight UTC on that date.
 ## See also
 
 Other datetime functions:
+[`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`resolve_tz()`](https://stbl.wrangle.zone/dev/reference/resolve_tz.md),
 [`specify_dttm()`](https://stbl.wrangle.zone/dev/reference/specify_dttm.md),

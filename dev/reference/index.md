@@ -222,6 +222,14 @@
 
 ## dates and times
 
+- [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md)
+  [`is_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md)
+  : Check if an object can be safely converted to date
+- [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
+  [`is_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
+  [`are_datetime_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
+  [`is_datetime_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
+  : Check if an object can be safely converted to date-time
 - [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md)
   : Determine locale-aware date and date-time formats
 - [`specify_date()`](https://stbl.wrangle.zone/dev/reference/specify_date.md)
@@ -258,6 +266,9 @@
 - [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md)
   [`to_datetime_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md)
   : Convert to length-1 date-time
+- [`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md)
+  [`is_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md)
+  : Check if an object can be safely converted to time-of-day
 - [`specify_time()`](https://stbl.wrangle.zone/dev/reference/specify_time.md)
   [`specify_time_scalar()`](https://stbl.wrangle.zone/dev/reference/specify_time.md)
   : Create a specified time-of-day stabilizer function
@@ -274,6 +285,11 @@
   Convert to time-of-day
 - [`to_time_scalar()`](https://stbl.wrangle.zone/dev/reference/to_time_scalar.md)
   : Convert to length-1 time-of-day
+- [`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
+  [`is_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
+  [`are_duration_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
+  [`is_duration_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
+  : Check if an object can be safely converted to duration
 - [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md)
   [`specify_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md)
   [`specify_duration()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md)

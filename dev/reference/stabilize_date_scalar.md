@@ -198,6 +198,7 @@ vector, or an error condition with classes
 ## See also
 
 Other date functions:
+[`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`specify_date()`](https://stbl.wrangle.zone/dev/reference/specify_date.md),
 [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),

@@ -355,6 +355,7 @@ Other data frame functions:
 [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
 
 Other date functions:
+[`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`specify_date()`](https://stbl.wrangle.zone/dev/reference/specify_date.md),
 [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
@@ -363,6 +364,7 @@ Other date functions:
 [`to_date_scalar()`](https://stbl.wrangle.zone/dev/reference/to_date_scalar.md)
 
 Other datetime functions:
+[`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`resolve_tz()`](https://stbl.wrangle.zone/dev/reference/resolve_tz.md),
 [`specify_dttm()`](https://stbl.wrangle.zone/dev/reference/specify_dttm.md),
@@ -372,6 +374,7 @@ Other datetime functions:
 [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md)
 
 Other time functions:
+[`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
 [`specify_time()`](https://stbl.wrangle.zone/dev/reference/specify_time.md),
 [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md),
 [`stabilize_time_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_time_scalar.md),
@@ -379,6 +382,7 @@ Other time functions:
 [`to_time_scalar()`](https://stbl.wrangle.zone/dev/reference/to_time_scalar.md)
 
 Other duration functions:
+[`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md),
 [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md),
 [`stabilize_dur()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur.md),
 [`stabilize_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur_scalar.md),
@@ -402,7 +406,7 @@ to(c("a", "b"), factor(levels = c("a", "b", "c")))
 to("mean", mean)
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x5d5086d2ae20>
+#> <bytecode: 0x58efdd5e2e20>
 #> <environment: namespace:base>
 to("2024-01-01", as.Date("2024-01-01"))
 #> [1] "2024-01-01"

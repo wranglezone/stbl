@@ -155,6 +155,7 @@ provide additional context or functionality.
 ## See also
 
 Other date functions:
+[`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
 [`stabilize_date_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_date_scalar.md),

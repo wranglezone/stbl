@@ -124,6 +124,7 @@ provide additional context or functionality.
 ## See also
 
 Other time functions:
+[`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
 [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md),
 [`stabilize_time_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_time_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

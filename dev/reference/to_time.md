@@ -165,6 +165,7 @@ midnight. `treat_number_as` is ignored for non-numeric input.
 ## See also
 
 Other time functions:
+[`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
 [`specify_time()`](https://stbl.wrangle.zone/dev/reference/specify_time.md),
 [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md),
 [`stabilize_time_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_time_scalar.md),

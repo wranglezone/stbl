@@ -25,6 +25,14 @@ Call the C routine to convert a vector to another type
 
 .chr_to_dur(x)
 
+.chr_are_dateish(x, formats = "%Y-%m-%d")
+
+.chr_are_dttmish(x, formats = NULL)
+
+.chr_are_timeish(x)
+
+.chr_are_durish(x)
+
 .dbl_to_chr(x)
 
 .dbl_are_chrish(x)
@@ -152,7 +160,15 @@ seconds since the epoch (`.chr_to_dttm()`, `.chr_to_time()`), or a list
 of six vectors of duration components (`.chr_to_dur()`).
 `.chr_to_dttm()` adds `local`, a logical vector flagging elements parsed
 without a UTC offset. `.chr_to_date()` and `.chr_to_dttm()` return
-`NULL` if `formats` contains an unsupported format. `.check_min_dbl()`,
-`.check_max_dbl()`, `.check_min_dbl_exclusive()`,
-`.check_max_dbl_exclusive()`, and `.check_range_dbl()`: `NULL` if all
-values pass the check, otherwise a vector of failing indices.
+`NULL` if `formats` contains a specifier other than literals and `%Y`,
+`%y`, `%m`, `%d`, `%H`, `%M`, `%S` (each at most once; `.chr_to_date()`
+also needs a year, month, and day). `.chr_are_dateish()`,
+`.chr_are_dttmish()`, `.chr_are_timeish()`, and `.chr_are_durish()`
+return a logical vector (the `valid` element of the matching
+`.chr_to_*()` function); `.chr_are_dateish()` and `.chr_are_dttmish()`
+return `NULL` if `formats` contains an unsupported format, and
+`.chr_are_dttmish()` does not check wall-clock times against a time
+zone. `.check_min_dbl()`, `.check_max_dbl()`,
+`.check_min_dbl_exclusive()`, `.check_max_dbl_exclusive()`, and
+`.check_range_dbl()`: `NULL` if all values pass the check, otherwise a
+vector of failing indices.

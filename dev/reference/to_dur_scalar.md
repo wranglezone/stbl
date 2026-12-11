@@ -95,6 +95,7 @@ vector, or an error condition with classes
 ## See also
 
 Other duration functions:
+[`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md),
 [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md),
 [`stabilize_dur()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur.md),
 [`stabilize_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur_scalar.md),

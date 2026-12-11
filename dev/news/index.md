@@ -36,6 +36,23 @@
 ### New features
 
 - New
+  [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
+  [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
+  (and its synonym
+  [`are_datetime_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)),
+  [`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
+  and
+  [`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
+  (and its synonym
+  [`are_duration_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)),
+  and the corresponding `is_*_ish()` functions, check whether each
+  element of an object can be converted to a date, date-time,
+  time-of-day, or duration
+  ([\#439](https://github.com/wranglezone/stbl/issues/439)). The C API
+  gains `stbl_chr_are_dateish()`, `stbl_chr_are_dttmish()`,
+  `stbl_chr_are_timeish()`, and `stbl_chr_are_durish()` for checking
+  character vectors in C.
+- New
   [`compile_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.md)
   builds an error class chain for a package. Use it for the new
   `new_error_class` argument of
@@ -67,10 +84,8 @@
   now do their comparisons in C, which is faster for large inputs: in
   benchmarks on 1e6-element vectors, comparing integer and double
   vectors was about 9x faster, and comparing nested lists of 1e4
-  elements was about 150x faster. Comparisons that are dominated by
-  converting between character and numeric values are not noticeably
-  faster. `stbl_reconcile()` is also registered as a C callable in the
-  public C API
+  elements was about 150x faster. `stbl_reconcile()` is also registered
+  as a C callable in the public C API
   ([\#414](https://github.com/wranglezone/stbl/issues/414)).
 - [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md)
   now accepts specs whose results are equivalent but differ in type
@@ -150,7 +165,8 @@
   argument to parse character input with custom
   [`strptime()`](https://rdrr.io/r/base/strptime.html)-style formats.
   Defaults preserve the previous behavior
-  ([\#437](https://github.com/wranglezone/stbl/issues/437)).
+  ([\#437](https://github.com/wranglezone/stbl/issues/437),
+  [\#439](https://github.com/wranglezone/stbl/issues/439)).
 - [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
   [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
   [`to_time()`](https://stbl.wrangle.zone/dev/reference/to_time.md), and
@@ -207,7 +223,8 @@
   that day. A literal `.` (or other regex metacharacter) in
   `accepted_datetime_formats` is now matched exactly, and (with multiple
   formats) a nonexistent local time no longer falls through to a later
-  format ([\#440](https://github.com/wranglezone/stbl/issues/440)).
+  format ([\#440](https://github.com/wranglezone/stbl/issues/440),
+  [\#439](https://github.com/wranglezone/stbl/issues/439)).
 - [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md),
   [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
   and their synonyms and `specify_*()` versions now apply and validate

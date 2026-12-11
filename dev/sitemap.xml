@@ -12,11 +12,15 @@
 <url><loc>https://stbl.wrangle.zone/dev/index.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/news/index.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_chr_ish.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/are_date_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_dbl_ish.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/are_dttm_ish.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/are_dur_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_fct_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_fn_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_int_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/are_lgl_ish.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/are_time_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/assert_contains.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/assert_not.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/assert_present.html</loc></url>
@@ -29,7 +33,10 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-apply_regex_rule.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-apply_spec_or_stop.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-apply_specs_for_element.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-are_datetime_ish_default.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-are_not_fct_ish_chr.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-are_number_datetime_ish.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-are_seconds_time_ish.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-as_chr_named.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-atomic_difference.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-atomic_mismatch.html</loc></url>
@@ -122,8 +129,8 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_missing_required.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_range_failures.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_spec_matches.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-fmt_token_to_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_missing_required.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_to_capture_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_to_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-glue2.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-has_regex_pattern.html</loc></url>
@@ -152,7 +159,6 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-normalize_required.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-normalize_required_list.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-olson_names.html</loc></url>
-<url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dttm_matches.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-parse_dttm_offset.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-path_step.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-quote_fn_exprs.html</loc></url>

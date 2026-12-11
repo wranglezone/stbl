@@ -71,10 +71,14 @@ Other factor functions:
 
 Other check functions:
 [`are_chr_ish()`](https://stbl.wrangle.zone/dev/reference/are_chr_ish.md),
+[`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`are_dbl_ish()`](https://stbl.wrangle.zone/dev/reference/are_dbl_ish.md),
+[`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
+[`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md),
 [`are_fn_ish()`](https://stbl.wrangle.zone/dev/reference/are_fn_ish.md),
 [`are_int_ish()`](https://stbl.wrangle.zone/dev/reference/are_int_ish.md),
-[`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md)
+[`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md),
+[`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md)
 
 ## Examples
 
