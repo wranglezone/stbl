@@ -52,6 +52,7 @@ signaled. <code>to_data_frame()</code> is a synonym of <code>to_df()</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">to_df</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -61,6 +62,7 @@ signaled. <code>to_data_frame()</code> is a synonym of <code>to_df()</code>.</p>
 <span><span class="fu">to_data_frame</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -91,6 +93,10 @@ signaled. <code>to_data_frame()</code> is a synonym of <code>to_df()</code>.</p>
 <dd><p>Arguments passed to <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">base::as.data.frame()</a></code> or other methods.</p></dd>
 
 
+<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
+<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
 <dd><p>(<code>character(1)</code>) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
@@ -115,10 +121,6 @@ source of error messages.</p></dd>
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.</p></dd>
-
-
-<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
-<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
 
 </dl></div>
     <div class="section level2">

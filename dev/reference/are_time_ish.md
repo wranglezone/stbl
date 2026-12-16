@@ -15,7 +15,12 @@ construct the result.
 ## Usage
 
 ``` r
-are_time_ish(x, ...)
+are_time_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 
 is_time_ish(x, ...)
 
@@ -36,7 +41,12 @@ are_time_ish(
 are_time_ish(x, ...)
 
 # Default S3 method
-are_time_ish(x, ..., depth = 1)
+are_time_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 ```
 
 ## Arguments
@@ -47,7 +57,7 @@ are_time_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - treat_number_as:
 

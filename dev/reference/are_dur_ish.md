@@ -16,11 +16,21 @@ construct the result.
 ## Usage
 
 ``` r
-are_dur_ish(x, ...)
+are_dur_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 
 is_dur_ish(x, ...)
 
-are_duration_ish(x, ...)
+are_duration_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 
 is_duration_ish(x, ...)
 
@@ -38,7 +48,12 @@ are_dur_ish(x, ...)
 are_dur_ish(x, ...)
 
 # Default S3 method
-are_dur_ish(x, ..., depth = 1)
+are_dur_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 ```
 
 ## Arguments
@@ -49,7 +64,7 @@ are_dur_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - treat_number_as:
 

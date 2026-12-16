@@ -12,6 +12,7 @@ informative error message is signaled. `to_datetime()` is a synonym of
 to_dttm(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   accepted_datetime_formats = NULL,
@@ -24,6 +25,7 @@ to_dttm(
 to_datetime(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   accepted_datetime_formats = NULL,
@@ -96,7 +98,11 @@ to_dttm(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - tz:
 
@@ -156,10 +162,6 @@ to_dttm(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

@@ -11,11 +11,11 @@ elements of its input can be safely converted to a logical vector.
 ## Usage
 
 ``` r
-are_lgl_ish(x, ...)
+are_lgl_ish(x, ..., depth = 1)
 
 is_lgl_ish(x, ...)
 
-are_logical_ish(x, ...)
+are_logical_ish(x, ..., depth = 1)
 
 is_logical_ish(x, ...)
 
@@ -31,7 +31,7 @@ are_lgl_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - depth:
 

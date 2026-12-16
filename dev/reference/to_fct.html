@@ -52,6 +52,7 @@ message is signaled. <code>to_factor</code> is a synonym of <code>to_fct()</code
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">to_fct</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  levels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ordered <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">is.ordered</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -64,6 +65,7 @@ message is signaled. <code>to_factor</code> is a synonym of <code>to_fct()</code
 <span><span class="fu">to_factor</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  levels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ordered <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">is.ordered</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -93,7 +95,11 @@ message is signaled. <code>to_factor</code> is a synonym of <code>to_fct()</code
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed to methods.</p></dd>
+<dd><p>These dots are for future extensions and must be empty.</p></dd>
+
+
+<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
+<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
 
 
 <dt id="arg-levels">levels<a class="anchor" aria-label="anchor" href="#arg-levels"></a></dt>
@@ -133,10 +139,6 @@ source of error messages.</p></dd>
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.</p></dd>
-
-
-<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
-<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
 
 </dl></div>
     <div class="section level2">

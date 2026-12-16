@@ -52,6 +52,9 @@ message is signaled. <code>to_double</code> is a synonym of <code>to_dbl()</code
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">to_dbl</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  coerce_character <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  coerce_factor <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -61,6 +64,9 @@ message is signaled. <code>to_double</code> is a synonym of <code>to_dbl()</code
 <span><span class="fu">to_double</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  coerce_character <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  coerce_factor <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -109,7 +115,23 @@ message is signaled. <code>to_double</code> is a synonym of <code>to_dbl()</code
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed to methods.</p></dd>
+<dd><p>These dots are for future extensions and must be empty.</p></dd>
+
+
+<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
+<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
+<dt id="arg-coerce-character">coerce_character<a class="anchor" aria-label="anchor" href="#arg-coerce-character"></a></dt>
+<dd><p>(<code>logical(1)</code>) Should character vectors such as "1"
+and "2.0" be considered numeric-ish?</p></dd>
+
+
+<dt id="arg-coerce-factor">coerce_factor<a class="anchor" aria-label="anchor" href="#arg-coerce-factor"></a></dt>
+<dd><p>(<code>logical(1)</code>) Should factors with values such as "1"
+and "2.0" be considered numeric-ish? Note that this package uses the
+character value from the factor, while <code><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer()</a></code> and <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> use
+the integer index of the factor.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
@@ -136,22 +158,6 @@ source of error messages.</p></dd>
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.</p></dd>
-
-
-<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
-<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
-
-
-<dt id="arg-coerce-character">coerce_character<a class="anchor" aria-label="anchor" href="#arg-coerce-character"></a></dt>
-<dd><p>(<code>logical(1)</code>) Should character vectors such as "1"
-and "2.0" be considered numeric-ish?</p></dd>
-
-
-<dt id="arg-coerce-factor">coerce_factor<a class="anchor" aria-label="anchor" href="#arg-coerce-factor"></a></dt>
-<dd><p>(<code>logical(1)</code>) Should factors with values such as "1"
-and "2.0" be considered numeric-ish? Note that this package uses the
-character value from the factor, while <code><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer()</a></code> and <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> use
-the integer index of the factor.</p></dd>
 
 </dl></div>
     <div class="section level2">

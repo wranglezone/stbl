@@ -10,6 +10,7 @@ message is signaled. `to_character` is a synonym of `to_chr()`.
 to_chr(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -20,6 +21,7 @@ to_chr(
 to_character(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -36,7 +38,11 @@ to_character(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - coerce_function:
 

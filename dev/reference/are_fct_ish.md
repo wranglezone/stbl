@@ -11,11 +11,11 @@ elements of its input can be safely converted to a factor.
 ## Usage
 
 ``` r
-are_fct_ish(x, ..., levels = NULL, to_na = character())
+are_fct_ish(x, ..., levels = NULL, to_na = character(), depth = 1)
 
 is_fct_ish(x, ..., levels = NULL, to_na = character(), max_levels = Inf)
 
-are_factor_ish(x, ..., levels = NULL, to_na = character())
+are_factor_ish(x, ..., levels = NULL, to_na = character(), depth = 1)
 
 is_factor_ish(x, ..., levels = NULL, to_na = character(), max_levels = Inf)
 
@@ -31,7 +31,7 @@ are_fct_ish(x, ..., levels = NULL, to_na = character(), depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - levels:
 
@@ -43,15 +43,15 @@ are_fct_ish(x, ..., levels = NULL, to_na = character(), depth = 1)
 
   `(character)` Values to convert to `NA`.
 
-- max_levels:
-
-  (`numeric(1)`) Maximum number of distinct non-`NA` values allowed
-  across the whole vector after applying `to_na`.
-
 - depth:
 
   (`integer(1)`) Current recursion depth. Do not manually set this
   parameter.
+
+- max_levels:
+
+  (`numeric(1)`) Maximum number of distinct non-`NA` values allowed
+  across the whole vector after applying `to_na`.
 
 ## Value
 

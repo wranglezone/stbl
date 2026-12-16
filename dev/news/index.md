@@ -243,6 +243,9 @@
   does `to(mean, "a", coerce_function = TRUE)`
   ([\#394](https://github.com/wranglezone/stbl/issues/394),
   [\#395](https://github.com/wranglezone/stbl/issues/395)).
+- All functions that accept `...` now give informative errors when
+  unused arguments are supplied, instead of silently discarding them
+  ([\#444](https://github.com/wranglezone/stbl/issues/444)).
 
 ### Deprecations
 

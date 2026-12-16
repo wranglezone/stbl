@@ -58,11 +58,17 @@ of its input can be safely converted to an integer vector.
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">are_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">are_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, coerce_character <span class="op">=</span> <span class="cn">TRUE</span>, coerce_factor <span class="op">=</span> <span class="cn">TRUE</span>, depth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">is_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">are_integer_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">are_integer_ish</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  coerce_character <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  coerce_factor <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  depth <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">is_integer_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -73,7 +79,7 @@ of its input can be safely converted to an integer vector.
 <span><span class="fu">are_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, coerce_factor <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Default S3 method</span></span>
-<span><span class="fu">are_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, depth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">are_int_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, coerce_character <span class="op">=</span> <span class="cn">TRUE</span>, coerce_factor <span class="op">=</span> <span class="cn">TRUE</span>, depth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -85,7 +91,7 @@ of its input can be safely converted to an integer vector.
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed to methods.</p></dd>
+<dd><p>These dots are for future extensions and must be empty.</p></dd>
 
 
 <dt id="arg-coerce-character">coerce_character<a class="anchor" aria-label="anchor" href="#arg-coerce-character"></a></dt>

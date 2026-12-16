@@ -13,11 +13,25 @@ elements of its input can be safely converted to a
 ## Usage
 
 ``` r
-are_dttm_ish(x, ...)
+are_dttm_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  tz = "UTC",
+  accepted_datetime_formats = NULL,
+  depth = 1
+)
 
 is_dttm_ish(x, ...)
 
-are_datetime_ish(x, ...)
+are_datetime_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  tz = "UTC",
+  accepted_datetime_formats = NULL,
+  depth = 1
+)
 
 is_datetime_ish(x, ...)
 
@@ -35,7 +49,14 @@ are_dttm_ish(x, ..., tz = "UTC", accepted_datetime_formats = NULL)
 are_dttm_ish(x, ...)
 
 # Default S3 method
-are_dttm_ish(x, ..., depth = 1)
+are_dttm_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  tz = "UTC",
+  accepted_datetime_formats = NULL,
+  depth = 1
+)
 ```
 
 ## Arguments
@@ -46,7 +67,7 @@ are_dttm_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - treat_number_as:
 

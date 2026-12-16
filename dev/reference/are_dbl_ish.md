@@ -11,11 +11,17 @@ elements of its input can be safely converted to a double vector.
 ## Usage
 
 ``` r
-are_dbl_ish(x, ...)
+are_dbl_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 
 is_dbl_ish(x, ...)
 
-are_double_ish(x, ...)
+are_double_ish(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+)
 
 is_double_ish(x, ...)
 
@@ -26,7 +32,7 @@ are_dbl_ish(x, ..., coerce_character = TRUE)
 are_dbl_ish(x, ..., coerce_factor = TRUE)
 
 # Default S3 method
-are_dbl_ish(x, ..., depth = 1)
+are_dbl_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 ```
 
 ## Arguments
@@ -37,7 +43,7 @@ are_dbl_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - coerce_character:
 

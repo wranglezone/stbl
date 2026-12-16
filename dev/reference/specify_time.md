@@ -41,7 +41,7 @@ specify_time_scalar(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - treat_number_as:
 

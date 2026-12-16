@@ -55,7 +55,7 @@ specify_logical_scalar(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - allow_null:
 

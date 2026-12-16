@@ -30,7 +30,7 @@ assert_not(
 
 - ...:
 
-  Reserved for future use; must be empty.
+  These dots are for future extensions and must be empty.
 
 - x_arg:
 

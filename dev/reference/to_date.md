@@ -11,6 +11,7 @@ message is signaled.
 to_date(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
   accepted_datetime_formats = "%Y-%m-%d",
@@ -78,7 +79,11 @@ to_date(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - tz:
 
@@ -138,10 +143,6 @@ to_date(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

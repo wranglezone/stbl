@@ -11,11 +11,11 @@ elements of its input can be safely converted to a character vector.
 ## Usage
 
 ``` r
-are_chr_ish(x, ...)
+are_chr_ish(x, ..., depth = 1)
 
 is_chr_ish(x, ...)
 
-are_character_ish(x, ...)
+are_character_ish(x, ..., depth = 1)
 
 is_character_ish(x, ...)
 
@@ -31,7 +31,7 @@ are_chr_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - depth:
 

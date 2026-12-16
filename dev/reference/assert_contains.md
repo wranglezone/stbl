@@ -39,7 +39,7 @@ assert_contains(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - min_matches:
 

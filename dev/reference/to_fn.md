@@ -9,6 +9,8 @@
 to_fn(
   x,
   ...,
+  allow_null = TRUE,
+  definition_env = rlang::global_env(),
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -18,6 +20,8 @@ to_fn(
 to_function(
   x,
   ...,
+  allow_null = TRUE,
+  definition_env = rlang::global_env(),
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -67,7 +71,19 @@ to_fn(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
+
+- definition_env:
+
+  `(environment)` The environment in which to look up function name.
+  Defaults to
+  [`rlang::global_env()`](https://rlang.r-lib.org/reference/search_envs.html).
+  This argument is ignored when the input is a namespaced string of the
+  form `"pkg::fn"`, in which case the package namespace is used instead.
 
 - x_arg:
 
@@ -94,18 +110,6 @@ to_fn(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
-
-- definition_env:
-
-  `(environment)` The environment in which to look up function name.
-  Defaults to
-  [`rlang::global_env()`](https://rlang.r-lib.org/reference/search_envs.html).
-  This argument is ignored when the input is a namespaced string of the
-  form `"pkg::fn"`, in which case the package namespace is used instead.
 
 ## Value
 
@@ -203,24 +207,24 @@ Other stabilization functions:
 to_fn("mean")
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x58efdd5e2e20>
+#> <bytecode: 0x61cff9499e20>
 #> <environment: namespace:base>
 to_fn(~ . + 1)
 #> <lambda>
 #> function (..., .x = ..1, .y = ..2, . = ..1) 
 #> . + 1
-#> <environment: 0x58efe2b0c990>
+#> <environment: 0x61cffab90000>
 #> attr(,"class")
 #> [1] "rlang_lambda_function" "function"             
 to_fn(mean)
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x58efdd5e2e20>
+#> <bytecode: 0x61cff9499e20>
 #> <environment: namespace:base>
 to_fn("stats::median")
 #> function (x, na.rm = FALSE, ...) 
 #> UseMethod("median")
-#> <bytecode: 0x58efdcf55730>
+#> <bytecode: 0x61cff8e0c730>
 #> <environment: namespace:stats>
 to_fn(NULL)
 #> NULL

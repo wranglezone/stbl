@@ -11,6 +11,7 @@ informative error message is signaled. `to_list()` is a synonym of
 to_lst(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -21,6 +22,7 @@ to_lst(
 to_list(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -86,6 +88,10 @@ to_lst(
   [`base::as.list()`](https://rdrr.io/r/base/list.html) or other
   methods.
 
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
+
 - coerce_function:
 
   (`logical(1)`) Should functions be converted?
@@ -115,10 +121,6 @@ to_lst(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

@@ -10,6 +10,9 @@ message is signaled. `to_double` is a synonym of `to_dbl()`.
 to_dbl(
   x,
   ...,
+  allow_null = TRUE,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -19,6 +22,9 @@ to_dbl(
 to_double(
   x,
   ...,
+  allow_null = TRUE,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -66,7 +72,25 @@ to_dbl(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
+
+- coerce_character:
+
+  (`logical(1)`) Should character vectors such as "1" and "2.0" be
+  considered numeric-ish?
+
+- coerce_factor:
+
+  (`logical(1)`) Should factors with values such as "1" and "2.0" be
+  considered numeric-ish? Note that this package uses the character
+  value from the factor, while
+  [`as.integer()`](https://rdrr.io/r/base/integer.html) and
+  [`as.double()`](https://rdrr.io/r/base/double.html) use the integer
+  index of the factor.
 
 - x_arg:
 
@@ -93,24 +117,6 @@ to_dbl(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
-
-- coerce_character:
-
-  (`logical(1)`) Should character vectors such as "1" and "2.0" be
-  considered numeric-ish?
-
-- coerce_factor:
-
-  (`logical(1)`) Should factors with values such as "1" and "2.0" be
-  considered numeric-ish? Note that this package uses the character
-  value from the factor, while
-  [`as.integer()`](https://rdrr.io/r/base/integer.html) and
-  [`as.double()`](https://rdrr.io/r/base/double.html) use the integer
-  index of the factor.
 
 ## Value
 

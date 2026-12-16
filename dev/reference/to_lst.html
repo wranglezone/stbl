@@ -52,6 +52,7 @@ message is signaled. <code>to_list()</code> is a synonym of <code>to_lst()</code
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">to_lst</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  coerce_function <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -62,6 +63,7 @@ message is signaled. <code>to_list()</code> is a synonym of <code>to_lst()</code
 <span><span class="fu">to_list</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">...</span>,</span>
+<span>  allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  coerce_function <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -127,6 +129,10 @@ message is signaled. <code>to_list()</code> is a synonym of <code>to_lst()</code
 <dd><p>Arguments passed to <code><a href="https://rdrr.io/r/base/list.html" class="external-link">base::as.list()</a></code> or other methods.</p></dd>
 
 
+<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
+<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
 <dt id="arg-coerce-function">coerce_function<a class="anchor" aria-label="anchor" href="#arg-coerce-function"></a></dt>
 <dd><p>(<code>logical(1)</code>) Should functions be converted?</p></dd>
 
@@ -155,10 +161,6 @@ source of error messages.</p></dd>
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.</p></dd>
-
-
-<dt id="arg-allow-null">allow_null<a class="anchor" aria-label="anchor" href="#arg-allow-null"></a></dt>
-<dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
 
 </dl></div>
     <div class="section level2">

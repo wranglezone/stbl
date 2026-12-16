@@ -10,6 +10,7 @@ message is signaled. `to_factor` is a synonym of `to_fct()`.
 to_fct(
   x,
   ...,
+  allow_null = TRUE,
   levels = NULL,
   ordered = is.ordered(x),
   to_na = character(),
@@ -22,6 +23,7 @@ to_fct(
 to_factor(
   x,
   ...,
+  allow_null = TRUE,
   levels = NULL,
   ordered = is.ordered(x),
   to_na = character(),
@@ -50,7 +52,11 @@ to_fct(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - levels:
 
@@ -90,10 +96,6 @@ to_fct(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

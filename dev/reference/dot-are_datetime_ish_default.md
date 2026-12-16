@@ -8,7 +8,12 @@ converts to any type). Anything else is not convertible.
 ## Usage
 
 ``` r
-.are_datetime_ish_default(x, are_cls_ish_fn, ..., depth = 1)
+.are_datetime_ish_default(
+  x,
+  are_cls_ish_fn,
+  are_cls_ish_args = list(),
+  depth = 1
+)
 ```
 
 ## Arguments
@@ -21,6 +26,11 @@ converts to any type). Anything else is not convertible.
 
   `(function)` The `are_*_ish()` function to apply to the elements of a
   list.
+
+- are_cls_ish_args:
+
+  `(list)` Named arguments to pass to `are_cls_ish_fn()` for each
+  element.
 
 ## Value
 

@@ -11,6 +11,7 @@ informative error message is signaled.
 to_dur(
   x,
   ...,
+  allow_null = TRUE,
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -21,6 +22,7 @@ to_dur(
 to_duration(
   x,
   ...,
+  allow_null = TRUE,
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -84,7 +86,11 @@ to_dur(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - treat_number_as:
 
@@ -117,10 +123,6 @@ to_dur(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

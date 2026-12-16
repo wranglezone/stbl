@@ -10,6 +10,7 @@ message is signaled. `to_logical` is a synonym of `to_lgl()`.
 to_lgl(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -19,6 +20,7 @@ to_lgl(
 to_logical(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -44,7 +46,11 @@ to_lgl(
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
+
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
 
 - x_arg:
 
@@ -71,10 +77,6 @@ to_lgl(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 

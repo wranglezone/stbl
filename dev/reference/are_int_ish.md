@@ -11,11 +11,17 @@ elements of its input can be safely converted to an integer vector.
 ## Usage
 
 ``` r
-are_int_ish(x, ...)
+are_int_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 
 is_int_ish(x, ...)
 
-are_integer_ish(x, ...)
+are_integer_ish(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+)
 
 is_integer_ish(x, ...)
 
@@ -26,7 +32,7 @@ are_int_ish(x, ..., coerce_character = TRUE)
 are_int_ish(x, ..., coerce_factor = TRUE)
 
 # Default S3 method
-are_int_ish(x, ..., depth = 1)
+are_int_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 ```
 
 ## Arguments
@@ -37,7 +43,7 @@ are_int_ish(x, ..., depth = 1)
 
 - ...:
 
-  Arguments passed to methods.
+  These dots are for future extensions and must be empty.
 
 - coerce_character:
 

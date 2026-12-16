@@ -58,11 +58,11 @@ synonym of <code>is_fct_ish()</code>.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">are_fct_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">are_fct_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, depth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">is_fct_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, max_levels <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">are_factor_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">are_factor_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, depth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">is_factor_ish</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, levels <span class="op">=</span> <span class="cn">NULL</span>, to_na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, max_levels <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span></span>
 <span></span>
@@ -79,7 +79,7 @@ synonym of <code>is_fct_ish()</code>.</p>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed to methods.</p></dd>
+<dd><p>These dots are for future extensions and must be empty.</p></dd>
 
 
 <dt id="arg-levels">levels<a class="anchor" aria-label="anchor" href="#arg-levels"></a></dt>
@@ -92,14 +92,14 @@ types: they restrict <code>x</code> to a fixed set of permitted values.</p></dd>
 <dd><p><code>(character)</code> Values to convert to <code>NA</code>.</p></dd>
 
 
-<dt id="arg-max-levels">max_levels<a class="anchor" aria-label="anchor" href="#arg-max-levels"></a></dt>
-<dd><p>(<code>numeric(1)</code>) Maximum number of distinct non-<code>NA</code> values
-allowed across the whole vector after applying <code>to_na</code>.</p></dd>
-
-
 <dt id="arg-depth">depth<a class="anchor" aria-label="anchor" href="#arg-depth"></a></dt>
 <dd><p>(<code>integer(1)</code>) Current recursion depth. Do not manually set this
 parameter.</p></dd>
+
+
+<dt id="arg-max-levels">max_levels<a class="anchor" aria-label="anchor" href="#arg-max-levels"></a></dt>
+<dd><p>(<code>numeric(1)</code>) Maximum number of distinct non-<code>NA</code> values
+allowed across the whole vector after applying <code>to_na</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

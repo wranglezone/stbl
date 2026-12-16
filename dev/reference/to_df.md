@@ -10,6 +10,7 @@ signaled. `to_data_frame()` is a synonym of `to_df()`.
 to_df(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -19,6 +20,7 @@ to_df(
 to_data_frame(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -49,6 +51,10 @@ to_df(
   [`base::as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
   or other methods.
 
+- allow_null:
+
+  (`logical(1)`) Is NULL an acceptable value?
+
 - x_arg:
 
   (`character(1)`) The name of the object being stabilized to use in
@@ -74,10 +80,6 @@ to_df(
   in error messages. Use this if you remove a special class from the
   object before checking its conversion, but want the error message to
   match the original class.
-
-- allow_null:
-
-  (`logical(1)`) Is NULL an acceptable value?
 
 ## Value
 
