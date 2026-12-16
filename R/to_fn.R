@@ -14,6 +14,7 @@
 #'   function name. Defaults to [rlang::global_env()]. This argument is ignored
 #'   when the input is a namespaced string of the form `"pkg::fn"`, in which
 #'   case the package namespace is used instead.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function, or an error condition with classes
 #'
@@ -42,11 +43,14 @@
 to_fn <- function(
   x,
   ...,
+  allow_null = TRUE,
+  definition_env = rlang::global_env(),
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_fn")
 }
 

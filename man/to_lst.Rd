@@ -12,6 +12,7 @@
 to_lst(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -22,6 +23,7 @@ to_lst(
 to_list(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -75,6 +77,8 @@ to_list(
 
 \item{...}{Arguments passed to \code{\link[base:as.list]{base::as.list()}} or other methods.}
 
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
 \item{coerce_function}{(\code{logical(1)}) Should functions be converted?}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
@@ -94,8 +98,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The object as a list, or an error condition with classes

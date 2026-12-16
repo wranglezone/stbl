@@ -79,3 +79,27 @@ test_that("are_date_ish() accepts fewer digits in numeric fields (#439)", {
     c(TRUE, TRUE, FALSE)
   )
 })
+
+test_that("are_date_ish() and is_date_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    are_date_ish,
+    list(
+      as.Date("2024-01-01"),
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01 12:00:00", tz = "UTC"),
+      "2024-01-01",
+      factor("2024-01-01"),
+      0,
+      list("2024-01-01"),
+      list(),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(
+    is_date_ish,
+    list(
+      as.Date("2024-01-01"),
+      list(as.Date("2024-01-01"))
+    )
+  )
+})

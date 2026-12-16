@@ -131,6 +131,6 @@ test_that("specify_dttm_scalar() can set treat_number_as (#372)", {
 })
 
 test_that("specify_dttm() and specify_dttm_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_dttm)
-  expect_dot_errors(specify_dttm_scalar)
+  expect_dots_not_empty_errors(specify_dttm)
+  expect_dots_not_empty_errors(specify_dttm_scalar)
 })

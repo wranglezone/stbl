@@ -6,6 +6,7 @@
 #' information, returning it silently if so. Otherwise an informative error
 #' message is signaled. `to_integer` is a synonym of `to_int()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as an integer vector, or an error condition with classes
@@ -35,11 +36,15 @@
 to_int <- function(
   x,
   ...,
+  allow_null = TRUE,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_int")
 }
 

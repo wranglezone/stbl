@@ -32,6 +32,7 @@
 * `to_dttm()` now errors for wall-clock times that fall in a daylight-saving gap (such as `"2024-03-10 02:30:00"` in `America/New_York`) when parsed with `accepted_datetime_formats`, instead of silently returning midnight of that day. A literal `.` (or other regex metacharacter) in `accepted_datetime_formats` is now matched exactly, and (with multiple formats) a nonexistent local time no longer falls through to a later format (#440, #439).
 * `to_dttm_scalar()`, `stabilize_dttm_scalar()`, and their synonyms and `specify_*()` versions now apply and validate `tz` for length-1 date-times, consistent with `to_dttm()`. Previously a length-1 date-time was returned unchanged, so `tz` was ignored and an invalid `tz` did not error (#423).
 * `specify_chr()` and `specify_chr_scalar()` (and their synonyms) and `to()` now return the function's name instead of `"x"` when `coerce_function = TRUE`, e.g., `specify_chr(coerce_function = TRUE)(mean)` returns `"base::mean"`, as does `to(mean, "a", coerce_function = TRUE)` (#394, #395).
+* All functions that accept `...` now give informative errors when unused arguments are supplied, instead of silently discarding them (#444).
 
 ## Deprecations
 

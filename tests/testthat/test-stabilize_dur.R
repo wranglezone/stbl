@@ -239,3 +239,8 @@ test_that("stabilize_dur_scalar() respects treat_number_as (#382)", {
     lubridate::period(day = 1)
   )
 })
+
+test_that("stabilize_dur() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(stabilize_dur, list("P1D", 60))
+  expect_dots_not_empty_errors(stabilize_dur_scalar, list("P1D"))
+})

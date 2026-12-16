@@ -60,7 +60,7 @@ specify_duration_scalar(
 )
 }
 \arguments{
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{treat_number_as}{(\code{character(1)}) How to interpret numeric input:
 \code{"seconds"} or \code{"milliseconds"} as a length of time, \code{"days"} as a number

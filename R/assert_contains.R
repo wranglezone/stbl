@@ -10,6 +10,7 @@
 #' @param max_matches (`integer(1)` or `NULL`) The maximum number of elements of
 #'   `x` that may match `spec`. Must be `>= min_matches`. `NULL` (default) skips
 #'   the upper-bound check.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns `x`, unchanged, if the number of elements of `x` matching `spec` is
 #'   between `min_matches` and `max_matches`, or an error condition with classes

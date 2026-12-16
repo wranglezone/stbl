@@ -231,3 +231,8 @@ test_that("stabilize_dbl_scalar() checks allowed_values (#282)", {
     "allowed_values"
   )
 })
+
+test_that("stabilize_dbl() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(stabilize_dbl, list(1, "1.1"))
+  expect_dots_not_empty_errors(stabilize_dbl_scalar, list(1, "1.1"))
+})

@@ -621,3 +621,25 @@ test_that("to_date() stays strict about extra digits, whitespace and trailing te
     )
   }
 })
+
+test_that("to_date() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_date,
+    list(
+      as.Date("2024-01-01"),
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01", tz = "UTC"),
+      "2024-01-01",
+      factor("2024-01-01"),
+      0,
+      0L,
+      list("2024-01-01"),
+      NULL,
+      TRUE
+    )
+  )
+  expect_dots_not_empty_errors(
+    to_date_scalar,
+    list("2024-01-01", as.Date("2024-01-01"))
+  )
+})

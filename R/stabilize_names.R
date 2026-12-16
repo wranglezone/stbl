@@ -31,6 +31,7 @@
 #'   are present, whereas in `list(a = "b", b = "c")`, `"c"` is also required
 #'   when `"b"` is present on its own.
 #'   - Duplicate triggers are merged.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns `x` with stabilized names, or an error condition with classes

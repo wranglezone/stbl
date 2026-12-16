@@ -9,6 +9,7 @@
 to_df(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -18,6 +19,7 @@ to_df(
 to_data_frame(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -39,6 +41,8 @@ to_data_frame(
 
 \item{...}{Arguments passed to \code{\link[base:as.data.frame]{base::as.data.frame()}} or other methods.}
 
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
@@ -56,8 +60,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The object as a data frame, or an error condition with classes

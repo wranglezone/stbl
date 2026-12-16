@@ -400,3 +400,8 @@ test_that("stabilize_chr_scalar() checks allowed_values (#282)", {
     "allowed_values"
   )
 })
+
+test_that("stabilize_chr() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(stabilize_chr, list("a", 1L))
+  expect_dots_not_empty_errors(stabilize_chr_scalar, list("a", 1L))
+})

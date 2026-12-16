@@ -74,3 +74,18 @@ test_that("are_fn_ish() returns FALSE for non-fn-ish types (#250)", {
 test_that("are_function_ish() is a synonym of are_fn_ish() (#250)", {
   expect_identical(are_function_ish, are_fn_ish)
 })
+
+test_that("are_fn_ish() and is_fn_ish() error on unused dots (#444)", {
+  xs <- list(
+    mean,
+    "mean",
+    ~.x,
+    c("mean", "sum"),
+    1,
+    list(mean),
+    list(),
+    NULL
+  )
+  expect_dots_not_empty_errors(are_fn_ish, xs)
+  expect_dots_not_empty_errors(is_fn_ish, xs)
+})

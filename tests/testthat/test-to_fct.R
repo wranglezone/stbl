@@ -192,3 +192,11 @@ test_that("to_fct() can make a factor with no levels ordered (#246)", {
     ordered(character())
   )
 })
+
+test_that("to_fct() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_fct,
+    list(factor("a"), "a", 1L, 1, TRUE, list("a"), NULL)
+  )
+  expect_dots_not_empty_errors(to_fct_scalar, list("a", 1L))
+})

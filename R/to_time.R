@@ -26,6 +26,7 @@
 #'   `"seconds"` or `"milliseconds"` since midnight, `"days"` as a fraction of a
 #'   day (so `0.5` is 12:00:00), or `"error"` to reject numbers. Ignored for
 #'   non-numeric input.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as an [hms::hms()] vector, always expressed in UTC, or an
@@ -61,12 +62,14 @@
 to_time <- function(
   x,
   ...,
+  allow_null = TRUE,
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_time")
 }
 

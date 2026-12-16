@@ -36,11 +36,13 @@
 to_df <- function(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_used(call = call)
   UseMethod("to_df")
 }
 
@@ -57,7 +59,6 @@ to_df.data.frame <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  check_dots_empty0(..., call = call)
   x
 }
 
@@ -72,7 +73,6 @@ to_df.NULL <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  check_dots_empty0(..., call = call)
   .to_null(x, allow_null = allow_null, x_arg = x_arg, call = call)
 }
 
@@ -86,7 +86,7 @@ to_df.list <- function(
   x_class = object_type(x)
 ) {
   if (.is_empty_list(x)) {
-    return(data.frame())
+    return(as.data.frame(x, ...))
   }
   .check_all_named(x, x_arg = x_arg, call = call)
   .check_not_jagged(x, x_arg = x_arg, call = call, x_class = x_class)
@@ -128,7 +128,6 @@ to_df.default <- function(
       call = call
     )
   }
-
   as.data.frame(x, ..., nm = deparse(x_expr))
 }
 

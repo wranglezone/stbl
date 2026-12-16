@@ -368,3 +368,11 @@ test_that(".try_date_formats_r() returns the first format's result when none suc
   expect_identical(result$failures, c(FALSE, TRUE))
   expect_identical(result$parsed, as.Date(c("2024-01-02", NA)))
 })
+
+test_that("stabilize_date() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    stabilize_date,
+    list("2024-01-01", as.Date("2024-01-01"))
+  )
+  expect_dots_not_empty_errors(stabilize_date_scalar, list("2024-01-01"))
+})

@@ -8,6 +8,7 @@
 #'   of its input can be safely converted to a factor. `is_factor_ish()` is a
 #'   synonym of `is_fct_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #'
@@ -40,7 +41,14 @@
 #' # Factors are also checked against the specified levels.
 #' are_fct_ish(factor(c("a", "b", "c")), levels = c("a", "b"))
 #' is_fct_ish(factor(c("a", "b", "c")), levels = c("a", "b"))
-are_fct_ish <- function(x, ..., levels = NULL, to_na = character()) {
+are_fct_ish <- function(
+  x,
+  ...,
+  levels = NULL,
+  to_na = character(),
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_fct_ish")
 }
 

@@ -10,6 +10,7 @@
 #' These functions don't require the \pkg{hms} package, because they don't
 #' construct the result.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #' @inheritParams to_time
@@ -33,7 +34,13 @@
 #'
 #' are_time_ish(list("13:20:00Z", 0, "a"))
 #' is_time_ish(list("13:20:00Z", 0, "a"))
-are_time_ish <- function(x, ...) {
+are_time_ish <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_time_ish")
 }
 
@@ -98,8 +105,20 @@ are_time_ish.difftime <- function(x, ...) {
 
 #' @export
 #' @rdname are_time_ish
-are_time_ish.default <- function(x, ..., depth = 1) {
-  .are_datetime_ish_default(x, are_time_ish, ..., depth = depth)
+are_time_ish.default <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+) {
+  .are_datetime_ish_default(
+    x,
+    are_time_ish,
+    are_cls_ish_args = list(
+      treat_number_as = treat_number_as
+    ),
+    depth = depth
+  )
 }
 
 #' Check whether seconds since midnight are a valid time-of-day

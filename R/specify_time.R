@@ -4,6 +4,7 @@
 #' the provided arguments. `specify_time_scalar()` creates a function that will
 #' call [stabilize_time_scalar()] with the provided arguments.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams to_time
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls

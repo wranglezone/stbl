@@ -23,7 +23,7 @@ a \verb{to_*} function (\code{\link[=to_chr]{to_chr()}}, etc.), a \verb{stabiliz
 (\code{\link[=stabilize_chr]{stabilize_chr()}}, etc.), or a function produced by a \verb{specify_*()} call
 (\code{\link[=specify_chr]{specify_chr()}}, etc.). Applied independently to each element of \code{x}.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{min_matches}{(\code{integer(1)}) The minimum number of elements of \code{x} that
 must match \code{spec}. Must be \verb{>= 0}. Set to \code{0} (with non-\code{NULL}

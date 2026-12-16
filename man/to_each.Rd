@@ -23,7 +23,7 @@ a \verb{to_*} function (\code{\link[=to_chr]{to_chr()}}, etc.), a \verb{stabiliz
 (\code{\link[=stabilize_chr]{stabilize_chr()}}, etc.), or a function produced by a \verb{specify_*()} call
 (\code{\link[=specify_chr]{specify_chr()}}, etc.). Applied independently to each element of \code{x}.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{simplify}{(\code{logical(1)}) Should per-element results be combined into a
 single atomic vector when possible (every result has size 1 and shares a

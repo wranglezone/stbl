@@ -157,6 +157,7 @@ to.data.frame <- function(
     return(to.default(
       x,
       .to,
+      ...,
       x_arg = x_arg,
       to_arg = to_arg,
       call = call,
@@ -265,6 +266,7 @@ to.list <- function(
     return(to.default(
       x,
       .to,
+      ...,
       x_arg = x_arg,
       to_arg = to_arg,
       call = call,
@@ -296,6 +298,7 @@ to.array <- function(
   to.default(
     x,
     .to,
+    ...,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -315,6 +318,7 @@ to.NULL <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   .to_null(x, allow_null = allow_null, x_arg = x_arg, call = call)
 }
 
@@ -387,6 +391,7 @@ to.default <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   rlang::try_fetch(
     vctrs::vec_cast(
       x,

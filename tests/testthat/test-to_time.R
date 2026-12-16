@@ -383,3 +383,25 @@ test_that("to_time() requires hms to build a valid result (#440)", {
   expect_error(to_time(Sys.time()), "hms is required")
   expect_error(to_time(as.difftime(1, units = "hours")), "hms is required")
 })
+
+test_that("to_time() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_time,
+    list(
+      hms::hms(0, 20, 13),
+      "13:20:00Z",
+      factor("13:20:00Z"),
+      3600,
+      as.difftime(5, units = "mins"),
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01 13:00:00", tz = "UTC"),
+      list("13:20:00Z"),
+      NULL,
+      TRUE
+    )
+  )
+  expect_dots_not_empty_errors(
+    to_time_scalar,
+    list("13:20:00Z", hms::hms(0, 20, 13))
+  )
+})

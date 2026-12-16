@@ -86,6 +86,6 @@ test_that("specify_dur_scalar() can set treat_number_as (#382)", {
 })
 
 test_that("specify_dur() and specify_dur_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_dur)
-  expect_dot_errors(specify_dur_scalar)
+  expect_dots_not_empty_errors(specify_dur)
+  expect_dots_not_empty_errors(specify_dur_scalar)
 })

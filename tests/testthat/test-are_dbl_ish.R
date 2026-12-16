@@ -100,3 +100,20 @@ test_that("are_double_ish() exists (#164)", {
 test_that("is_double_ish() exists (#164)", {
   expect_no_error(is_double_ish(1))
 })
+
+test_that("are_dbl_ish() and is_dbl_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    are_dbl_ish,
+    list(
+      1,
+      1L,
+      "1.1",
+      factor("1.1"),
+      1 + 0i,
+      list(1),
+      list(),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(is_dbl_ish, list(1, list(1)))
+})

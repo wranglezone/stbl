@@ -4,6 +4,7 @@
 #' the provided `spec`, letting an element-wise spec be reused and nested inside
 #' other `specify_*()`/`stabilize_*()` calls.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_each()] with the provided `spec` and `simplify`. The generated

@@ -8,11 +8,11 @@
 \alias{are_lgl_ish.default}
 \title{Check if an object can be safely converted to logical}
 \usage{
-are_lgl_ish(x, ...)
+are_lgl_ish(x, ..., depth = 1)
 
 is_lgl_ish(x, ...)
 
-are_logical_ish(x, ...)
+are_logical_ish(x, ..., depth = 1)
 
 is_logical_ish(x, ...)
 
@@ -21,7 +21,7 @@ is_logical_ish(x, ...)
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{depth}{(\code{integer(1)}) Current recursion depth. Do not manually set this
 parameter.}

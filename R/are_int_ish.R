@@ -8,6 +8,7 @@
 #'   of its input can be safely converted to an integer vector.
 #'   `is_integer_ish()` is a synonym of `is_int_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #'
@@ -36,7 +37,14 @@
 #'
 #' are_int_ish(factor(c("1", "a")))
 #' is_int_ish(factor(c("1", "a")))
-are_int_ish <- function(x, ...) {
+are_int_ish <- function(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_int_ish")
 }
 
@@ -99,9 +107,20 @@ are_int_ish.complex <- function(x, ...) {
 
 #' @export
 #' @rdname are_int_ish
-are_int_ish.default <- function(x, ..., depth = 1) {
+are_int_ish.default <- function(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+) {
   if (!rlang::is_vector(x) || depth != 1) {
     return(FALSE)
   }
-  .elements_are_cls_ish(x, are_int_ish, ...)
+  .elements_are_cls_ish(
+    x,
+    are_int_ish,
+    coerce_character = coerce_character,
+    coerce_factor = coerce_factor
+  )
 }

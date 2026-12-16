@@ -13,6 +13,7 @@
 to_date(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
   accepted_datetime_formats = "\%Y-\%m-\%d",
@@ -68,7 +69,9 @@ to_date(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
+
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
 \item{tz}{(\code{character(1)}) The time zone to normalize \code{x} to. Must be a value
 from \code{\link[=OlsonNames]{OlsonNames()}} or \code{""}, which is replaced by the name of your local
@@ -108,8 +111,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The input as a \link[base:Date]{base::Date} vector, or an error condition with

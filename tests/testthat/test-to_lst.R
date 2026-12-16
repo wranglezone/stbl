@@ -25,27 +25,16 @@ test_that("to_lst() respects allow_null (#157)", {
   )
 })
 
-test_that("to_lst() rejects unused dots for methods that ignore them (#200)", {
-  expect_error(
-    to_lst(list(a = 1L), new_arg = "red"),
-    class = "rlib_error_dots_nonempty"
+test_that("to_lst() rejects unused dots for methods that ignore them (#200, #444)", {
+  expect_unused_dots_errors(
+    to_lst,
+    list(1:2, "a", quote(a + b), as.name("a"), list(1), NULL)
   )
-  expect_error(
-    to_lst(NULL, new_arg = "red"),
-    class = "rlib_error_dots_nonempty"
+  expect_unused_dots_errors(
+    function(x, ...) to_lst(x, coerce_function = TRUE, ...),
+    list(mean)
   )
-  expect_error(
-    to_lst(function(x) x, coerce_function = TRUE, new_arg = "red"),
-    class = "rlib_error_dots_nonempty"
-  )
-  expect_snapshot(
-    to_lst(list(a = 1L), new_arg = "red"),
-    error = TRUE
-  )
-  expect_snapshot(
-    wrapped_to_lst(list(a = 1L), new_arg = "red"),
-    error = TRUE
-  )
+  expect_unused_dots_errors(to_list, list(1:2, list(1), NULL))
 })
 
 test_that("to_lst() works for character vectors (#157)", {
@@ -120,5 +109,14 @@ test_that("to_lst() accepts x_class for every method (#419)", {
   expect_identical(
     to_lst(mean, coerce_function = TRUE, x_class = "a"),
     as.list(mean)
+  )
+})
+
+test_that("to_lst() passes used dots to as.list() (#444)", {
+  env <- new.env()
+  env$.hidden <- 1
+  expect_identical(
+    to_lst(env, all.names = TRUE),
+    as.list(env, all.names = TRUE)
   )
 })

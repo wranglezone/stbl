@@ -10,6 +10,7 @@
 #' @importFrom rlang %||%
 #' @importFrom rlang :=
 #' @importFrom rlang check_dots_empty0
+#' @importFrom rlang check_dots_used
 #' @importFrom rlang inject
 #' @importFrom rlang is_scalar_character
 #' @importFrom rlang is_scalar_double

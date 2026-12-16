@@ -5,7 +5,7 @@
 #'
 #' @param spec A single stabilizer function, `to_*` function, `specify_*()`
 #'   result, or `assert_*` function that `x` must **not** match.
-#' @param ... Reserved for future use; must be empty.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns `x`, unchanged, if `x` does not match `spec`, or an error condition
 #'   with classes

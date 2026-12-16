@@ -18,7 +18,7 @@ is_function_ish(x, ...)
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 }
 \value{
 \code{are_fn_ish()} returns a logical vector with the same length as the

@@ -103,6 +103,14 @@ test_that("stabilize_lst_positional() validates .n_required (#284)", {
   )
 })
 
+test_that("stabilize_lst_positional() rejects NA .n_required (#284, #444)", {
+  expect_pkg_error_classes(
+    stabilize_lst_positional(list(1L), stabilize_int_scalar, .n_required = NA),
+    "stbl",
+    "bad_na"
+  )
+})
+
 test_that("stabilize_lst_positional() handles .additional (#284)", {
   expect_pkg_error_classes(
     stabilize_lst_positional(list(1L, 2L), stabilize_int_scalar),

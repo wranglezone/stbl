@@ -12,6 +12,7 @@
 #' These functions don't require the \pkg{lubridate} package, because they
 #' don't construct the result.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #' @inheritParams to_dur
@@ -34,7 +35,13 @@
 #'
 #' are_dur_ish(list("P1D", 60, "a"))
 #' is_dur_ish(list("P1D", 60, "a"))
-are_dur_ish <- function(x, ...) {
+are_dur_ish <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_dur_ish")
 }
 
@@ -91,6 +98,18 @@ are_dur_ish.factor <- function(x, ...) {
 
 #' @export
 #' @rdname are_dur_ish
-are_dur_ish.default <- function(x, ..., depth = 1) {
-  .are_datetime_ish_default(x, are_dur_ish, ..., depth = depth)
+are_dur_ish.default <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+) {
+  .are_datetime_ish_default(
+    x,
+    are_dur_ish,
+    are_cls_ish_args = list(
+      treat_number_as = treat_number_as
+    ),
+    depth = depth
+  )
 }

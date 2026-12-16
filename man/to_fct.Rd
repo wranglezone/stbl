@@ -9,6 +9,7 @@
 to_fct(
   x,
   ...,
+  allow_null = TRUE,
   levels = NULL,
   ordered = is.ordered(x),
   to_na = character(),
@@ -21,6 +22,7 @@ to_fct(
 to_factor(
   x,
   ...,
+  allow_null = TRUE,
   levels = NULL,
   ordered = is.ordered(x),
   to_na = character(),
@@ -42,7 +44,9 @@ to_factor(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
+
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
 \item{levels}{\code{(character)} Expected levels. If \code{NULL} (default), the levels
 will be computed by \code{\link[base:factor]{base::factor()}}.}
@@ -68,8 +72,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The input as a factor, or an error condition with classes

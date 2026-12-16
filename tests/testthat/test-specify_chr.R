@@ -91,6 +91,6 @@ test_that("specify_chr rejects functions by default (#394)", {
 })
 
 test_that("specify_chr() and specify_chr_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_chr)
-  expect_dot_errors(specify_chr_scalar)
+  expect_dots_not_empty_errors(specify_chr)
+  expect_dots_not_empty_errors(specify_chr_scalar)
 })

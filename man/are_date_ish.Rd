@@ -9,7 +9,13 @@
 \alias{are_date_ish.default}
 \title{Check if an object can be safely converted to date}
 \usage{
-are_date_ish(x, ...)
+are_date_ish(
+  x,
+  ...,
+  treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "\%Y-\%m-\%d",
+  depth = 1
+)
 
 is_date_ish(x, ...)
 
@@ -23,12 +29,18 @@ is_date_ish(x, ...)
 
 \method{are_date_ish}{factor}(x, ...)
 
-\method{are_date_ish}{default}(x, ..., depth = 1)
+\method{are_date_ish}{default}(
+  x,
+  ...,
+  treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "\%Y-\%m-\%d",
+  depth = 1
+)
 }
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{treat_number_as}{(\code{character(1)}) How to interpret numeric input:
 \code{"seconds"} or \code{"milliseconds"} since the Unix epoch, \code{"days"} since the

@@ -15,7 +15,8 @@
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  if (is_rlang_cls_scalar(x)) {
+  # Extra arguments must reach to_cls_fn() so unused ones are reported.
+  if (is_rlang_cls_scalar(x) && !length(to_cls_args)) {
     return(x)
   }
 
@@ -291,11 +292,18 @@
 #'
 #' @param are_cls_ish_fn `(function)` The `are_*_ish()` function to apply to the
 #'   elements of a list.
+#' @param are_cls_ish_args `(list)` Named arguments to pass to
+#'   `are_cls_ish_fn()` for each element.
 #' @inheritParams .shared-params-check
 #' @returns A logical vector the same length as `x`, or `FALSE` for input that
 #'   isn't a vector (or a nested list).
 #' @keywords internal
-.are_datetime_ish_default <- function(x, are_cls_ish_fn, ..., depth = 1) {
+.are_datetime_ish_default <- function(
+  x,
+  are_cls_ish_fn,
+  are_cls_ish_args = list(),
+  depth = 1
+) {
   if (!rlang::is_vector(x)) {
     return(FALSE)
   }
@@ -303,7 +311,9 @@
     if (depth != 1) {
       return(FALSE)
     }
-    return(.elements_are_cls_ish(x, are_cls_ish_fn, ...))
+    return(inject(
+      .elements_are_cls_ish(x, are_cls_ish_fn, !!!are_cls_ish_args)
+    ))
   }
   is.na(x)
 }

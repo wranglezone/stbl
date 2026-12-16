@@ -60,6 +60,6 @@ test_that("specify_lgl() and specify_lgl_scalar() can enforce named (#8)", {
 })
 
 test_that("specify_lgl() and specify_lgl_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_lgl)
-  expect_dot_errors(specify_lgl_scalar)
+  expect_dots_not_empty_errors(specify_lgl)
+  expect_dots_not_empty_errors(specify_lgl_scalar)
 })

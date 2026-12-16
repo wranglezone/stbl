@@ -18,6 +18,7 @@
 #' `POSIXct` values are likewise converted to `tz` before truncating. `tz` is
 #' ignored for other types of input, and `treat_number_as` is ignored for non-numeric input.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as a [base::Date] vector, or an error condition with
@@ -53,6 +54,7 @@
 to_date <- function(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("days", "seconds", "milliseconds", "error"),
   accepted_datetime_formats = "%Y-%m-%d",
@@ -61,6 +63,7 @@ to_date <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_date")
 }
 

@@ -10,11 +10,17 @@
 \alias{are_dbl_ish.default}
 \title{Check if an object can be safely converted to double}
 \usage{
-are_dbl_ish(x, ...)
+are_dbl_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 
 is_dbl_ish(x, ...)
 
-are_double_ish(x, ...)
+are_double_ish(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+)
 
 is_double_ish(x, ...)
 
@@ -22,12 +28,12 @@ is_double_ish(x, ...)
 
 \method{are_dbl_ish}{factor}(x, ..., coerce_factor = TRUE)
 
-\method{are_dbl_ish}{default}(x, ..., depth = 1)
+\method{are_dbl_ish}{default}(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 }
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{coerce_character}{(\code{logical(1)}) Should character vectors such as "1"
 and "2.0" be considered numeric-ish?}

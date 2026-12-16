@@ -26,6 +26,7 @@
 #' because they do not represent a callable object; [to_fn()] converts them to
 #' `NULL` only as a permissive special case controlled by `allow_null`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #' @returns `are_fn_ish()` returns a logical vector with the same length as the
@@ -48,6 +49,7 @@
 #' is_fn_ish(NULL)
 #' is_fn_ish(1L)
 are_fn_ish <- function(x, ...) {
+  check_dots_empty0(...)
   UseMethod("are_fn_ish")
 }
 
@@ -58,6 +60,8 @@ are_function_ish <- are_fn_ish
 #' @export
 #' @rdname are_fn_ish
 is_fn_ish <- function(x, ...) {
+  # Unlike the other `is_*_ish()` functions, this doesn't call `are_fn_ish()`.
+  check_dots_empty0(...)
   if (is.function(x) || rlang::is_formula(x)) {
     return(TRUE)
   }
