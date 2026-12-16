@@ -8,6 +8,7 @@
 #'   of its input can be safely converted to a double vector. `is_double_ish()`
 #'   is a synonym of `is_dbl_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #'
@@ -36,7 +37,14 @@
 #'
 #' are_dbl_ish(c(1 + 1i, 1 + 0i, NA))
 #' is_dbl_ish(c(1 + 1i, 1 + 0i, NA))
-are_dbl_ish <- function(x, ...) {
+are_dbl_ish <- function(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_dbl_ish")
 }
 
@@ -100,9 +108,20 @@ are_dbl_ish.complex <- function(x, ...) {
 
 #' @export
 #' @rdname are_dbl_ish
-are_dbl_ish.default <- function(x, ..., depth = 1) {
+are_dbl_ish.default <- function(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+) {
   if (!rlang::is_vector(x) || depth != 1) {
     return(FALSE)
   }
-  .elements_are_cls_ish(x, are_dbl_ish, ...)
+  .elements_are_cls_ish(
+    x,
+    are_dbl_ish,
+    coerce_character = coerce_character,
+    coerce_factor = coerce_factor
+  )
 }

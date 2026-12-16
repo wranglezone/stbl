@@ -39,6 +39,7 @@
 #' @param treat_number_as (`character(1)`) How to interpret numeric input:
 #'   `"seconds"` or `"milliseconds"` as a length of time, `"days"` as a number
 #'   of days, or `"error"` to reject numbers. Ignored for non-numeric input.
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as a [lubridate::Period-class] vector, or an error
@@ -75,12 +76,14 @@
 to_dur <- function(
   x,
   ...,
+  allow_null = TRUE,
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_dur")
 }
 

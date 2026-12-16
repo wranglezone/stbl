@@ -109,3 +109,8 @@ test_that("are_integer_ish() exists (#164)", {
 test_that("is_integer_ish() exists (#164)", {
   expect_no_error(is_integer_ish(1))
 })
+
+test_that("are_int_ish() and is_int_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(are_int_ish, list(1:2, list(1), list()))
+  expect_dots_not_empty_errors(is_int_ish, list(1:2, list(1)))
+})

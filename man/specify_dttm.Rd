@@ -68,7 +68,7 @@ specify_datetime_scalar(
 )
 }
 \arguments{
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{tz}{(\code{character(1)}) The time zone to normalize \code{x} to. Must be a value
 from \code{\link[=OlsonNames]{OlsonNames()}} or \code{""}, which is replaced by the name of your local

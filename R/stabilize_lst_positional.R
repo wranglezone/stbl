@@ -198,10 +198,12 @@ stabilise_tuple <- stabilize_lst_positional
 #' @returns `.n_required` as an integer.
 #' @keywords internal
 .check_n_required <- function(.n_required, n_specs, call) {
-  .n_required <- to_int_scalar(
+  # The default (`...length()`) is never NA, but users can pass `.n_required =
+  # NA` explicitly, and an NA would break the range check below.
+  .n_required <- stabilize_int_scalar(
     .n_required,
-    x_arg = ".n_required",
     allow_na = FALSE,
+    x_arg = ".n_required",
     call = call
   )
   n_given <- .n_required

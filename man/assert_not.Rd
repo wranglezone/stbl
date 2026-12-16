@@ -19,7 +19,7 @@ assert_not(
 \item{spec}{A single stabilizer function, \verb{to_*} function, \verb{specify_*()}
 result, or \verb{assert_*} function that \code{x} must \strong{not} match.}
 
-\item{...}{Reserved for future use; must be empty.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it

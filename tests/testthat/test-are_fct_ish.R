@@ -84,3 +84,18 @@ test_that("are_factor_ish() exists (#164)", {
 test_that("is_factor_ish() exists (#164)", {
   expect_no_error(is_factor_ish("a"))
 })
+
+test_that("are_fct_ish() and is_fct_ish() error on unused dots (#444)", {
+  xs <- list(
+    factor("a"),
+    "a",
+    1L,
+    1,
+    TRUE,
+    list("a"),
+    list(),
+    NULL
+  )
+  expect_dots_not_empty_errors(are_fct_ish, xs)
+  expect_dots_not_empty_errors(is_fct_ish, xs)
+})

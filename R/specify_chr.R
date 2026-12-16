@@ -6,6 +6,7 @@
 #' is a synonym of `specify_chr()`, and `specify_character_scalar()` is a
 #' synonym of `specify_chr_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_chr()] or [stabilize_chr_scalar()] with the provided arguments.

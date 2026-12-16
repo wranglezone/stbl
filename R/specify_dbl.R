@@ -6,6 +6,7 @@
 #' synonym of `specify_dbl()`, and `specify_double_scalar()` is a synonym of
 #' `specify_dbl_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_dbl()] or [stabilize_dbl_scalar()] with the provided arguments.

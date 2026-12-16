@@ -37,12 +37,14 @@
 to_lst <- function(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_used(call = call)
   UseMethod("to_lst")
 }
 
@@ -61,7 +63,6 @@ to_lst.list <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  check_dots_empty0(..., call = call)
   x
 }
 
@@ -102,7 +103,6 @@ to_lst.NULL <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  check_dots_empty0(..., call = call)
   .to_null(x, allow_null = allow_null, x_arg = x_arg, call = call)
 }
 
@@ -117,7 +117,6 @@ to_lst.function <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  check_dots_empty0(..., call = call)
   .check_function_allowed(x, coerce_function, x_arg = x_arg, call = call)
   .check_is_not_primitive(x, x_arg = x_arg, to_arg = to_arg, call = call)
   as.list(x, ...)

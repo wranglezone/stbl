@@ -92,6 +92,6 @@ test_that("specify_time_scalar() can set treat_number_as (#387)", {
 })
 
 test_that("specify_time() and specify_time_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_time)
-  expect_dot_errors(specify_time_scalar)
+  expect_dots_not_empty_errors(specify_time)
+  expect_dots_not_empty_errors(specify_time_scalar)
 })

@@ -709,3 +709,21 @@ test_that("to_dttm() matches adjacent numeric fields greedily (#439)", {
     are_dttm_ish("2024-01-02 930", accepted_datetime_formats = "%Y-%m-%d %H%M")
   )
 })
+
+test_that("to_dttm() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_dttm,
+    list(
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01", tz = "UTC"),
+      as.Date("2024-01-01"),
+      "2024-01-01T12:00:00Z",
+      factor("2024-01-01T12:00:00Z"),
+      0,
+      list("2024-01-01T12:00:00Z"),
+      NULL,
+      TRUE
+    )
+  )
+  expect_dots_not_empty_errors(to_dttm_scalar, list("2024-01-01T12:00:00Z"))
+})

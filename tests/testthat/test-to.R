@@ -711,3 +711,52 @@ test_that("to_*() functions keep names (#8)", {
     expect_named(cases[[i]], "a")
   }
 })
+
+test_that("to() errors for unused dots (#444)", {
+  # Methods that forward `...` to a `to_*()` function with `check_dots_empty0()`.
+  to_with_dots <- function(.to) {
+    function(x, ...) to(x, .to, ...)
+  }
+  expect_dots_not_empty_errors(
+    to_with_dots(logical()),
+    list(TRUE, 1L, "TRUE", NULL)
+  )
+  expect_dots_not_empty_errors(to_with_dots(integer()), list(1L, 1, "1", NULL))
+  expect_dots_not_empty_errors(to_with_dots(double()), list(1, 1L, "1", NULL))
+  expect_dots_not_empty_errors(to_with_dots(character()), list("a", 1, NULL))
+  expect_dots_not_empty_errors(
+    to_with_dots(factor()),
+    list(factor("a"), "a", NULL)
+  )
+  expect_dots_not_empty_errors(
+    to_with_dots(Sys.Date()),
+    list(Sys.Date(), "2020-01-01")
+  )
+  expect_dots_not_empty_errors(
+    to_with_dots(Sys.time()),
+    list(Sys.time(), "2020-01-01")
+  )
+  expect_dots_not_empty_errors(
+    to_with_dots(hms::hms(1)),
+    list(hms::hms(1), "10:00:00")
+  )
+  expect_dots_not_empty_errors(to_with_dots(lubridate::days(1)), list("P1D", 1))
+  expect_dots_not_empty_errors(to_with_dots(mean), list(mean, "mean", ~.x))
+  # Methods that ignore `...` entirely.
+  expect_dots_not_empty_errors(to_with_dots(NULL), list(NULL, 1))
+  expect_dots_not_empty_errors(to_with_dots(matrix(1)), list(matrix(1), 1))
+  expect_dots_not_empty_errors(to_with_dots(1i), list(1i, 1))
+  expect_dots_not_empty_errors(
+    to_with_dots(tibble::tibble(a = 1)),
+    list(tibble::tibble(a = 1), 1)
+  )
+  # Targets whose `to_*()` generic uses `check_dots_used()`.
+  expect_unused_dots_errors(
+    function(x, ...) to(x, list(), ...),
+    list(1:2, "a")
+  )
+  expect_unused_dots_errors(
+    function(x, ...) to(x, data.frame(), ...),
+    list(list(a = "x"))
+  )
+})

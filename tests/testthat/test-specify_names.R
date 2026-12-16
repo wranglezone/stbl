@@ -36,7 +36,7 @@ test_that("specify_names() specifiers report x_arg in errors (#26)", {
 })
 
 test_that("specify_names() errors for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_names)
+  expect_dots_not_empty_errors(specify_names)
 })
 
 test_that("specify_names() specifiers accept extra stabilize_names() args (#402)", {

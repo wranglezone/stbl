@@ -46,7 +46,7 @@ specify_logical_scalar(
 )
 }
 \arguments{
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 

@@ -74,6 +74,6 @@ test_that("specify_dbl can enforce multiple_of (#283)", {
 })
 
 test_that("specify_dbl() and specify_dbl_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_dbl)
-  expect_dot_errors(specify_dbl_scalar)
+  expect_dots_not_empty_errors(specify_dbl)
+  expect_dots_not_empty_errors(specify_dbl_scalar)
 })

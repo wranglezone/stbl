@@ -9,6 +9,7 @@
 to_lgl(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -18,6 +19,7 @@ to_lgl(
 to_logical(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
@@ -36,7 +38,9 @@ to_logical(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
+
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
@@ -55,8 +59,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The input as a logical vector, or an error condition with classes

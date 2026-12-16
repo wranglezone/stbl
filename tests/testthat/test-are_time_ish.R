@@ -53,3 +53,27 @@ test_that("is_time_ish() checks all elements (#439)", {
   expect_true(is_time_ish(c("13:20:00Z", NA)))
   expect_false(is_time_ish(c("13:20:00Z", "a")))
 })
+
+test_that("are_time_ish() and is_time_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    are_time_ish,
+    list(
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01 12:00:00", tz = "UTC"),
+      as.difftime(5, units = "mins"),
+      "13:20:00Z",
+      factor("13:20:00Z"),
+      3600,
+      list("13:20:00Z"),
+      list(),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(
+    is_time_ish,
+    list(
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      list(as.POSIXct("2024-01-01 12:00:00", tz = "UTC"))
+    )
+  )
+})

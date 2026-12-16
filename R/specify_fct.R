@@ -6,6 +6,7 @@
 #' synonym of `specify_fct()`, and `specify_factor_scalar()` is a synonym of
 #' `specify_fct_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams stabilize_fct
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls

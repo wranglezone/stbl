@@ -268,3 +268,8 @@ test_that("to_*() messages are unchanged when to_arg is NULL (#371, #377)", {
   to_int("a", x_arg = "x") |>
     expect_pkg_error_snapshot("stbl", "incompatible_values", "integer")
 })
+
+test_that("to_int() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(to_int, list(1L, "1"))
+  expect_dots_not_empty_errors(to_int_scalar, list(1L, "1"))
+})

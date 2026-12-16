@@ -10,11 +10,17 @@
 \alias{are_int_ish.default}
 \title{Check if an object can be safely converted to integer}
 \usage{
-are_int_ish(x, ...)
+are_int_ish(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 
 is_int_ish(x, ...)
 
-are_integer_ish(x, ...)
+are_integer_ish(
+  x,
+  ...,
+  coerce_character = TRUE,
+  coerce_factor = TRUE,
+  depth = 1
+)
 
 is_integer_ish(x, ...)
 
@@ -22,12 +28,12 @@ is_integer_ish(x, ...)
 
 \method{are_int_ish}{factor}(x, ..., coerce_factor = TRUE)
 
-\method{are_int_ish}{default}(x, ..., depth = 1)
+\method{are_int_ish}{default}(x, ..., coerce_character = TRUE, coerce_factor = TRUE, depth = 1)
 }
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{coerce_character}{(\code{logical(1)}) Should character vectors such as "1"
 and "2.0" be considered numeric-ish?}

@@ -251,3 +251,11 @@ test_that("to_logical() exists (#164)", {
 test_that("to_logical_scalar() exists (#164)", {
   expect_no_error(to_logical_scalar(TRUE))
 })
+
+test_that("to_lgl() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_lgl,
+    list(TRUE, 1L, 1, "TRUE", factor("TRUE"), list(TRUE), NULL)
+  )
+  expect_dots_not_empty_errors(to_lgl_scalar, list(TRUE, "TRUE"))
+})

@@ -20,6 +20,7 @@
 #'   a `"pkg::fn"` string. For example, `to_chr(mean)` returns `"base::mean"`.
 #'   Anonymous functions produce an error.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as a character vector, or an error condition with classes
@@ -64,12 +65,16 @@
 to_chr <- function(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  # The check lives here, not in the `.to_chr_impl()` generic, because
+  # `to_chr()` is the user-facing entry point.
+  check_dots_empty0(..., call = call)
   x_quo <- rlang::enquo(x)
   if (is.function(x)) {
     force(x_class)
@@ -77,7 +82,7 @@ to_chr <- function(
   }
   .to_chr_impl(
     x,
-    ...,
+    allow_null = allow_null,
     coerce_function = coerce_function,
     x_arg = x_arg,
     to_arg = to_arg,

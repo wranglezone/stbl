@@ -76,3 +76,18 @@ test_that("are_logical_ish() exists (#164)", {
 test_that("is_logical_ish() exists (#164)", {
   expect_no_error(is_logical_ish(TRUE))
 })
+
+test_that("are_lgl_ish() and is_lgl_ish() error on unused dots (#444)", {
+  xs <- list(
+    TRUE,
+    1L,
+    1,
+    "TRUE",
+    factor("TRUE"),
+    list(TRUE),
+    list(),
+    NULL
+  )
+  expect_dots_not_empty_errors(are_lgl_ish, xs)
+  expect_dots_not_empty_errors(is_lgl_ish, xs)
+})

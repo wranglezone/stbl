@@ -7,6 +7,7 @@
 #'
 #' `stabilize_arg_scalar()` is optimized to check for length-1 vectors.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns `x`, or an error condition with classes

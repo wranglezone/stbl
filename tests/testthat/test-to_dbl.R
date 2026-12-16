@@ -180,3 +180,20 @@ test_that("to_double() exists (#164)", {
 test_that("to_double_scalar() exists (#164)", {
   expect_no_error(to_double_scalar(1))
 })
+
+test_that("to_dbl() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_dbl,
+    list(
+      1,
+      1L,
+      "1.1",
+      factor("1.1"),
+      TRUE,
+      1 + 0i,
+      list(1),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(to_dbl_scalar, list(1, "1.1"))
+})

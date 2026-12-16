@@ -420,3 +420,11 @@ test_that("to_chr() errors for types that can't be converted (#377)", {
     "character"
   )
 })
+
+test_that("to_chr() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_chr,
+    list("a", 1L, 1.5, list("a"), NULL, factor("a"))
+  )
+  expect_dots_not_empty_errors(to_chr_scalar, list("a", 1L))
+})

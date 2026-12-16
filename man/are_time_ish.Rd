@@ -10,7 +10,12 @@
 \alias{are_time_ish.default}
 \title{Check if an object can be safely converted to time-of-day}
 \usage{
-are_time_ish(x, ...)
+are_time_ish(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 
 is_time_ish(x, ...)
 
@@ -26,12 +31,17 @@ is_time_ish(x, ...)
 
 \method{are_time_ish}{difftime}(x, ...)
 
-\method{are_time_ish}{default}(x, ..., depth = 1)
+\method{are_time_ish}{default}(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  depth = 1
+)
 }
 \arguments{
 \item{x}{The object to check.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{treat_number_as}{(\code{character(1)}) How to interpret numeric input:
 \code{"seconds"} or \code{"milliseconds"} since the Unix epoch, \code{"days"} since the

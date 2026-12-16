@@ -218,3 +218,8 @@ test_that("stabilize_time() ignores an NA bound (#440)", {
   given <- hms::hms(c(60, NA))
   expect_identical(stabilize_time(given, min_value = NA), given)
 })
+
+test_that("stabilize_time() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(stabilize_time, list("13:20:00Z", 3600))
+  expect_dots_not_empty_errors(stabilize_time_scalar, list("13:20:00Z"))
+})

@@ -354,3 +354,23 @@ test_that("to_dur() parses all components (#440)", {
     )
   )
 })
+
+test_that("to_dur() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_dur,
+    list(
+      lubridate::period(day = 1),
+      "P1D",
+      factor("P1D"),
+      60,
+      as.difftime(5, units = "mins"),
+      list("P1D"),
+      NULL,
+      TRUE
+    )
+  )
+  expect_dots_not_empty_errors(
+    to_dur_scalar,
+    list("P1D", lubridate::period(day = 1))
+  )
+})

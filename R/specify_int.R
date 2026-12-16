@@ -6,6 +6,7 @@
 #' a synonym of `specify_int()`, and `specify_integer_scalar()` is a synonym of
 #' `specify_int_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_int()] or [stabilize_int_scalar()] with the provided arguments.

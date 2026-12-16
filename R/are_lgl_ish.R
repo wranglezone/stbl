@@ -8,6 +8,7 @@
 #'   of its input can be safely converted to a logical vector.
 #'   `is_logical_ish()` is a synonym of `is_lgl_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #'
@@ -36,7 +37,8 @@
 #'
 #' are_lgl_ish(list(TRUE, 0, "F", "a"))
 #' is_lgl_ish(list(TRUE, 0, "F", "a"))
-are_lgl_ish <- function(x, ...) {
+are_lgl_ish <- function(x, ..., depth = 1) {
+  check_dots_empty0(...)
   UseMethod("are_lgl_ish")
 }
 
@@ -85,5 +87,5 @@ are_lgl_ish.default <- function(x, ..., depth = 1) {
   if (!rlang::is_vector(x) || depth != 1) {
     return(FALSE)
   }
-  .elements_are_cls_ish(x, are_lgl_ish, ...)
+  .elements_are_cls_ish(x, are_lgl_ish)
 }

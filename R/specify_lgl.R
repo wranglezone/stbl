@@ -6,6 +6,7 @@
 #' a synonym of `specify_lgl()`, and `specify_logical_scalar()` is a synonym of
 #' `specify_lgl_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_lgl()] or [stabilize_lgl_scalar()] with the provided arguments.

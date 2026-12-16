@@ -6,6 +6,7 @@
 #' `specify_datetime()` is a synonym of `specify_dttm()`, and
 #' `specify_datetime_scalar()` is a synonym of `specify_dttm_scalar()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_dttm()] or [stabilize_dttm_scalar()] with the provided

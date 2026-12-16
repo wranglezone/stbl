@@ -30,7 +30,7 @@ stabilise_names(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{allowed_names}{\code{(character)} The permitted names. If supplied, \code{x} must
 be named (every element must have a non-empty name), and every name must be

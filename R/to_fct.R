@@ -14,6 +14,7 @@
 #' - `NULL` values can be rejected as part of the call to this function (with
 #'   `allow_null = FALSE`).
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @param levels `(character)` Expected levels. If `NULL` (default), the levels
 #'   will be computed by [base::factor()].
@@ -43,6 +44,7 @@
 to_fct <- function(
   x,
   ...,
+  allow_null = TRUE,
   levels = NULL,
   ordered = is.ordered(x),
   to_na = character(),
@@ -51,6 +53,7 @@ to_fct <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_fct")
 }
 

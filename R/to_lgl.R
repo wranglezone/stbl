@@ -6,6 +6,7 @@
 #' information, returning it silently if so. Otherwise an informative error
 #' message is signaled. `to_logical` is a synonym of `to_lgl()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as a logical vector, or an error condition with classes
@@ -35,11 +36,13 @@
 to_lgl <- function(
   x,
   ...,
+  allow_null = TRUE,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_lgl")
 }
 

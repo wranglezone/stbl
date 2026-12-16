@@ -154,3 +154,10 @@ test_that(".chr_are_fnish() works via C callable (#250)", {
     c(TRUE, TRUE, FALSE, FALSE, FALSE)
   )
 })
+
+test_that("to_fn() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    to_fn,
+    list(mean, "mean", "base::mean", ~.x, character(), 1, NULL)
+  )
+})

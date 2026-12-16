@@ -3,6 +3,7 @@
 #' `specify_names()` creates a function that calls [stabilize_names()] with
 #' pre-configured arguments, so the same name checks can be reused.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams stabilize_names
 #'
 #' @returns A function that takes `x` (plus `...`, `x_arg`, and `call`) and

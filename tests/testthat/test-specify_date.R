@@ -113,6 +113,6 @@ test_that("specify_date*() can set tz (#381)", {
 })
 
 test_that("specify_date() and specify_date_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_date)
-  expect_dot_errors(specify_date_scalar)
+  expect_dots_not_empty_errors(specify_date)
+  expect_dots_not_empty_errors(specify_date_scalar)
 })

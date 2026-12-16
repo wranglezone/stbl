@@ -55,6 +55,6 @@ test_that("stabilize_factor_scalar() exists (#164, #325)", {
 })
 
 test_that("specify_fct() and specify_fct_scalar() error for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_fct)
-  expect_dot_errors(specify_fct_scalar)
+  expect_dots_not_empty_errors(specify_fct)
+  expect_dots_not_empty_errors(specify_fct_scalar)
 })

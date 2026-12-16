@@ -34,7 +34,7 @@ stabilize_arg_scalar(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
 
 \item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 

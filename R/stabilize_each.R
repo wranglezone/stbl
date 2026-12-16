@@ -5,6 +5,7 @@
 #' *every* failing location before erroring, rather than stopping at the first
 #' failure like [to_each()]. `stabilise_each()` is a synonym.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns `x` with every element converted by `spec`, simplified to an atomic
@@ -43,7 +44,7 @@ stabilize_each <- function(
 ) {
   force(x_arg)
   force(call)
-  check_dots_empty0(...)
+  check_dots_empty0(..., call = call)
   if (!length(x)) {
     return(x)
   }

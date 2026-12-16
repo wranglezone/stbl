@@ -8,6 +8,7 @@
 #'   of its input can be safely converted to a character vector.
 #'   `is_character_ish()` is a synonym of `is_chr_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #'
@@ -30,7 +31,8 @@
 #'
 #' are_chr_ish(list("a", 1, list(1, 2)))
 #' is_chr_ish(list("a", 1, list(1, 2)))
-are_chr_ish <- function(x, ...) {
+are_chr_ish <- function(x, ..., depth = 1) {
+  check_dots_empty0(...)
   UseMethod("are_chr_ish")
 }
 
@@ -67,5 +69,5 @@ are_chr_ish.default <- function(x, ..., depth = 1) {
   if (!rlang::is_vector(x) || depth != 1) {
     return(FALSE)
   }
-  .elements_are_cls_ish(x, are_chr_ish, ...)
+  .elements_are_cls_ish(x, are_chr_ish)
 }

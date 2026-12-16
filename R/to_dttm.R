@@ -34,6 +34,7 @@
 #'
 #' [base::Date] values are treated as midnight UTC on that date.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns The input as a [base::POSIXct] vector, or an error condition with
@@ -70,6 +71,7 @@
 to_dttm <- function(
   x,
   ...,
+  allow_null = TRUE,
   tz = "UTC",
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   accepted_datetime_formats = NULL,
@@ -78,6 +80,7 @@ to_dttm <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  check_dots_empty0(..., call = call)
   UseMethod("to_dttm")
 }
 

@@ -7,6 +7,7 @@
 #'   `is_date_ish()` is a scalar predicate function that checks if all elements
 #'   of its input can be safely converted to a [base::Date] vector.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #' @inheritParams to_date
@@ -32,7 +33,14 @@
 #'
 #' are_date_ish(list("2024-01-01", 0, "a"))
 #' is_date_ish(list("2024-01-01", 0, "a"))
-are_date_ish <- function(x, ...) {
+are_date_ish <- function(
+  x,
+  ...,
+  treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_date_ish")
 }
 
@@ -95,8 +103,22 @@ are_date_ish.factor <- function(x, ...) {
 
 #' @export
 #' @rdname are_date_ish
-are_date_ish.default <- function(x, ..., depth = 1) {
-  .are_datetime_ish_default(x, are_date_ish, ..., depth = depth)
+are_date_ish.default <- function(
+  x,
+  ...,
+  treat_number_as = c("days", "seconds", "milliseconds", "error"),
+  accepted_datetime_formats = "%Y-%m-%d",
+  depth = 1
+) {
+  .are_datetime_ish_default(
+    x,
+    are_date_ish,
+    are_cls_ish_args = list(
+      treat_number_as = treat_number_as,
+      accepted_datetime_formats = accepted_datetime_formats
+    ),
+    depth = depth
+  )
 }
 
 #' Check numbers for the date/time `are_*_ish()` family

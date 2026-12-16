@@ -8,6 +8,7 @@
 to_chr(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -18,6 +19,7 @@ to_chr(
 to_character(
   x,
   ...,
+  allow_null = TRUE,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -28,7 +30,9 @@ to_character(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
+
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
 \item{coerce_function}{(\code{logical(1)}) Should functions be converted?}
 

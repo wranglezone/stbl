@@ -33,3 +33,26 @@ test_that("is_dur_ish() and the duration synonyms work (#439)", {
   expect_false(is_duration_ish(c("P1D", "a")))
   expect_identical(are_duration_ish("P1D"), TRUE)
 })
+
+test_that("are_dur_ish() and is_dur_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    are_dur_ish,
+    list(
+      lubridate::period(day = 1),
+      as.difftime(5, units = "mins"),
+      "P1D",
+      factor("P1D"),
+      60,
+      list("P1D"),
+      list(),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(
+    is_dur_ish,
+    list(
+      lubridate::period(day = 1),
+      list(lubridate::period(day = 1))
+    )
+  )
+})

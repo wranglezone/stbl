@@ -14,6 +14,7 @@
 to_time(
   x,
   ...,
+  allow_null = TRUE,
   treat_number_as = c("seconds", "milliseconds", "days", "error"),
   x_arg = caller_arg(x),
   to_arg = NULL,
@@ -74,7 +75,9 @@ to_time(
 \arguments{
 \item{x}{The object to stabilize.}
 
-\item{...}{Arguments passed to methods.}
+\item{...}{These dots are for future extensions and must be empty.}
+
+\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
 \item{treat_number_as}{(\code{character(1)}) How to interpret numeric input:
 \code{"seconds"} or \code{"milliseconds"} since midnight, \code{"days"} as a fraction of a
@@ -98,8 +101,6 @@ source of error messages.}
 to use in error messages. Use this if you remove a special class from the
 object before checking its conversion, but want the error message to match
 the original class.}
-
-\item{allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 }
 \value{
 The input as an \code{\link[hms:hms]{hms::hms()}} vector, always expressed in UTC, or an

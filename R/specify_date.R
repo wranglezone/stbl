@@ -4,6 +4,7 @@
 #' the provided arguments. `specify_date_scalar()` creates a function that will
 #' call [stabilize_date_scalar()] with the provided arguments.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #' @returns A function of class `"stbl_specified_fn"` that calls
 #'   [stabilize_date()] or [stabilize_date_scalar()] with the provided

@@ -4,13 +4,21 @@
 \alias{.are_datetime_ish_default}
 \title{Check non-character, non-numeric input for the date/time \verb{are_*_ish()} family}
 \usage{
-.are_datetime_ish_default(x, are_cls_ish_fn, ..., depth = 1)
+.are_datetime_ish_default(
+  x,
+  are_cls_ish_fn,
+  are_cls_ish_args = list(),
+  depth = 1
+)
 }
 \arguments{
 \item{x}{The object to check.}
 
 \item{are_cls_ish_fn}{\verb{(function)} The \verb{are_*_ish()} function to apply to the
 elements of a list.}
+
+\item{are_cls_ish_args}{\code{(list)} Named arguments to pass to
+\code{are_cls_ish_fn()} for each element.}
 }
 \value{
 A logical vector the same length as \code{x}, or \code{FALSE} for input that

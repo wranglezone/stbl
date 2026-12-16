@@ -9,6 +9,7 @@
 #'   of its input can be safely converted to a [base::POSIXct] vector.
 #'   `is_datetime_ish()` is a synonym of `is_dttm_ish()`.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params-check
 #' @inheritParams .shared-params
 #' @inheritParams to_dttm
@@ -37,7 +38,15 @@
 #'
 #' are_dttm_ish(list("2024-01-01T12:00:00Z", 0, "a"))
 #' is_dttm_ish(list("2024-01-01T12:00:00Z", 0, "a"))
-are_dttm_ish <- function(x, ...) {
+are_dttm_ish <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  tz = "UTC",
+  accepted_datetime_formats = NULL,
+  depth = 1
+) {
+  check_dots_empty0(...)
   UseMethod("are_dttm_ish")
 }
 
@@ -108,6 +117,22 @@ are_dttm_ish.factor <- function(x, ...) {
 
 #' @export
 #' @rdname are_dttm_ish
-are_dttm_ish.default <- function(x, ..., depth = 1) {
-  .are_datetime_ish_default(x, are_dttm_ish, ..., depth = depth)
+are_dttm_ish.default <- function(
+  x,
+  ...,
+  treat_number_as = c("seconds", "milliseconds", "days", "error"),
+  tz = "UTC",
+  accepted_datetime_formats = NULL,
+  depth = 1
+) {
+  .are_datetime_ish_default(
+    x,
+    are_dttm_ish,
+    are_cls_ish_args = list(
+      treat_number_as = treat_number_as,
+      tz = tz,
+      accepted_datetime_formats = accepted_datetime_formats
+    ),
+    depth = depth
+  )
 }

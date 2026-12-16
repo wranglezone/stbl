@@ -31,5 +31,5 @@ test_that("specify_each() specifiers report x_arg in errors (#402)", {
 })
 
 test_that("specify_each() errors for unnamed or unknown arguments (#402)", {
-  expect_dot_errors(specify_each, stabilize_int)
+  expect_dots_not_empty_errors(specify_each, list(stabilize_int))
 })

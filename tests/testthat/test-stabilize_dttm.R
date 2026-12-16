@@ -333,3 +333,11 @@ test_that("stabilize_dttm() accepts %y formats (#439)", {
     as.POSIXct("2024-01-02 13:14:15", tz = "UTC")
   )
 })
+
+test_that("stabilize_dttm() errors for unused dots (#444)", {
+  expect_dots_not_empty_errors(stabilize_dttm, list("2024-01-01T12:00:00Z", 0))
+  expect_dots_not_empty_errors(
+    stabilize_dttm_scalar,
+    list("2024-01-01T12:00:00Z")
+  )
+})

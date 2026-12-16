@@ -96,3 +96,27 @@ test_that("are_dttm_ish() agrees with to_dttm() for %y and month names (#439)", 
     c(TRUE, FALSE, TRUE)
   )
 })
+
+test_that("are_dttm_ish() and is_dttm_ish() error on unused dots (#444)", {
+  expect_dots_not_empty_errors(
+    are_dttm_ish,
+    list(
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      as.POSIXlt("2024-01-01 12:00:00", tz = "UTC"),
+      as.Date("2024-01-01"),
+      "2024-01-01T12:00:00Z",
+      factor("2024-01-01T12:00:00Z"),
+      0,
+      list("2024-01-01T12:00:00Z"),
+      list(),
+      NULL
+    )
+  )
+  expect_dots_not_empty_errors(
+    is_dttm_ish,
+    list(
+      as.POSIXct("2024-01-01 12:00:00", tz = "UTC"),
+      list(as.POSIXct("2024-01-01 12:00:00", tz = "UTC"))
+    )
+  )
+})

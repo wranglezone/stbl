@@ -19,22 +19,22 @@ test_that("to_df() respects allow_null (#201)", {
   )
 })
 
-test_that("to_df() rejects unused dots for methods that ignore them (#200)", {
-  expect_error(
-    to_df(mtcars, new_arg = "red"),
-    class = "rlib_error_dots_nonempty"
-  )
-  expect_error(
-    to_df(NULL, new_arg = "red"),
-    class = "rlib_error_dots_nonempty"
-  )
-  expect_snapshot(
-    to_df(mtcars, new_arg = "red"),
-    error = TRUE
-  )
-  expect_snapshot(
-    wrapped_to_df(mtcars, new_arg = "red"),
-    error = TRUE
+test_that("to_df() rejects unused dots for methods that ignore them (#200, #444)", {
+  expect_unused_dots_errors(
+    to_df,
+    list(
+      list(a = "x"),
+      list(),
+      "a",
+      1L,
+      1,
+      TRUE,
+      factor("a"),
+      1i,
+      as.raw(1),
+      data.frame(a = 1),
+      NULL
+    )
   )
 })
 
@@ -133,4 +133,12 @@ test_that("to_df() still rejects unnamed non-empty lists (#392)", {
 test_that("to_df() accepts x_class for every method (#419)", {
   expect_identical(to_df(data.frame(a = 1), x_class = "a"), data.frame(a = 1))
   expect_null(to_df(NULL, x_class = "a"))
+})
+
+test_that("to_df() passes used dots to as.data.frame() (#444)", {
+  expect_identical(
+    to_df(list(a = "x"), stringsAsFactors = TRUE),
+    data.frame(a = factor("x"))
+  )
+  expect_identical(to_df(list(), stringsAsFactors = TRUE), data.frame())
 })

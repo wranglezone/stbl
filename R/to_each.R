@@ -6,6 +6,7 @@
 #' `specify_*()` result) to every element of `x`, and stops at the first element
 #' that fails.
 #'
+#' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
 #'
 #' @returns `x` with every element converted by `spec`, simplified to an atomic
@@ -36,7 +37,7 @@ to_each <- function(
 ) {
   force(x_arg)
   force(call)
-  check_dots_empty0(...)
+  check_dots_empty0(..., call = call)
   if (!length(x)) {
     return(x)
   }
