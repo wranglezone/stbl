@@ -6,7 +6,7 @@
 * `specify_<vector>()` (and their scalar variants and synonyms), `specify_names()`, and `specify_each()` (other than the `spec` argument) now require named arguments (#402).
 * `to_chr()`, `to_chr_scalar()`, `stabilize_chr()`, `stabilize_chr_scalar()`, `specify_chr()`, and `specify_chr_scalar()` (and their synonyms, and so `to()` with a character target) gain a `coerce_function` argument, defaulting to `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior (#393).
 
-* `stbl_to()` (C API) gains an `args` argument, between `to` and `x_arg`: `NULL` or a fully named list of extra arguments, such as `coerce_function`, forwarded to `to()`. Pass `R_NilValue` for none, which behaves as before. Update existing callers to pass it (#447).
+* `stbl_to()` (C API) gains an `args` argument, between `to` and `x_arg`: `NULL` or a fully named list of extra arguments, such as `coerce_function`, forwarded to `to()`. Pass `R_NilValue` for none, which behaves as before. Update existing callers to pass it. A bare function with `coerce_function = TRUE` raises an `<stbl-error-coerce-character>` error, because C can't determine its name; pass a quosure wrapping the function instead (#447).
 
 ## New features
 

@@ -16,6 +16,12 @@
  * outside those levels raise the R-level to() error.  Pass a zero-length or levelless
  * factor() to infer levels from the data.
  *
+ * A function `x` can't be converted to its name with `coerce_function = TRUE`,
+ * because C has no call-site symbol to deparse. That combination raises an
+ * `<stbl-error-coerce-character>` error. To convert a function to its name,
+ * pass a quosure wrapping the function, with the function's name (or
+ * `pkg::name`) as its expression, as `x`; quosures go through the R-level to().
+ *
  * NULL x is returned unchanged for all target types.
  *
  * `args` is NULL or a fully named list of extra arguments forwarded to the
@@ -37,7 +43,7 @@
  * to() uses its defaults. Each element of `args` (NULL or a fully named list)
  * is bound and forwarded the same way.
  */
-static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
+static SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
   SEXP stbl_ns = R_FindNamespace(Rf_mkString("stbl"));
   SEXP env = PROTECT(R_NewEnv(stbl_ns, 0, 0));
   Rf_defineVar(Rf_install("x"), x, env);
@@ -84,7 +90,7 @@ static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP 
       UNPROTECT(1);
     }
   }
-  SEXP fcall = PROTECT(Rf_lcons(Rf_install("to"), Rf_cons(Rf_install("x"), fargs)));
+  SEXP fcall = PROTECT(Rf_lcons(Rf_install(fn), Rf_cons(Rf_install("x"), fargs)));
   SEXP result = Rf_eval(fcall, env);
   UNPROTECT(3);
   return result;
@@ -94,6 +100,29 @@ static int has_name(SEXP names, const char* name) {
   R_xlen_t n = XLENGTH(names);
   for (R_xlen_t i = 0; i < n; i++) {
     if (strcmp(CHAR(STRING_ELT(names, i)), name) == 0) return 1;
+  }
+  return 0;
+}
+
+static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
+  return eval_r_fn("to", x, to, x_arg, to_arg, call, args);
+}
+
+/*
+ * A bare function reaches the R-level to() as the symbol `x`, so
+ * coerce_function = TRUE would convert it to "x" instead of its name.  The
+ * name is only available to R through a quosure wrapping the function, so
+ * reject that combination with a classed error.
+ */
+static int needs_fn_name(SEXP x, SEXP to, SEXP args) {
+  int x_type = TYPEOF(x);
+  if (x_type != CLOSXP && x_type != BUILTINSXP && x_type != SPECIALSXP) return 0;
+  if (TYPEOF(to) != STRSXP || Rf_isObject(to)) return 0;
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
+    if (strcmp(CHAR(STRING_ELT(names, i)), "coerce_function") != 0) continue;
+    SEXP v = VECTOR_ELT(args, i);
+    return TYPEOF(v) == LGLSXP && XLENGTH(v) == 1 && LOGICAL(v)[0] == TRUE;
   }
   return 0;
 }
@@ -123,6 +152,10 @@ SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
    * `levels`, `ordered`, or `to_na`), so they are declined when `args` are
    * supplied.  The character fast path never reads them; they only reach the
    * failure path. */
+  if (has_args && needs_fn_name(x, to, args)) {
+    return eval_r_fn(".stop_c_fn_name", x, to, x_arg, to_arg, call, args);
+  }
+
   if (has_args && !(to_type == STRSXP && !Rf_isObject(to) &&
                     Rf_getAttrib(to, R_DimSymbol) == R_NilValue)) {
     return eval_r_to(x, to, x_arg, to_arg, call, args);

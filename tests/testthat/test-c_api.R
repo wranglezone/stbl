@@ -1532,13 +1532,36 @@ test_that(".stbl_to() treats NULL and empty args like no args (#447)", {
   expect_identical(.stbl_to(1L, TRUE, args = list()), TRUE)
 })
 
-test_that(".stbl_to() forwards coerce_function to a character target (#447)", {
-  expect_type(
-    .stbl_to(function(x) x, "", args = list(coerce_function = TRUE)),
-    "character"
+test_that(".stbl_to() converts a quosured function to its name (#447)", {
+  fn <- mean
+  expect_identical(
+    .stbl_to(
+      rlang::quo(fn),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    "fn"
   )
-  .stbl_to(function(x) x, "", args = list(coerce_function = FALSE)) |>
-    expect_error(class = "stbl-error-bad_function")
+  expect_identical(
+    .stbl_to(
+      rlang::quo(base::mean),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    "base::mean"
+  )
+})
+
+test_that(".stbl_to() rejects a bare function with coerce_function = TRUE (#447)", {
+  .stbl_to(mean, "", args = list(coerce_function = TRUE)) |>
+    expect_pkg_error_snapshot("stbl", "coerce", "character")
+  .stbl_to(sum, "", args = list(coerce_function = TRUE)) |>
+    expect_pkg_error_classes("stbl", "coerce", "character")
+})
+
+test_that(".stbl_to() rejects a bare function with coerce_function = FALSE (#447)", {
+  .stbl_to(mean, "", args = list(coerce_function = FALSE)) |>
+    expect_pkg_error_classes("stbl", "bad_function")
 })
 
 test_that(".stbl_to() uses the character fast path with args (#447)", {
