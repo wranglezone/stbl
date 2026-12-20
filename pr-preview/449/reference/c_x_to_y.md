@@ -91,7 +91,7 @@ Call the C routine to convert a vector to another type
 
 .lst_to_fct(x)
 
-.stbl_to(x, to, x_arg = NULL, to_arg = NULL, call = NULL)
+.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 
 .check_min_dbl(x, min_val)
 
@@ -127,6 +127,11 @@ Call the C routine to convert a vector to another type
 - ordered:
 
   (`logical(1)`) Should the result be an ordered factor?
+
+- args:
+
+  (`list` or `NULL`) Extra named arguments forwarded to
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md).
 
 - x_arg:
 

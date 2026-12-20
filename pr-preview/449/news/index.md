@@ -14,12 +14,14 @@
   character vector), wrap it in
   [`unname()`](https://rdrr.io/r/base/unname.html)
   ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+
 - `specify_<vector>()` (and their scalar variants and synonyms),
   [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md),
   and
   [`specify_each()`](https://stbl.wrangle.zone/dev/reference/specify_each.md)
   (other than the `spec` argument) now require named arguments
   ([\#402](https://github.com/wranglezone/stbl/issues/402)).
+
 - [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md),
   [`to_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/to_chr_scalar.md),
   [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
@@ -32,6 +34,14 @@
   character target) gain a `coerce_function` argument, defaulting to
   `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior
   ([\#393](https://github.com/wranglezone/stbl/issues/393)).
+
+- `stbl_to()` (C API) gains an `args` argument, between `to` and
+  `x_arg`: `NULL` or a fully named list of extra arguments, such as
+  `coerce_function`, forwarded to
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md). Pass
+  `R_NilValue` for none, which behaves as before. Update existing
+  callers to pass it
+  ([\#447](https://github.com/wranglezone/stbl/issues/447)).
 
 ### New features
 
