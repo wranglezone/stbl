@@ -139,7 +139,7 @@
 
 .lst_to_fct(x)
 
-.stbl_to(x, to, x_arg = NULL, to_arg = NULL, call = NULL)
+.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 
 .check_min_dbl(x, min_val)
 
@@ -163,6 +163,8 @@ types: they restrict \code{x} to a fixed set of permitted values.}
 \item{to}{The target object for the conversion.}
 
 \item{ordered}{(\code{logical(1)}) Should the result be an ordered factor?}
+
+\item{args}{(\code{list} or \code{NULL}) Extra named arguments forwarded to \code{\link[=to]{to()}}.}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it

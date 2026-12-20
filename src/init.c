@@ -98,7 +98,7 @@ SEXP stbl_check_range_dbl(SEXP x, SEXP bound, SEXP direction, SEXP exclusive);
 SEXP stbl_reconcile(SEXP values);
 
 /* to */
-SEXP stbl_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
+SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
 
 static const R_CallMethodDef callMethods[] = {
   /* chr -> fn */
@@ -172,7 +172,7 @@ static const R_CallMethodDef callMethods[] = {
   /* reconcile */
   {"stbl_reconcile",      (DL_FUNC) &stbl_reconcile,      1},
   /* to */
-  {"stbl_to",              (DL_FUNC) &stbl_to,              5},
+  {"stbl_to",              (DL_FUNC) &stbl_to,              6},
   {NULL, NULL, 0}
 };
 

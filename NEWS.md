@@ -6,6 +6,8 @@
 * `specify_<vector>()` (and their scalar variants and synonyms), `specify_names()`, and `specify_each()` (other than the `spec` argument) now require named arguments (#402).
 * `to_chr()`, `to_chr_scalar()`, `stabilize_chr()`, `stabilize_chr_scalar()`, `specify_chr()`, and `specify_chr_scalar()` (and their synonyms, and so `to()` with a character target) gain a `coerce_function` argument, defaulting to `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior (#393).
 
+* `stbl_to()` (C API) gains an `args` argument, between `to` and `x_arg`: `NULL` or a fully named list of extra arguments, such as `coerce_function`, forwarded to `to()`. Pass `R_NilValue` for none, which behaves as before. Update existing callers to pass it (#447).
+
 ## New features
 
 * New `are_date_ish()`, `are_dttm_ish()` (and its synonym `are_datetime_ish()`), `are_time_ish()`, and `are_dur_ish()` (and its synonym `are_duration_ish()`), and the corresponding `is_*_ish()` functions, check whether each element of an object can be converted to a date, date-time, time-of-day, or duration (#439). The C API gains `stbl_chr_are_dateish()`, `stbl_chr_are_dttmish()`, `stbl_chr_are_timeish()`, and `stbl_chr_are_durish()` for checking character vectors in C.

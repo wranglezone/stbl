@@ -1526,6 +1526,83 @@ test_that(".stbl_to() doesn't derive a to_arg when it is NULL (#371, #377)", {
     expect_pkg_error_snapshot("stbl", "incompatible_values", "logical")
 })
 
+test_that(".stbl_to() treats NULL and empty args like no args (#447)", {
+  expect_identical(.stbl_to("a", "", args = NULL), "a")
+  expect_identical(.stbl_to("a", "", args = list()), "a")
+  expect_identical(.stbl_to(1L, TRUE, args = list()), TRUE)
+})
+
+test_that(".stbl_to() forwards coerce_function to a character target (#447)", {
+  expect_type(
+    .stbl_to(function(x) x, "", args = list(coerce_function = TRUE)),
+    "character"
+  )
+  .stbl_to(function(x) x, "", args = list(coerce_function = FALSE)) |>
+    expect_error(class = "stbl-error-bad_function")
+})
+
+test_that(".stbl_to() uses the character fast path with args (#447)", {
+  expect_identical(.stbl_to(1L, "", args = list(coerce_function = TRUE)), "1")
+})
+
+test_that(".stbl_to() forwards args to a factor target (#447)", {
+  expect_identical(
+    .stbl_to("a", factor(), args = list(levels = c("a", "b"))),
+    factor("a", levels = c("a", "b"))
+  )
+  expect_identical(
+    .stbl_to("a", factor(), args = list(ordered = TRUE)),
+    factor("a", ordered = TRUE)
+  )
+})
+
+test_that(".stbl_to() forwards args to numeric and logical targets (#447)", {
+  expect_identical(.stbl_to(1L, TRUE, args = list(allow_null = FALSE)), TRUE)
+  expect_identical(
+    .stbl_to("1", 1L, args = list(coerce_character = TRUE)),
+    1L
+  )
+})
+
+test_that(".stbl_to() respects allow_null in args (#447)", {
+  expect_null(.stbl_to(NULL, "", args = list(allow_null = TRUE)))
+  expect_error(
+    .stbl_to(NULL, "", args = list(allow_null = FALSE)),
+    class = "stbl-error-bad_null"
+  )
+  expect_error(
+    .stbl_to(NULL, 1L, args = list(allow_null = FALSE)),
+    class = "stbl-error-bad_null"
+  )
+})
+
+test_that(".stbl_to() treats language-valued args as data (#447)", {
+  expect_identical(
+    .stbl_to("a", factor(), args = list(levels = c("a", "b"), to_na = "z")) |>
+      levels(),
+    c("a", "b")
+  )
+})
+
+test_that(".stbl_to() validates args eagerly (#447)", {
+  expect_error(.stbl_to("a", "", args = 1), "NULL or a list")
+  expect_error(.stbl_to("a", "", args = list(TRUE)), "fully named")
+  expect_error(.stbl_to("a", "", args = list(a = 1, 2)), "fully named")
+  expect_error(
+    .stbl_to(
+      "a",
+      "",
+      args = list(coerce_function = TRUE, coerce_function = FALSE)
+    ),
+    "unique"
+  )
+  expect_error(.stbl_to("a", "", args = list(x_arg = "a")), "can't include")
+  expect_error(.stbl_to("a", "", args = list(nope = 1)), "unknown argument")
+  expect_error(.stbl_to("a", factor(), args = list(nope = 1)), "unknown")
+  expect_error(.stbl_to("a", TRUE, args = list(nope = 1)), "unknown")
+  expect_error(.stbl_to(1, 1L, args = list(nope = 1)), "unknown")
+})
+
 # reconcile --------------------------------------------------------------------
 
 test_that(".reconcile() returns the narrowest value and no mismatch (#414)", {

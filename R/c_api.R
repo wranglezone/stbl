@@ -18,6 +18,7 @@
 
 #' Call the C routine to convert a vector to another type
 #'
+#' @param args (`list` or `NULL`) Extra named arguments forwarded to [to()].
 #' @inheritParams .shared-params
 #'
 #' @returns `.x_to_y()`: A list with two elements: `result`, the converted
@@ -262,8 +263,15 @@
 # stbl_to ----
 
 #' @rdname c_x_to_y
-.stbl_to <- function(x, to, x_arg = NULL, to_arg = NULL, call = NULL) {
-  .Call(stbl_to, x, to, x_arg, to_arg, call)
+.stbl_to <- function(
+  x,
+  to,
+  args = NULL,
+  x_arg = NULL,
+  to_arg = NULL,
+  call = NULL
+) {
+  .Call(stbl_to, x, to, args, x_arg, to_arg, call)
 }
 
 # reconcile ----
