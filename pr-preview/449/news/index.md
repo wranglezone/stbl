@@ -40,7 +40,9 @@
   `coerce_function`, forwarded to
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md). Pass
   `R_NilValue` for none, which behaves as before. Update existing
-  callers to pass it
+  callers to pass it. A bare function with `coerce_function = TRUE`
+  raises an `<stbl-error-coerce-character>` error, because C can’t
+  determine its name; pass a quosure wrapping the function instead
   ([\#447](https://github.com/wranglezone/stbl/issues/447)).
 
 ### New features
