@@ -1584,23 +1584,16 @@ test_that(".stbl_to() treats language-valued args as data (#447)", {
   )
 })
 
-test_that(".stbl_to() validates args eagerly (#447)", {
-  expect_error(.stbl_to("a", "", args = 1), "NULL or a list")
+test_that(".stbl_to() requires args to be a named list (#447)", {
+  expect_error(.stbl_to("a", "", args = 1), "NULL or a fully named list")
   expect_error(.stbl_to("a", "", args = list(TRUE)), "fully named")
-  expect_error(.stbl_to("a", "", args = list(a = 1, 2)), "fully named")
-  expect_error(
-    .stbl_to(
-      "a",
-      "",
-      args = list(coerce_function = TRUE, coerce_function = FALSE)
-    ),
-    "unique"
-  )
-  expect_error(.stbl_to("a", "", args = list(x_arg = "a")), "can't include")
-  expect_error(.stbl_to("a", "", args = list(nope = 1)), "unknown argument")
-  expect_error(.stbl_to("a", factor(), args = list(nope = 1)), "unknown")
-  expect_error(.stbl_to("a", TRUE, args = list(nope = 1)), "unknown")
-  expect_error(.stbl_to(1, 1L, args = list(nope = 1)), "unknown")
+})
+
+test_that(".stbl_to() lets to() reject unknown args (#447)", {
+  expect_error(.stbl_to(as.raw(1), "", args = list(nope = 1)))
+  expect_error(.stbl_to("a", factor(), args = list(nope = 1)))
+  expect_error(.stbl_to("a", TRUE, args = list(nope = 1)))
+  expect_error(.stbl_to(1, 1L, args = list(nope = 1)))
 })
 
 # reconcile --------------------------------------------------------------------

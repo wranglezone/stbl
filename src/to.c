@@ -19,8 +19,8 @@
  * NULL x is returned unchanged for all target types.
  *
  * `args` is NULL or a fully named list of extra arguments forwarded to the
- * R-level to() (for example list(coerce_function = TRUE)).  Its names are
- * validated eagerly.  The C fast paths are used only when they don't depend on
+ * R-level to() (for example list(coerce_function = TRUE)). The R-level to() validates its
+ * names. The C fast paths are used only when they don't depend on
  * `args`; otherwise the R-level to() handles the conversion.
  *
  * `x_arg` and `to_arg` (strings) and `call` (a call or environment) give error
@@ -34,7 +34,7 @@
  * to(x, .to, x_arg = x_arg, to_arg = to_arg, call = call, <args>...).
  * Values are bound in an environment (not spliced into the call) so that
  * language-valued inputs are treated as data.  NULL x_arg/call are omitted so
- * to() uses its defaults.  Each element of `args` (NULL or a fully named list)
+ * to() uses its defaults. Each element of `args` (NULL or a fully named list)
  * is bound and forwarded the same way.
  */
 static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
@@ -98,79 +98,16 @@ static int has_name(SEXP names, const char* name) {
   return 0;
 }
 
-/*
- * Names that `args` may not use: they are supplied by stbl_to()'s own
- * arguments.
- */
-static const char* const reserved_args[] = {
-  "x", ".to", "x_arg", "to_arg", "call", "x_class", NULL
-};
-
-/* Names the R-level to() methods for the common targets accept via `...`. */
-static const char* const lgl_args[] = {"allow_null", NULL};
-static const char* const num_args[] = {"allow_null", "coerce_character", "coerce_factor", NULL};
-static const char* const chr_args[] = {"allow_null", "coerce_function", NULL};
-static const char* const fct_args[] = {"allow_null", "levels", "ordered", "to_na", NULL};
-
-static const char* const* known_args(SEXP to) {
-  if (Rf_getAttrib(to, R_DimSymbol) != R_NilValue) return NULL;
-  if (Rf_inherits(to, "factor")) return fct_args;
-  if (Rf_isObject(to)) return NULL;
-  switch (TYPEOF(to)) {
-    case LGLSXP:  return lgl_args;
-    case INTSXP:
-    case REALSXP: return num_args;
-    case STRSXP:  return chr_args;
-  }
-  return NULL;
-}
-
-static int in_list(const char* const* list, const char* name) {
-  for (; *list != NULL; list++) {
-    if (strcmp(*list, name) == 0) return 1;
-  }
-  return 0;
-}
-
-/*
- * Eagerly check `args` so mistakes don't depend on the data: it must be NULL
- * or a fully named list with unique names that aren't reserved, and, for the
- * common atomic and factor targets, names that the target accepts.
- */
-static void check_args(SEXP args, SEXP to) {
-  if (Rf_isNull(args)) return;
-  if (TYPEOF(args) != VECSXP) Rf_error("`args` must be NULL or a list.");
-  R_xlen_t n = XLENGTH(args);
-  if (n == 0) return;
-  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
-  if (Rf_isNull(names)) Rf_error("`args` must be fully named.");
-  for (R_xlen_t i = 0; i < n; i++) {
-    SEXP nm = STRING_ELT(names, i);
-    if (nm == NA_STRING || CHAR(nm)[0] == '\0') Rf_error("`args` must be fully named.");
-  }
-  const char* const* known = known_args(to);
-  for (R_xlen_t i = 0; i < n; i++) {
-    const char* name = CHAR(STRING_ELT(names, i));
-    for (R_xlen_t j = 0; j < i; j++) {
-      if (strcmp(CHAR(STRING_ELT(names, j)), name) == 0) {
-        Rf_error("`args` must have unique names; `%s` is duplicated.", name);
-      }
-    }
-    if (in_list(reserved_args, name)) {
-      Rf_error("`args` can't include `%s`.", name);
-    }
-    if (known != NULL && !in_list(known, name)) {
-      Rf_error("`args` includes an unknown argument, `%s`.", name);
-    }
-  }
-}
-
 SEXP to_fail(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
   return eval_r_to(x, to, x_arg, to_arg, call, args);
 }
 
 SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
-  check_args(args, to);
+  /* Only guard what the C code reads; to() validates the argument names. */
+  if (!Rf_isNull(args) && (TYPEOF(args) != VECSXP ||
+      (XLENGTH(args) > 0 && Rf_isNull(Rf_getAttrib(args, R_NamesSymbol))))) {
+    Rf_error("`args` must be NULL or a fully named list.");
+  }
   int has_args = !Rf_isNull(args) && XLENGTH(args) > 0;
   if (!has_args) args = R_NilValue;
 
