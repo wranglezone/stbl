@@ -1619,6 +1619,72 @@ test_that(".stbl_to() lets to() reject unknown args (#447)", {
   expect_error(.stbl_to(1, 1L, args = list(nope = 1)))
 })
 
+test_that(".stbl_to() protects its evaluation bindings (#447)", {
+  expect_error(.stbl_to("a", list(), args = list(to = function(...) "wrong")))
+  for (name in c("x", ".to", "x_arg", "to_arg", "call", "x_class")) {
+    expect_error(.stbl_to("a", "", args = setNames(list(1), name)), name)
+  }
+})
+
+test_that(".stbl_to() forwards custom options without binding collisions (#447)", {
+  methods <- get(".__S3MethodsTable__.", envir = asNamespace("stbl"))
+  registerS3method(
+    "to",
+    "stbl_review_target",
+    function(x, .to, ..., to) list(x = x, to = to, dots = list(...)),
+    envir = asNamespace("stbl")
+  )
+  withr::defer(rm("to.stbl_review_target", envir = methods))
+  fn <- function(...) "wrong"
+  result <- .stbl_to(
+    "a",
+    structure(list(), class = "stbl_review_target"),
+    args = list(to = fn, ..stbl_arg_0 = quote(a + b))
+  )
+  expect_identical(result$x, "a")
+  expect_identical(result$to, fn)
+  expect_identical(result$dots$..stbl_arg_0, quote(a + b))
+})
+
+test_that(".stbl_to() requires complete and unique argument names (#447)", {
+  for (args in list(
+    list(allow_null = TRUE, FALSE),
+    setNames(list(TRUE), NA_character_),
+    structure(list(TRUE, FALSE), names = c("allow_null", "allow_null"))
+  )) {
+    expect_error(.stbl_to("a", "", args = args))
+    expect_error(.stbl_to(NULL, 1L, args = args))
+    expect_error(.stbl_to("a", list(), args = args))
+  }
+})
+
+test_that(".stbl_to() validates options before fast or NULL returns (#447)", {
+  for (x in list("a", 1L, NULL)) {
+    expect_error(.stbl_to(x, "", args = list(nope = 1)))
+  }
+  for (target in list(TRUE, 1L, 1, factor(), list())) {
+    expect_error(.stbl_to(NULL, target, args = list(nope = 1)))
+  }
+  expect_identical(.stbl_to("a", "", args = list(coerce_function = TRUE)), "a")
+  expect_null(.stbl_to(NULL, 1L, args = list(coerce_character = TRUE)))
+})
+
+test_that(".stbl_to() rejects numeric truthy function coercion (#447)", {
+  for (flag in list(1L, 1, -1, 1 + 0i)) {
+    expect_pkg_error_classes(
+      .stbl_to(mean, "", args = list(coerce_function = flag)),
+      "stbl",
+      "coerce",
+      "character"
+    )
+  }
+  expect_pkg_error_classes(
+    .stbl_to(mean, "", args = list(coerce_function = 0L)),
+    "stbl",
+    "bad_function"
+  )
+})
+
 # reconcile --------------------------------------------------------------------
 
 test_that(".reconcile() returns the narrowest value and no mismatch (#414)", {

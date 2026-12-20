@@ -1,4 +1,5 @@
 #include <string.h>
+#include <stdio.h>
 #include "to.h"
 
 /*
@@ -22,12 +23,12 @@
  * pass a quosure wrapping the function, with the function's name (or
  * `pkg::name`) as its expression, as `x`; quosures go through the R-level to().
  *
- * NULL x is returned unchanged for all target types.
+ * NULL x is returned unchanged when no extra arguments are supplied.
  *
  * `args` is NULL or a fully named list of extra arguments forwarded to the
- * R-level to() (for example list(coerce_function = TRUE)). The R-level to() validates its
- * names. The C fast paths are used only when they don't depend on
- * `args`; otherwise the R-level to() handles the conversion.
+ * R-level to() (for example list(coerce_function = TRUE)). Names must be unique
+ * and cannot replace the arguments supplied by stbl_to(). The C fast paths are
+ * used only when they don't depend on `args`; otherwise R handles conversion.
  *
  * `x_arg` and `to_arg` (strings) and `call` (a call or environment) give error
  * context; pass R_NilValue for any of them to use to()'s defaults.  On
@@ -81,27 +82,57 @@ static SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, 
     SEXP arg_names = Rf_getAttrib(args, R_NamesSymbol);
     R_xlen_t n_args = XLENGTH(args);
     for (R_xlen_t i = 0; i < n_args; i++) {
-      SEXP sym = Rf_installChar(STRING_ELT(arg_names, i));
+      char binding[64];
+      snprintf(binding, sizeof(binding), "..stbl_arg_%lld", (long long) i);
+      SEXP sym = Rf_install(binding);
       Rf_defineVar(sym, VECTOR_ELT(args, i), env);
       SEXP cell = PROTECT(Rf_cons(sym, R_NilValue));
-      SET_TAG(cell, sym);
+      SET_TAG(cell, Rf_installChar(STRING_ELT(arg_names, i)));
       SETCDR(last, cell);
       last = cell;
       UNPROTECT(1);
     }
   }
-  SEXP fcall = PROTECT(Rf_lcons(Rf_install(fn), Rf_cons(Rf_install("x"), fargs)));
+  SEXP callee = Rf_findFun(Rf_install(fn), stbl_ns);
+  SEXP actuals = PROTECT(Rf_cons(Rf_install("x"), fargs));
+  SEXP fcall = PROTECT(Rf_lcons(callee, actuals));
   SEXP result = Rf_eval(fcall, env);
-  UNPROTECT(3);
+  UNPROTECT(4);
   return result;
 }
 
-static int has_name(SEXP names, const char* name) {
-  R_xlen_t n = XLENGTH(names);
+static void check_args(SEXP args) {
+  if (Rf_isNull(args)) return;
+  if (TYPEOF(args) != VECSXP) Rf_error("`args` must be NULL or a fully named list.");
+  R_xlen_t n = XLENGTH(args);
+  if (n == 0) return;
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  if (Rf_isNull(names)) Rf_error("`args` must be NULL or a fully named list.");
   for (R_xlen_t i = 0; i < n; i++) {
-    if (strcmp(CHAR(STRING_ELT(names, i)), name) == 0) return 1;
+    SEXP name = STRING_ELT(names, i);
+    if (name == NA_STRING || CHAR(name)[0] == '\0') {
+      Rf_error("`args` must be NULL or a fully named list.");
+    }
+    const char* s = CHAR(name);
+    if (!strcmp(s, "x") || !strcmp(s, ".to") || !strcmp(s, "x_arg") ||
+        !strcmp(s, "to_arg") || !strcmp(s, "call") || !strcmp(s, "x_class")) {
+      Rf_error("`args` can't include `%s`.", s);
+    }
+    for (R_xlen_t j = 0; j < i; j++) {
+      if (!strcmp(s, CHAR(STRING_ELT(names, j)))) {
+        Rf_error("`args` must have unique names; `%s` is duplicated.", s);
+      }
+    }
   }
-  return 0;
+}
+
+static int character_args_known(SEXP args) {
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
+    const char* name = CHAR(STRING_ELT(names, i));
+    if (strcmp(name, "allow_null") && strcmp(name, "coerce_function")) return 0;
+  }
+  return 1;
 }
 
 static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
@@ -122,7 +153,9 @@ static int needs_fn_name(SEXP x, SEXP to, SEXP args) {
   for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
     if (strcmp(CHAR(STRING_ELT(names, i)), "coerce_function") != 0) continue;
     SEXP v = VECTOR_ELT(args, i);
-    return TYPEOF(v) == LGLSXP && XLENGTH(v) == 1 && LOGICAL(v)[0] == TRUE;
+    int type = TYPEOF(v);
+    return (type == LGLSXP || type == INTSXP || type == REALSXP || type == CPLXSXP) &&
+      XLENGTH(v) == 1 && Rf_asLogical(v) == TRUE;
   }
   return 0;
 }
@@ -132,11 +165,7 @@ SEXP to_fail(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
 }
 
 SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
-  /* Only guard what the C code reads; to() validates the argument names. */
-  if (!Rf_isNull(args) && (TYPEOF(args) != VECSXP ||
-      (XLENGTH(args) > 0 && Rf_isNull(Rf_getAttrib(args, R_NamesSymbol))))) {
-    Rf_error("`args` must be NULL or a fully named list.");
-  }
+  check_args(args);
   int has_args = !Rf_isNull(args) && XLENGTH(args) > 0;
   if (!has_args) args = R_NilValue;
 
@@ -144,21 +173,29 @@ SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
   int to_type = TYPEOF(to);
 
   /* NULL input passes through unchanged */
-  if (x_type == NILSXP && !(has_args && has_name(Rf_getAttrib(args, R_NamesSymbol), "allow_null"))) {
+  if (x_type == NILSXP && !has_args) {
     return x;
+  }
+
+  if (has_args && x_type == NILSXP) {
+    return eval_r_to(x, to, x_arg, to_arg, call, args);
   }
 
   /* Fast paths other than character ones can depend on any of `args` (such as
    * `levels`, `ordered`, or `to_na`), so they are declined when `args` are
    * supplied.  The character fast path never reads them; they only reach the
    * failure path. */
-  if (has_args && needs_fn_name(x, to, args)) {
-    return eval_r_fn(".stop_c_fn_name", x, to, x_arg, to_arg, call, args);
-  }
-
   if (has_args && !(to_type == STRSXP && !Rf_isObject(to) &&
                     Rf_getAttrib(to, R_DimSymbol) == R_NilValue)) {
     return eval_r_to(x, to, x_arg, to_arg, call, args);
+  }
+
+  if (has_args && !character_args_known(args)) {
+    return eval_r_to(x, to, x_arg, to_arg, call, args);
+  }
+
+  if (has_args && needs_fn_name(x, to, args)) {
+    return eval_r_fn(".stop_c_fn_name", x, to, x_arg, to_arg, call, args);
   }
 
   if (to_type == INTSXP && Rf_inherits(to, "factor")) return to_factor(x, to, x_arg, to_arg, call, args);
