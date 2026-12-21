@@ -164,13 +164,36 @@ test_that("to_chr() converts functions inside lists when allowed (#451)", {
     c(named = "mean")
   )
   expect_identical(
+    to_chr(list(base::mean), coerce_function = TRUE),
+    "base::mean"
+  )
+  expect_identical(
     to_chr(list(rlang::quo(mean)), coerce_function = TRUE),
     "base::mean"
   )
   expect_identical(to_chr(list(list(mean)), coerce_function = TRUE), "mean")
 
+  given <- list(my_fn)
+  expect_identical(to_chr(given, coerce_function = TRUE), "my_fn")
+  given <- list(list(my_fn))
+  expect_identical(to_chr(given, coerce_function = TRUE), "my_fn")
+  expect_identical(
+    stbl:::.to_chr_impl.list(list(mean), coerce_function = TRUE, x_quo = NULL),
+    "mean"
+  )
+
   expect_pkg_error_snapshot(
     to_chr(list(function(x) x), coerce_function = TRUE),
+    "stbl",
+    "coerce",
+    "character"
+  )
+  expect_pkg_error_classes(
+    stbl:::.to_chr_impl.list(
+      list(function(x) x + 100),
+      coerce_function = TRUE,
+      x_quo = NULL
+    ),
     "stbl",
     "coerce",
     "character"
