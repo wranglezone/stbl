@@ -127,8 +127,8 @@ extern SEXP (*stbl_reconcile)(SEXP);
  * the R-level to() (for example, list(coerce_function = TRUE)). Pass R_NilValue
  * (or an empty list) for none. The R-level to() validates the names. The C fast
  * paths are used only when they don't depend on `args`: with non-empty `args`
- * only character targets use a fast path, and everything else, including a NULL
- * `x`, is handled by to().
+ * only character targets use a fast path (and only for `allow_null` and
+ * `coerce_function`), and everything else is handled by to().
  *
  * A bare function `x` can't be converted to its name with
  * `coerce_function = TRUE` because C has no call-site symbol to deparse; that

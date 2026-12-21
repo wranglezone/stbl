@@ -255,4 +255,11 @@ static inline void set_factor_attribs (SEXP codes, SEXP lev, int is_ordered) {
  */
 SEXP signal_classed_error(const char* cls0);
 
+/*
+ * Evaluate the R function `fn` from the stbl namespace as
+ * fn(x, .to, x_arg, to_arg, call, <args>...) (defined in utils.c).
+ * See that file for full documentation.
+ */
+SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args);
+
 #endif /* STBL_H */

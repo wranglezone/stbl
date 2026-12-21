@@ -1,6 +1,86 @@
 #include <string.h>
-#include <stdio.h>
 #include "to.h"
+
+/*
+ * Evaluate the R-level to(x, .to, x_arg = x_arg, to_arg = to_arg,
+ * call = call, <args>...). See eval_r_fn() in utils.c.
+ */
+static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
+  return eval_r_fn("to", x, to, x_arg, to_arg, call, args);
+}
+
+SEXP to_fail(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
+  return eval_r_to(x, to, x_arg, to_arg, call, R_NilValue);
+}
+
+/*
+ * The only validation done in C: `args` must be iterable by name, and can't
+ * use a name that stbl_to() supplies itself (x_arg, call, and x_class aren't
+ * always in the call, so R couldn't tell them apart from a caller's own).
+ * Unknown or duplicated names are left to the R-level to().
+ */
+static void check_args(SEXP args) {
+  if (Rf_isNull(args)) return;
+  if (TYPEOF(args) != VECSXP) Rf_error("`args` must be NULL or a fully named list.");
+  R_xlen_t n = XLENGTH(args);
+  if (n == 0) return;
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  if (Rf_isNull(names)) Rf_error("`args` must be NULL or a fully named list.");
+  for (R_xlen_t i = 0; i < n; i++) {
+    SEXP name = STRING_ELT(names, i);
+    if (name == NA_STRING || CHAR(name)[0] == '\0') {
+      Rf_error("`args` must be NULL or a fully named list.");
+    }
+    const char* s = CHAR(name);
+    if (!strcmp(s, "x") || !strcmp(s, ".to") || !strcmp(s, "x_arg") ||
+        !strcmp(s, "to_arg") || !strcmp(s, "call") || !strcmp(s, "x_class")) {
+      Rf_error("`args` can't include `%s`.", s);
+    }
+  }
+}
+
+/*
+ * Plain atomic targets (no class and no dim) are the only ones with C fast
+ * paths. Matrices/arrays are not marked as R objects but still need the
+ * R-level path to preserve dimensions.
+ */
+static int is_plain_target(SEXP to) {
+  return !Rf_isObject(to) && Rf_getAttrib(to, R_DimSymbol) == R_NilValue;
+}
+
+/*
+ * stbl_to() with a non-empty `args`.
+ *
+ * Options can change the result for every target except plain character, so
+ * all of those go to the R-level to(), which also validates the option names.
+ * For a plain character target the only options to() accepts that matter here
+ * are `allow_null` (relevant only for a NULL `x`) and `coerce_function`
+ * (relevant only for a function `x`). With just those options, atomic inputs
+ * (and list) inputs are converted in C, and `args` doesn't need to go any
+ * further: the R-level list method ignores both options, so a failed list
+ * conversion re-runs to() without them and raises the same error. A NULL `x`
+ * passes through when `allow_null` is TRUE (or absent). A bare function with
+ * `coerce_function = TRUE` is rejected because C can't supply the function's
+ * name. Everything else goes to R.
+ */
+static SEXP to_with_args(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
+  if (TYPEOF(to) != STRSXP || !is_plain_target(to) || !chr_args_fast_ok(args)) {
+    return eval_r_to(x, to, x_arg, to_arg, call, args);
+  }
+  if (needs_fn_name(x, args)) return stop_fn_name(x, to, x_arg, to_arg, call);
+  switch (TYPEOF(x)) {
+    case NILSXP:
+      if (chr_null_allowed(args)) return x;
+      break;
+    case STRSXP:
+    case INTSXP:
+    case REALSXP:
+    case LGLSXP:
+    case VECSXP:
+      return to_character(x, to, x_arg, to_arg, call);
+  }
+  return eval_r_to(x, to, x_arg, to_arg, call, args);
+}
 
 /*
  * stbl_to: convert x to the type of to.
@@ -26,192 +106,40 @@
  * NULL x is returned unchanged when no extra arguments are supplied.
  *
  * `args` is NULL or a fully named list of extra arguments forwarded to the
- * R-level to() (for example list(coerce_function = TRUE)). Names must be unique
- * and cannot replace the arguments supplied by stbl_to(). The C fast paths are
- * used only when they don't depend on `args`; otherwise R handles conversion.
+ * R-level to() (for example list(coerce_function = TRUE)). Empty `args` is
+ * the same as NULL. With non-empty `args`, only plain character targets
+ * have a C fast path (see to_with_args()); everything else is handled by the
+ * R-level to(), which validates the names.
  *
  * `x_arg` and `to_arg` (strings) and `call` (a call or environment) give error
  * context; pass R_NilValue for any of them to use to()'s defaults. On
  * conversion failure of the C fast paths the R-level to() is re-run on the
- * original `x`, so errors have the same classes, message, and fields as the R 
+ * original `x`, so errors have the same classes, message, and fields as the R
  * path.
  */
-/*
- * Evaluate the R-level
- * to(x, .to, x_arg = x_arg, to_arg = to_arg, call = call, <args>...).
- * Values are bound in an environment (not spliced into the call) so that
- * language-valued inputs are treated as data. NULL x_arg/call are omitted so
- * to() uses its defaults. Each element of `args` (NULL or a fully named list)
- * is bound and forwarded the same way.
- */
-static SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
-  SEXP stbl_ns = R_FindNamespace(Rf_mkString("stbl"));
-  SEXP env = PROTECT(R_NewEnv(stbl_ns, 0, 0));
-  Rf_defineVar(Rf_install("x"), x, env);
-  Rf_defineVar(Rf_install(".to"), to, env);
-
-  SEXP fargs = PROTECT(Rf_cons(Rf_install(".to"), R_NilValue));
-  SEXP last = fargs;
-  if (!Rf_isNull(x_arg)) {
-    Rf_defineVar(Rf_install("x_arg"), x_arg, env);
-    SEXP cell = PROTECT(Rf_cons(Rf_install("x_arg"), R_NilValue));
-    SET_TAG(cell, Rf_install("x_arg"));
-    SETCDR(last, cell);
-    last = cell;
-    UNPROTECT(1);
-  }
-  /* Always bound, even when NULL, so to() doesn't derive a to_arg from the
-   * internal `.to` symbol. */
-  Rf_defineVar(Rf_install("to_arg"), to_arg, env);
-  {
-    SEXP cell = PROTECT(Rf_cons(Rf_install("to_arg"), R_NilValue));
-    SET_TAG(cell, Rf_install("to_arg"));
-    SETCDR(last, cell);
-    last = cell;
-    UNPROTECT(1);
-  }
-  if (!Rf_isNull(call)) {
-    Rf_defineVar(Rf_install("call"), call, env);
-    SEXP cell = PROTECT(Rf_cons(Rf_install("call"), R_NilValue));
-    SET_TAG(cell, Rf_install("call"));
-    SETCDR(last, cell);
-    last = cell;
-    UNPROTECT(1);
-  }
-  if (!Rf_isNull(args)) {
-    SEXP arg_names = Rf_getAttrib(args, R_NamesSymbol);
-    R_xlen_t n_args = XLENGTH(args);
-    for (R_xlen_t i = 0; i < n_args; i++) {
-      char binding[64];
-      snprintf(binding, sizeof(binding), "..stbl_arg_%lld", (long long) i);
-      SEXP sym = Rf_install(binding);
-      Rf_defineVar(sym, VECTOR_ELT(args, i), env);
-      SEXP cell = PROTECT(Rf_cons(sym, R_NilValue));
-      SET_TAG(cell, Rf_installChar(STRING_ELT(arg_names, i)));
-      SETCDR(last, cell);
-      last = cell;
-      UNPROTECT(1);
-    }
-  }
-  SEXP callee = Rf_findFun(Rf_install(fn), stbl_ns);
-  SEXP actuals = PROTECT(Rf_cons(Rf_install("x"), fargs));
-  SEXP fcall = PROTECT(Rf_lcons(callee, actuals));
-  SEXP result = Rf_eval(fcall, env);
-  UNPROTECT(4);
-  return result;
-}
-
-static void check_args(SEXP args) {
-  if (Rf_isNull(args)) return;
-  if (TYPEOF(args) != VECSXP) Rf_error("`args` must be NULL or a fully named list.");
-  R_xlen_t n = XLENGTH(args);
-  if (n == 0) return;
-  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
-  if (Rf_isNull(names)) Rf_error("`args` must be NULL or a fully named list.");
-  for (R_xlen_t i = 0; i < n; i++) {
-    SEXP name = STRING_ELT(names, i);
-    if (name == NA_STRING || CHAR(name)[0] == '\0') {
-      Rf_error("`args` must be NULL or a fully named list.");
-    }
-    const char* s = CHAR(name);
-    if (!strcmp(s, "x") || !strcmp(s, ".to") || !strcmp(s, "x_arg") ||
-        !strcmp(s, "to_arg") || !strcmp(s, "call") || !strcmp(s, "x_class")) {
-      Rf_error("`args` can't include `%s`.", s);
-    }
-    for (R_xlen_t j = 0; j < i; j++) {
-      if (!strcmp(s, CHAR(STRING_ELT(names, j)))) {
-        Rf_error("`args` must have unique names; `%s` is duplicated.", s);
-      }
-    }
-  }
-}
-
-static int character_args_known(SEXP args) {
-  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
-  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
-    const char* name = CHAR(STRING_ELT(names, i));
-    if (strcmp(name, "allow_null") && strcmp(name, "coerce_function")) return 0;
-  }
-  return 1;
-}
-
-static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
-  return eval_r_fn("to", x, to, x_arg, to_arg, call, args);
-}
-
-/*
- * A bare function reaches the R-level to() as the symbol `x`, so
- * coerce_function = TRUE would convert it to "x" instead of its name. The
- * name is only available to R through a quosure wrapping the function, so
- * reject that combination with a classed error.
- */
-static int needs_fn_name(SEXP x, SEXP to, SEXP args) {
-  int x_type = TYPEOF(x);
-  if (x_type != CLOSXP && x_type != BUILTINSXP && x_type != SPECIALSXP) return 0;
-  if (TYPEOF(to) != STRSXP || Rf_isObject(to)) return 0;
-  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
-  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
-    if (strcmp(CHAR(STRING_ELT(names, i)), "coerce_function") != 0) continue;
-    SEXP v = VECTOR_ELT(args, i);
-    int type = TYPEOF(v);
-    return (type == LGLSXP || type == INTSXP || type == REALSXP || type == CPLXSXP) &&
-      XLENGTH(v) == 1 && Rf_asLogical(v) == TRUE;
-  }
-  return 0;
-}
-
-SEXP to_fail(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args) {
-  return eval_r_to(x, to, x_arg, to_arg, call, args);
-}
-
 SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
   check_args(args);
-  int has_args = !Rf_isNull(args) && XLENGTH(args) > 0;
-  if (!has_args) args = R_NilValue;
+  if (!Rf_isNull(args) && XLENGTH(args) > 0) {
+    return to_with_args(x, to, args, x_arg, to_arg, call);
+  }
 
   int x_type  = TYPEOF(x);
   int to_type = TYPEOF(to);
 
   /* NULL input passes through unchanged */
-  if (x_type == NILSXP && !has_args) {
-    return x;
-  }
+  if (x_type == NILSXP) return x;
 
-  if (has_args && x_type == NILSXP) {
-    return eval_r_to(x, to, x_arg, to_arg, call, args);
-  }
+  if (to_type == INTSXP && Rf_inherits(to, "factor")) return to_factor(x, to, x_arg, to_arg, call);
 
-  /* Fast paths other than character ones can depend on any of `args` (such as
-   * `levels`, `ordered`, or `to_na`), so they are declined when `args` are
-   * supplied. The character fast path never reads them; they only reach the
-   * failure path. */
-  if (has_args && !(to_type == STRSXP && !Rf_isObject(to) &&
-                    Rf_getAttrib(to, R_DimSymbol) == R_NilValue)) {
-    return eval_r_to(x, to, x_arg, to_arg, call, args);
-  }
-
-  if (has_args && !character_args_known(args)) {
-    return eval_r_to(x, to, x_arg, to_arg, call, args);
-  }
-
-  if (has_args && needs_fn_name(x, to, args)) {
-    return eval_r_fn(".stop_c_fn_name", x, to, x_arg, to_arg, call, args);
-  }
-
-  if (to_type == INTSXP && Rf_inherits(to, "factor")) return to_factor(x, to, x_arg, to_arg, call, args);
-
-  /* Fast C paths only apply to plain atomic targets: no class and no dim
-   * (matrices/arrays are not marked as R objects but still need the R-level
-   * path to preserve dimensions). */
-  if (!Rf_isObject(to) && Rf_getAttrib(to, R_DimSymbol) == R_NilValue) {
+  if (is_plain_target(to)) {
     switch (to_type) {
-      case LGLSXP:  return to_logical(x, to, x_arg, to_arg, call, args);
-      case INTSXP:  return to_integer(x, to, x_arg, to_arg, call, args);
-      case REALSXP: return to_double(x, to, x_arg, to_arg, call, args);
-      case STRSXP:  return to_character(x, to, x_arg, to_arg, call, args);
+      case LGLSXP:  return to_logical(x, to, x_arg, to_arg, call);
+      case INTSXP:  return to_integer(x, to, x_arg, to_arg, call);
+      case REALSXP: return to_double(x, to, x_arg, to_arg, call);
+      case STRSXP:  return to_character(x, to, x_arg, to_arg, call);
     }
   }
 
   /* Everything else delegates to the R-level to(). */
-  return eval_r_to(x, to, x_arg, to_arg, call, args);
+  return eval_r_to(x, to, x_arg, to_arg, call, R_NilValue);
 }

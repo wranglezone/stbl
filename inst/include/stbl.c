@@ -17,8 +17,8 @@ SEXP (*stbl_chr_to_time)(SEXP)                       = NULL;
 SEXP (*stbl_chr_are_timeish)(SEXP)                   = NULL;
 SEXP (*stbl_chr_to_dur)(SEXP)                        = NULL;
 SEXP (*stbl_chr_are_durish)(SEXP)                    = NULL;
-SEXP (*stbl_chr_are_fnish)(SEXP)                     = NULL;
 SEXP (*stbl_chr_to_fn)(SEXP, SEXP)                   = NULL;
+SEXP (*stbl_chr_are_fnish)(SEXP)                     = NULL;
 /* dbl -> * */
 SEXP (*stbl_dbl_to_int)(SEXP)                        = NULL;
 SEXP (*stbl_dbl_are_intish)(SEXP)                    = NULL;
