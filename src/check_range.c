@@ -10,7 +10,7 @@
  * equal to the boundary pass (minimum/maximum semantics).
  *
  * Writes 1-based failure indices into p_idx[0..n-1] and returns the number
- * of failures found.  NA values are always treated as passing (they are not
+ * of failures found. NA values are always treated as passing (they are not
  * reported as range failures).
  */
 static R_xlen_t check_dbl_real_core(

@@ -101,18 +101,6 @@ SEXP stbl_reconcile(SEXP values);
 SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
 
 static const R_CallMethodDef callMethods[] = {
-  /* chr -> fn */
-  {"stbl_chr_are_fnish",   (DL_FUNC) &stbl_chr_are_fnish,   1},
-  {"stbl_chr_to_fn",       (DL_FUNC) &stbl_chr_to_fn,       2},
-  /* chr -> date/time */
-  {"stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date,     2},
-  {"stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm,     2},
-  {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
-  {"stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur,      1},
-  {"stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish, 2},
-  {"stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish, 2},
-  {"stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish, 1},
-  {"stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish,  1},
   /* chr -> * */
   {"stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl,      1},
   {"stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish,  1},
@@ -120,8 +108,18 @@ static const R_CallMethodDef callMethods[] = {
   {"stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish,  1},
   {"stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl,      1},
   {"stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish,  1},
-  {"stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish,  3},
   {"stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct,      3},
+  {"stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish,  3},
+  {"stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date,     2},
+  {"stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish, 2},
+  {"stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm,     2},
+  {"stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish, 2},
+  {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
+  {"stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish, 1},
+  {"stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur,      1},
+  {"stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish,  1},
+  {"stbl_chr_to_fn",       (DL_FUNC) &stbl_chr_to_fn,       2},
+  {"stbl_chr_are_fnish",   (DL_FUNC) &stbl_chr_are_fnish,   1},
   /* dbl -> * */
   {"stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int,      1},
   {"stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish,  1},
@@ -181,9 +179,6 @@ void R_init_stbl(DllInfo* dll) {
   R_useDynamicSymbols(dll, FALSE);
   R_forceSymbols(dll, TRUE);
 
-  /* chr -> fn */
-  R_RegisterCCallable("stbl", "stbl_chr_are_fnish",  (DL_FUNC) &stbl_chr_are_fnish);
-  R_RegisterCCallable("stbl", "stbl_chr_to_fn",      (DL_FUNC) &stbl_chr_to_fn);
   /* chr -> * */
   R_RegisterCCallable("stbl", "stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl);
   R_RegisterCCallable("stbl", "stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish);
@@ -191,17 +186,18 @@ void R_init_stbl(DllInfo* dll) {
   R_RegisterCCallable("stbl", "stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish);
   R_RegisterCCallable("stbl", "stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl);
   R_RegisterCCallable("stbl", "stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish);
-  R_RegisterCCallable("stbl", "stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish);
   R_RegisterCCallable("stbl", "stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct);
-  /* chr -> date/time */
+  R_RegisterCCallable("stbl", "stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish);
   R_RegisterCCallable("stbl", "stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date);
-  R_RegisterCCallable("stbl", "stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm);
-  R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
-  R_RegisterCCallable("stbl", "stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur);
   R_RegisterCCallable("stbl", "stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm);
   R_RegisterCCallable("stbl", "stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
   R_RegisterCCallable("stbl", "stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur);
   R_RegisterCCallable("stbl", "stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_fn",      (DL_FUNC) &stbl_chr_to_fn);
+  R_RegisterCCallable("stbl", "stbl_chr_are_fnish",  (DL_FUNC) &stbl_chr_are_fnish);
   /* dbl -> * */
   R_RegisterCCallable("stbl", "stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int);
   R_RegisterCCallable("stbl", "stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish);

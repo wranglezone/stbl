@@ -12,17 +12,17 @@ SEXP stbl_lst_to_int(SEXP x);
  *
  * Accepted source types and their behaviour:
  *   - integer:  returned unchanged (plain); factor level strings are parsed
- *               as integers.  Fails (via to_fail()) for non-numeric or fractional
+ *               as integers. Fails (via to_fail()) for non-numeric or fractional
  *               level strings.
- *   - logical:  FALSE -> 0L, TRUE -> 1L, NA -> NA_integer_.  Always succeeds.
+ *   - logical:  FALSE -> 0L, TRUE -> 1L, NA -> NA_integer_. Always succeeds.
  *   - double:   whole-number values are converted; Fails (via to_fail()) for fractional
  *               values, Inf, or values outside the 32-bit integer range.
- *   - character: parsed as double then truncated to integer.  Calls
+ *   - character: parsed as double then truncated to integer. Calls
  *               Rf_error() for non-numeric strings or fractional values.
  *   - complex:  real part converted if imaginary part is zero and real part is
- *               a whole number.  Raises the R-level to() error otherwise.
+ *               a whole number. Raises the R-level to() error otherwise.
  *   - list:     each element is unwrapped to a scalar and converted by the
- *               same rules.  Raises the R-level to() error if any element is invalid.
+ *               same rules. Raises the R-level to() error if any element is invalid.
  *
  * @param x  The vector to convert.
  * @param to,x_arg,to_arg,call  Context forwarded to the R-level to() on failure.

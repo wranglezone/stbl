@@ -10,7 +10,7 @@
  *
  * Two input shapes are accepted:
  *
- *   1. A flat list of scalars (any length).  Each element must be a
+ *   1. A flat list of scalars (any length). Each element must be a
  *      length-1 character scalar or length-1 factor (or a singly-nested
  *      list that unwraps to one); other types produce
  *      NA_character_ / valid = FALSE.

@@ -14,7 +14,7 @@
  *
  * Recognises any string parseable as a finite or infinite double via R_strtod.
  * NaN is rejected: R treats NaN as NA (is.na(NaN) == TRUE), so "NaN" is not
- * a valid double for conversion purposes.  NA strings pass through as NA_REAL.
+ * a valid double for conversion purposes. NA strings pass through as NA_REAL.
  */
 static void chr_to_dbl_core(SEXP x, R_xlen_t n, double* p_result, int* p_valid) {
   for (R_xlen_t i = 0; i < n; i++) {

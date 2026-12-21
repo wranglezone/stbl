@@ -7,14 +7,14 @@
  *
  * Dispatches on typeof(to) and typeof(x), calling the appropriate C
  * conversion routine for unclassed logical, integer, double, and character
- * targets, and for factor targets.  All other targets (Date, POSIXct, hms,
+ * targets, and for factor targets. All other targets (Date, POSIXct, hms,
  * Period, list, and any other classed prototype) are delegated to the
  * R-level to(), which dispatches to the appropriate to_*() function or
  * falls back to vctrs::vec_cast().
  *
  * When `to` is a factor its levels (if any) and ordered flag are respected:
  * levels are passed to the underlying stbl_*_to_fct() routine, so values
- * outside those levels raise the R-level to() error.  Pass a zero-length or levelless
+ * outside those levels raise the R-level to() error. Pass a zero-length or levelless
  * factor() to infer levels from the data.
  *
  * A function `x` can't be converted to its name with `coerce_function = TRUE`,
@@ -31,7 +31,7 @@
  * used only when they don't depend on `args`; otherwise R handles conversion.
  *
  * `x_arg` and `to_arg` (strings) and `call` (a call or environment) give error
- * context; pass R_NilValue for any of them to use to()'s defaults.  On
+ * context; pass R_NilValue for any of them to use to()'s defaults. On
  * conversion failure of the C fast paths the R-level to() is re-run on the
  * original `x`, so errors have the same classes, message, and fields as the R 
  * path.
@@ -40,7 +40,7 @@
  * Evaluate the R-level
  * to(x, .to, x_arg = x_arg, to_arg = to_arg, call = call, <args>...).
  * Values are bound in an environment (not spliced into the call) so that
- * language-valued inputs are treated as data.  NULL x_arg/call are omitted so
+ * language-valued inputs are treated as data. NULL x_arg/call are omitted so
  * to() uses its defaults. Each element of `args` (NULL or a fully named list)
  * is bound and forwarded the same way.
  */
@@ -141,7 +141,7 @@ static SEXP eval_r_to(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP 
 
 /*
  * A bare function reaches the R-level to() as the symbol `x`, so
- * coerce_function = TRUE would convert it to "x" instead of its name.  The
+ * coerce_function = TRUE would convert it to "x" instead of its name. The
  * name is only available to R through a quosure wrapping the function, so
  * reject that combination with a classed error.
  */
@@ -183,7 +183,7 @@ SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
 
   /* Fast paths other than character ones can depend on any of `args` (such as
    * `levels`, `ordered`, or `to_na`), so they are declined when `args` are
-   * supplied.  The character fast path never reads them; they only reach the
+   * supplied. The character fast path never reads them; they only reach the
    * failure path. */
   if (has_args && !(to_type == STRSXP && !Rf_isObject(to) &&
                     Rf_getAttrib(to, R_DimSymbol) == R_NilValue)) {

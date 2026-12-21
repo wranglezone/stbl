@@ -13,12 +13,12 @@ SEXP stbl_lst_to_chr(SEXP x);
  *   - character: returned unchanged.
  *   - integer:   formatted as decimal integers ("1", "-3", NA -> NA_character_).
  *                Always succeeds.
- *   - factor:    level label strings are extracted.  Always succeeds.
+ *   - factor:    level label strings are extracted. Always succeeds.
  *   - double:    formatted by R's default rules (same as as.character()).
  *                Always succeeds.
- *   - logical:   "TRUE", "FALSE", or NA_character_.  Always succeeds.
+ *   - logical:   "TRUE", "FALSE", or NA_character_. Always succeeds.
  *   - list:      each element must be a character scalar (or a one-element
- *                list/vector that unpacks to one).  Fails (via to_fail()) for
+ *                list/vector that unpacks to one). Fails (via to_fail()) for
  *                elements that cannot be reduced to a single string.
  *
  * @param x  The vector to convert.

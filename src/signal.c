@@ -3,7 +3,7 @@
 
 /*
  * Build and signal a classed error condition from C so that R-side
- * tryCatch()/try_fetch() handlers can catch it by class name.  Returns the
+ * tryCatch()/try_fetch() handlers can catch it by class name. Returns the
  * SEXP result of stop(), which always unwinds the R stack; the SEXP return
  * type lets callers write "return signal_classed_error(...)" to satisfy
  * non-void return requirements without any unreachable fallback.

@@ -4,7 +4,7 @@
  * Factor-to-double conversion using level lookup.
  *
  * A factor stores values as 1-indexed integer codes over a character levels
- * attribute.  By converting each unique level once (instead of materialising
+ * attribute. By converting each unique level once (instead of materialising
  * the full as.character(x) result), this function is O(nlevels + n) rather
  * than O(n * per-string-conversion).
  *
