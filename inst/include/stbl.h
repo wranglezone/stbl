@@ -11,20 +11,18 @@ extern SEXP (*stbl_chr_to_int)(SEXP);
 extern SEXP (*stbl_chr_are_intish)(SEXP);
 extern SEXP (*stbl_chr_to_dbl)(SEXP);
 extern SEXP (*stbl_chr_are_dblish)(SEXP);
-extern SEXP (*stbl_chr_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_chr_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_chr_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_chr_to_date)(SEXP, SEXP);
-extern SEXP (*stbl_chr_to_dttm)(SEXP, SEXP);
-extern SEXP (*stbl_chr_to_time)(SEXP);
-extern SEXP (*stbl_chr_to_dur)(SEXP);
 extern SEXP (*stbl_chr_are_dateish)(SEXP, SEXP);
+extern SEXP (*stbl_chr_to_dttm)(SEXP, SEXP);
 extern SEXP (*stbl_chr_are_dttmish)(SEXP, SEXP);
+extern SEXP (*stbl_chr_to_time)(SEXP);
 extern SEXP (*stbl_chr_are_timeish)(SEXP);
+extern SEXP (*stbl_chr_to_dur)(SEXP);
 extern SEXP (*stbl_chr_are_durish)(SEXP);
-
-/* chr -> fn */
-extern SEXP (*stbl_chr_are_fnish)(SEXP);
 extern SEXP (*stbl_chr_to_fn)(SEXP, SEXP);
+extern SEXP (*stbl_chr_are_fnish)(SEXP);
 
 /* dbl -> * */
 extern SEXP (*stbl_dbl_to_int)(SEXP);

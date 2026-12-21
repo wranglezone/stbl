@@ -10,14 +10,13 @@ SEXP (*stbl_chr_are_dblish)(SEXP)                    = NULL;
 SEXP (*stbl_chr_are_fctish)(SEXP, SEXP, SEXP)        = NULL;
 SEXP (*stbl_chr_to_fct)(SEXP, SEXP, SEXP)            = NULL;
 SEXP (*stbl_chr_to_date)(SEXP, SEXP)                 = NULL;
-SEXP (*stbl_chr_to_dttm)(SEXP, SEXP)                 = NULL;
-SEXP (*stbl_chr_to_time)(SEXP)                       = NULL;
-SEXP (*stbl_chr_to_dur)(SEXP)                        = NULL;
 SEXP (*stbl_chr_are_dateish)(SEXP, SEXP)             = NULL;
+SEXP (*stbl_chr_to_dttm)(SEXP, SEXP)                 = NULL;
 SEXP (*stbl_chr_are_dttmish)(SEXP, SEXP)             = NULL;
+SEXP (*stbl_chr_to_time)(SEXP)                       = NULL;
 SEXP (*stbl_chr_are_timeish)(SEXP)                   = NULL;
+SEXP (*stbl_chr_to_dur)(SEXP)                        = NULL;
 SEXP (*stbl_chr_are_durish)(SEXP)                    = NULL;
-/* chr -> fn */
 SEXP (*stbl_chr_are_fnish)(SEXP)                     = NULL;
 SEXP (*stbl_chr_to_fn)(SEXP, SEXP)                   = NULL;
 /* dbl -> * */
@@ -80,19 +79,18 @@ void stbl_init_api(void) {
   stbl_chr_are_intish  = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_intish");
   stbl_chr_to_dbl      = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_to_dbl");
   stbl_chr_are_dblish  = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_dblish");
-  stbl_chr_are_fctish  = (SEXP (*)(SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_are_fctish");
   stbl_chr_to_fct      = (SEXP (*)(SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_to_fct");
+  stbl_chr_are_fctish  = (SEXP (*)(SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_chr_are_fctish");
   stbl_chr_to_date     = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_to_date");
-  stbl_chr_to_dttm     = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_to_dttm");
-  stbl_chr_to_time     = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_to_time");
-  stbl_chr_to_dur      = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_to_dur");
   stbl_chr_are_dateish = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_are_dateish");
+  stbl_chr_to_dttm     = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_to_dttm");
   stbl_chr_are_dttmish = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_are_dttmish");
+  stbl_chr_to_time     = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_to_time");
   stbl_chr_are_timeish = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_timeish");
+  stbl_chr_to_dur      = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_to_dur");
   stbl_chr_are_durish  = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_durish");
-  /* chr -> fn */
-  stbl_chr_are_fnish   = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_fnish");
   stbl_chr_to_fn       = (SEXP (*)(SEXP, SEXP))       R_GetCCallable("stbl", "stbl_chr_to_fn");
+  stbl_chr_are_fnish   = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_chr_are_fnish");
   /* dbl -> * */
   stbl_dbl_to_int      = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_dbl_to_int");
   stbl_dbl_are_intish  = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_dbl_are_intish");
