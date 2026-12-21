@@ -155,6 +155,31 @@ test_that("to_chr() converts named functions with coerce_function = TRUE (#251, 
   expect_identical(wrapper_embrace(abs), "base::abs")
 })
 
+test_that("to_chr() converts functions inside lists when allowed (#451)", {
+  expect_identical(to_chr(list(mean), coerce_function = TRUE), "mean")
+  expect_identical(
+    to_chr(list(rlang::quo(mean)), coerce_function = TRUE),
+    "base::mean"
+  )
+  expect_identical(to_chr(list(list(mean)), coerce_function = TRUE), "mean")
+
+  expect_identical(
+    .stbl_to(list(mean), "", args = list(coerce_function = TRUE)),
+    "mean"
+  )
+  expect_identical(
+    .stbl_to(list(rlang::quo(mean)), "", args = list(coerce_function = TRUE)),
+    "base::mean"
+  )
+
+  expect_pkg_error_snapshot(
+    to_chr(list(function(x) x), coerce_function = TRUE),
+    "stbl",
+    "coerce",
+    "character"
+  )
+})
+
 test_that("to_chr() errors for anonymous functions (#251, #377, #393)", {
   expect_pkg_error_snapshot(
     to_chr(function(x) x, coerce_function = TRUE),
