@@ -32,23 +32,13 @@
 #'   values pass the check, otherwise a vector of failing indices.
 #' @keywords internal
 #' @name c_x_to_y
-.chr_to_lgl <- function(x) {
-  .Call(stbl_chr_to_lgl, x)
+.chr_to_date <- function(x, formats = "%Y-%m-%d") {
+  .Call(stbl_chr_to_date, x, formats)
 }
 
 #' @rdname c_x_to_y
-.chr_are_lglish <- function(x) {
-  .Call(stbl_chr_are_lglish, x)
-}
-
-#' @rdname c_x_to_y
-.chr_to_int <- function(x) {
-  .Call(stbl_chr_to_int, x)
-}
-
-#' @rdname c_x_to_y
-.chr_are_intish <- function(x) {
-  .Call(stbl_chr_are_intish, x)
+.chr_are_dateish <- function(x, formats = "%Y-%m-%d") {
+  .Call(stbl_chr_are_dateish, x, formats)
 }
 
 #' @rdname c_x_to_y
@@ -62,26 +52,6 @@
 }
 
 #' @rdname c_x_to_y
-.chr_to_fct <- function(x, levels = NULL, ordered = FALSE) {
-  .Call(stbl_chr_to_fct, x, levels, ordered)
-}
-
-#' @rdname c_x_to_y
-.chr_are_fctish <- function(x, levels = NULL, to_na = character()) {
-  .Call(stbl_chr_are_fctish, x, levels, to_na)
-}
-
-#' @rdname c_x_to_y
-.chr_to_date <- function(x, formats = "%Y-%m-%d") {
-  .Call(stbl_chr_to_date, x, formats)
-}
-
-#' @rdname c_x_to_y
-.chr_are_dateish <- function(x, formats = "%Y-%m-%d") {
-  .Call(stbl_chr_are_dateish, x, formats)
-}
-
-#' @rdname c_x_to_y
 .chr_to_dttm <- function(x, formats = NULL) {
   .Call(stbl_chr_to_dttm, x, formats)
 }
@@ -89,16 +59,6 @@
 #' @rdname c_x_to_y
 .chr_are_dttmish <- function(x, formats = NULL) {
   .Call(stbl_chr_are_dttmish, x, formats)
-}
-
-#' @rdname c_x_to_y
-.chr_to_time <- function(x) {
-  .Call(stbl_chr_to_time, x)
-}
-
-#' @rdname c_x_to_y
-.chr_are_timeish <- function(x) {
-  .Call(stbl_chr_are_timeish, x)
 }
 
 #' @rdname c_x_to_y
@@ -112,6 +72,16 @@
 }
 
 #' @rdname c_x_to_y
+.chr_to_fct <- function(x, levels = NULL, ordered = FALSE) {
+  .Call(stbl_chr_to_fct, x, levels, ordered)
+}
+
+#' @rdname c_x_to_y
+.chr_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_chr_are_fctish, x, levels, to_na)
+}
+
+#' @rdname c_x_to_y
 .chr_to_fn <- function(x, definition_env = rlang::global_env()) {
   .Call(stbl_chr_to_fn, x, definition_env)
 }
@@ -121,95 +91,34 @@
   .Call(stbl_chr_are_fnish, x)
 }
 
-# dbl -> * ----
-
 #' @rdname c_x_to_y
-.dbl_to_int <- function(x) {
-  .Call(stbl_dbl_to_int, x)
+.chr_to_int <- function(x) {
+  .Call(stbl_chr_to_int, x)
 }
 
 #' @rdname c_x_to_y
-.dbl_are_intish <- function(x) {
-  .Call(stbl_dbl_are_intish, x)
+.chr_are_intish <- function(x) {
+  .Call(stbl_chr_are_intish, x)
 }
 
 #' @rdname c_x_to_y
-.dbl_to_lgl <- function(x) {
-  .Call(stbl_dbl_to_lgl, x)
+.chr_to_lgl <- function(x) {
+  .Call(stbl_chr_to_lgl, x)
 }
 
 #' @rdname c_x_to_y
-.dbl_are_lglish <- function(x) {
-  .Call(stbl_dbl_are_lglish, x)
+.chr_are_lglish <- function(x) {
+  .Call(stbl_chr_are_lglish, x)
 }
 
 #' @rdname c_x_to_y
-.dbl_to_chr <- function(x) {
-  .Call(stbl_dbl_to_chr, x)
+.chr_to_time <- function(x) {
+  .Call(stbl_chr_to_time, x)
 }
 
 #' @rdname c_x_to_y
-.dbl_are_chrish <- function(x) {
-  .Call(stbl_dbl_are_chrish, x)
-}
-
-# int -> * ----
-
-#' @rdname c_x_to_y
-.int_to_dbl <- function(x) {
-  .Call(stbl_int_to_dbl, x)
-}
-
-#' @rdname c_x_to_y
-.int_are_dblish <- function(x) {
-  .Call(stbl_int_are_dblish, x)
-}
-
-#' @rdname c_x_to_y
-.int_to_chr <- function(x) {
-  .Call(stbl_int_to_chr, x)
-}
-
-#' @rdname c_x_to_y
-.int_are_chrish <- function(x) {
-  .Call(stbl_int_are_chrish, x)
-}
-
-#' @rdname c_x_to_y
-.int_to_fct <- function(x, to = NULL, ordered = FALSE) {
-  .Call(stbl_int_to_fct, x, to, ordered)
-}
-
-# lgl -> * ----
-
-#' @rdname c_x_to_y
-.lgl_to_dbl <- function(x) {
-  .Call(stbl_lgl_to_dbl, x)
-}
-
-#' @rdname c_x_to_y
-.lgl_are_dblish <- function(x) {
-  .Call(stbl_lgl_are_dblish, x)
-}
-
-#' @rdname c_x_to_y
-.lgl_to_int <- function(x) {
-  .Call(stbl_lgl_to_int, x)
-}
-
-#' @rdname c_x_to_y
-.lgl_are_intish <- function(x) {
-  .Call(stbl_lgl_are_intish, x)
-}
-
-#' @rdname c_x_to_y
-.lgl_to_chr <- function(x) {
-  .Call(stbl_lgl_to_chr, x)
-}
-
-#' @rdname c_x_to_y
-.lgl_are_chrish <- function(x) {
-  .Call(stbl_lgl_are_chrish, x)
+.chr_are_timeish <- function(x) {
+  .Call(stbl_chr_are_timeish, x)
 }
 
 # cpx -> * ----
@@ -234,7 +143,49 @@
   .Call(stbl_cpx_are_intish, x)
 }
 
+# dbl -> * ----
+
+#' @rdname c_x_to_y
+.dbl_to_chr <- function(x) {
+  .Call(stbl_dbl_to_chr, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_are_chrish <- function(x) {
+  .Call(stbl_dbl_are_chrish, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_to_int <- function(x) {
+  .Call(stbl_dbl_to_int, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_are_intish <- function(x) {
+  .Call(stbl_dbl_are_intish, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_to_lgl <- function(x) {
+  .Call(stbl_dbl_to_lgl, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_are_lglish <- function(x) {
+  .Call(stbl_dbl_are_lglish, x)
+}
+
 # fct -> * ----
+
+#' @rdname c_x_to_y
+.fct_to_chr <- function(x) {
+  .Call(stbl_fct_to_chr, x)
+}
+
+#' @rdname c_x_to_y
+.fct_are_chrish <- function(x) {
+  .Call(stbl_fct_are_chrish, x)
+}
 
 #' @rdname c_x_to_y
 .fct_to_dbl <- function(x) {
@@ -244,6 +195,11 @@
 #' @rdname c_x_to_y
 .fct_are_dblish <- function(x) {
   .Call(stbl_fct_are_dblish, x)
+}
+
+#' @rdname c_x_to_y
+.fct_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_fct_are_fctish, x, levels, to_na)
 }
 
 #' @rdname c_x_to_y
@@ -266,26 +222,80 @@
   .Call(stbl_fct_are_lglish, x)
 }
 
+# int -> * ----
+
 #' @rdname c_x_to_y
-.fct_are_fctish <- function(x, levels = NULL, to_na = character()) {
-  .Call(stbl_fct_are_fctish, x, levels, to_na)
+.int_to_chr <- function(x) {
+  .Call(stbl_int_to_chr, x)
 }
 
 #' @rdname c_x_to_y
-.fct_to_chr <- function(x) {
-  .Call(stbl_fct_to_chr, x)
+.int_are_chrish <- function(x) {
+  .Call(stbl_int_are_chrish, x)
 }
 
 #' @rdname c_x_to_y
-.fct_are_chrish <- function(x) {
-  .Call(stbl_fct_are_chrish, x)
+.int_to_dbl <- function(x) {
+  .Call(stbl_int_to_dbl, x)
+}
+
+#' @rdname c_x_to_y
+.int_are_dblish <- function(x) {
+  .Call(stbl_int_are_dblish, x)
+}
+
+#' @rdname c_x_to_y
+.int_to_fct <- function(x, to = NULL, ordered = FALSE) {
+  .Call(stbl_int_to_fct, x, to, ordered)
+}
+
+# lgl -> * ----
+
+#' @rdname c_x_to_y
+.lgl_to_chr <- function(x) {
+  .Call(stbl_lgl_to_chr, x)
+}
+
+#' @rdname c_x_to_y
+.lgl_are_chrish <- function(x) {
+  .Call(stbl_lgl_are_chrish, x)
+}
+
+#' @rdname c_x_to_y
+.lgl_to_dbl <- function(x) {
+  .Call(stbl_lgl_to_dbl, x)
+}
+
+#' @rdname c_x_to_y
+.lgl_are_dblish <- function(x) {
+  .Call(stbl_lgl_are_dblish, x)
+}
+
+#' @rdname c_x_to_y
+.lgl_to_int <- function(x) {
+  .Call(stbl_lgl_to_int, x)
+}
+
+#' @rdname c_x_to_y
+.lgl_are_intish <- function(x) {
+  .Call(stbl_lgl_are_intish, x)
 }
 
 # lst -> * ----
 
 #' @rdname c_x_to_y
+.lst_to_chr <- function(x) {
+  .Call(stbl_lst_to_chr, x)
+}
+
+#' @rdname c_x_to_y
 .lst_to_dbl <- function(x) {
   .Call(stbl_lst_to_dbl, x)
+}
+
+#' @rdname c_x_to_y
+.lst_to_fct <- function(x) {
+  .Call(stbl_lst_to_fct, x)
 }
 
 #' @rdname c_x_to_y
@@ -296,16 +306,6 @@
 #' @rdname c_x_to_y
 .lst_to_lgl <- function(x) {
   .Call(stbl_lst_to_lgl, x)
-}
-
-#' @rdname c_x_to_y
-.lst_to_chr <- function(x) {
-  .Call(stbl_lst_to_chr, x)
-}
-
-#' @rdname c_x_to_y
-.lst_to_fct <- function(x) {
-  .Call(stbl_lst_to_fct, x)
 }
 
 # stbl_to ----

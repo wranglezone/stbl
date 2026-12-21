@@ -1,173 +1,3 @@
-# chr -> lgl -------------------------------------------------------------------
-
-test_that(".chr_to_lgl() converts TRUE/T strings to TRUE (#218, #237)", {
-  res <- .chr_to_lgl(c("TRUE", "true", "T", "t"))
-  expect_identical(res[["result"]], c(TRUE, TRUE, TRUE, TRUE))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_lgl() converts FALSE/F strings to FALSE (#218, #237)", {
-  res <- .chr_to_lgl(c("FALSE", "false", "F", "f"))
-  expect_identical(res[["result"]], c(FALSE, FALSE, FALSE, FALSE))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_lgl() passes NA through as valid (#218, #237)", {
-  res <- .chr_to_lgl(NA_character_)
-  expect_identical(res[["result"]], NA)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".chr_to_lgl() converts numeric strings (#218, #237)", {
-  res <- .chr_to_lgl(c("0", "1", "-1", "1.5"))
-  expect_identical(res[["result"]], c(FALSE, TRUE, TRUE, TRUE))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_lgl() marks invalid strings as not valid (#218, #237)", {
-  res <- .chr_to_lgl(c("a", "", "NaN"))
-  expect_identical(res[["result"]], c(NA, NA, NA))
-  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
-})
-
-test_that(".chr_are_lglish() flags strings that can't be logical (#noissue)", {
-  expect_identical(
-    .chr_are_lglish(c("TRUE", "f", "1", "a", NA)),
-    c(TRUE, TRUE, TRUE, FALSE, TRUE)
-  )
-})
-
-# chr -> int -------------------------------------------------------------------
-
-test_that(".chr_to_int() converts integer strings (#219, #237)", {
-  res <- .chr_to_int(c("1", "2", "-3", "0"))
-  expect_identical(res[["result"]], c(1L, 2L, -3L, 0L))
-  expect_false(any(res[["non_number"]]))
-  expect_false(any(res[["bad_precision"]]))
-})
-
-test_that(".chr_to_int() converts whole-number double strings (#219, #237)", {
-  res <- .chr_to_int(c("1.0", "2.00", "-3.0"))
-  expect_identical(res[["result"]], c(1L, 2L, -3L))
-})
-
-test_that(".chr_to_int() passes NA through (#219, #237)", {
-  res <- .chr_to_int(NA_character_)
-  expect_identical(res[["result"]], NA_integer_)
-  expect_identical(res[["non_number"]], FALSE)
-  expect_identical(res[["bad_precision"]], FALSE)
-})
-
-test_that(".chr_to_int() marks fractional strings as bad_precision (#219, #237)", {
-  res <- .chr_to_int(c("1.5", "2.9"))
-  expect_identical(res[["result"]], c(NA_integer_, NA_integer_))
-  expect_identical(res[["bad_precision"]], c(TRUE, TRUE))
-  expect_false(any(res[["non_number"]]))
-})
-
-test_that(".chr_to_int() marks non-number strings as non_number (#219, #237)", {
-  res <- .chr_to_int(c("a", "", "NaN"))
-  expect_identical(res[["result"]], c(NA_integer_, NA_integer_, NA_integer_))
-  expect_identical(res[["non_number"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_int() marks Inf strings as bad_precision (#219, #237)", {
-  res <- .chr_to_int(c("Inf", "-Inf"))
-  expect_identical(res[["result"]], c(NA_integer_, NA_integer_))
-  expect_identical(res[["bad_precision"]], c(TRUE, TRUE))
-})
-
-test_that(".chr_are_intish() flags non-integer strings (#noissue)", {
-  expect_identical(
-    .chr_are_intish(c("1", "-2", "1.0", "1.5", "a", NA)),
-    c(TRUE, TRUE, TRUE, FALSE, FALSE, TRUE)
-  )
-})
-
-# chr -> dbl -------------------------------------------------------------------
-
-test_that(".chr_to_dbl() converts numeric strings (#221, #237)", {
-  res <- .chr_to_dbl(c("1.5", "2.0", "-3.14"))
-  expect_identical(res[["result"]], c(1.5, 2.0, -3.14))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_dbl() converts Inf strings (#221, #237)", {
-  res <- .chr_to_dbl(c("Inf", "-Inf"))
-  expect_identical(res[["result"]], c(Inf, -Inf))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".chr_to_dbl() passes NA through as valid (#221, #237)", {
-  res <- .chr_to_dbl(NA_character_)
-  expect_identical(res[["result"]], NA_real_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".chr_to_dbl() marks invalid strings as not valid (#221, #237)", {
-  res <- .chr_to_dbl(c("a", "", "NaN"))
-  expect_identical(res[["result"]], c(NA_real_, NA_real_, NA_real_))
-  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
-})
-
-test_that(".chr_are_dblish() flags non-numeric strings (#noissue)", {
-  expect_identical(
-    .chr_are_dblish(c("1.5", "Inf", "a", "NaN", NA)),
-    c(TRUE, TRUE, FALSE, FALSE, TRUE)
-  )
-})
-
-# chr -> fct -------------------------------------------------------------------
-
-test_that(".chr_to_fct() infers sorted levels (#noissue)", {
-  res <- .chr_to_fct(c("b", "a", "b", NA))
-  expect_identical(res[["result"]], factor(c("b", "a", "b", NA)))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
-})
-
-test_that(".chr_to_fct() marks values missing from levels as not valid (#noissue)", {
-  res <- .chr_to_fct(c("a", "z"), levels = c("a", "b"))
-  expect_identical(res[["result"]], factor(c("a", NA), levels = c("a", "b")))
-  expect_identical(res[["valid"]], c(TRUE, FALSE))
-})
-
-test_that(".chr_to_fct() respects ordered (#noissue)", {
-  res <- .chr_to_fct(c("a", "b"), levels = c("b", "a"), ordered = TRUE)
-  expect_identical(
-    res[["result"]],
-    factor(c("a", "b"), levels = c("b", "a"), ordered = TRUE)
-  )
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".chr_are_fctish() returns all TRUE when levels is NULL (#226, #237)", {
-  expect_identical(
-    .chr_are_fctish(c("a", "b", NA)),
-    c(TRUE, TRUE, TRUE)
-  )
-})
-
-test_that(".chr_are_fctish() checks membership in levels (#226, #237)", {
-  expect_identical(
-    .chr_are_fctish(c("a", "b", "c"), levels = c("a", "b")),
-    c(TRUE, TRUE, FALSE)
-  )
-})
-
-test_that(".chr_are_fctish() treats NA as fctish regardless of levels (#226, #237)", {
-  expect_identical(
-    .chr_are_fctish(NA_character_, levels = c("a", "b")),
-    TRUE
-  )
-})
-
-test_that(".chr_are_fctish() treats to_na values as fctish (#226, #237)", {
-  expect_identical(
-    .chr_are_fctish(c("a", "z"), levels = c("a", "b"), to_na = "z"),
-    c(TRUE, TRUE)
-  )
-})
-
 # chr -> date ------------------------------------------------------------------
 
 test_that(".chr_to_date() parses dates (#440)", {
@@ -229,6 +59,39 @@ test_that(".chr_are_*ish() date/time functions return validity (#439)", {
   )
 })
 
+# chr -> dbl -------------------------------------------------------------------
+
+test_that(".chr_to_dbl() converts numeric strings (#221, #237)", {
+  res <- .chr_to_dbl(c("1.5", "2.0", "-3.14"))
+  expect_identical(res[["result"]], c(1.5, 2.0, -3.14))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_dbl() converts Inf strings (#221, #237)", {
+  res <- .chr_to_dbl(c("Inf", "-Inf"))
+  expect_identical(res[["result"]], c(Inf, -Inf))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".chr_to_dbl() passes NA through as valid (#221, #237)", {
+  res <- .chr_to_dbl(NA_character_)
+  expect_identical(res[["result"]], NA_real_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".chr_to_dbl() marks invalid strings as not valid (#221, #237)", {
+  res <- .chr_to_dbl(c("a", "", "NaN"))
+  expect_identical(res[["result"]], c(NA_real_, NA_real_, NA_real_))
+  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
+})
+
+test_that(".chr_are_dblish() flags non-numeric strings (#noissue)", {
+  expect_identical(
+    .chr_are_dblish(c("1.5", "Inf", "a", "NaN", NA)),
+    c(TRUE, TRUE, FALSE, FALSE, TRUE)
+  )
+})
+
 # chr -> dttm ------------------------------------------------------------------
 
 test_that(".chr_to_dttm() parses RFC 3339 date-times (#440)", {
@@ -253,15 +116,6 @@ test_that(".chr_to_dttm() parses %y with the strptime() century pivot (#440, #43
   expect_identical(res$valid, c(TRUE, TRUE))
 })
 
-# chr -> time ------------------------------------------------------------------
-
-test_that(".chr_to_time() parses RFC 3339 times (#440)", {
-  expect_identical(
-    .chr_to_time(c("01:00:00Z", "bad")),
-    list(result = c(3600, NA), valid = c(TRUE, FALSE))
-  )
-})
-
 # chr -> dur -------------------------------------------------------------------
 
 test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
@@ -273,6 +127,57 @@ test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
   )
 })
 
+# chr -> fct -------------------------------------------------------------------
+
+test_that(".chr_to_fct() infers sorted levels (#noissue)", {
+  res <- .chr_to_fct(c("b", "a", "b", NA))
+  expect_identical(res[["result"]], factor(c("b", "a", "b", NA)))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_fct() marks values missing from levels as not valid (#noissue)", {
+  res <- .chr_to_fct(c("a", "z"), levels = c("a", "b"))
+  expect_identical(res[["result"]], factor(c("a", NA), levels = c("a", "b")))
+  expect_identical(res[["valid"]], c(TRUE, FALSE))
+})
+
+test_that(".chr_to_fct() respects ordered (#noissue)", {
+  res <- .chr_to_fct(c("a", "b"), levels = c("b", "a"), ordered = TRUE)
+  expect_identical(
+    res[["result"]],
+    factor(c("a", "b"), levels = c("b", "a"), ordered = TRUE)
+  )
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".chr_are_fctish() returns all TRUE when levels is NULL (#226, #237)", {
+  expect_identical(
+    .chr_are_fctish(c("a", "b", NA)),
+    c(TRUE, TRUE, TRUE)
+  )
+})
+
+test_that(".chr_are_fctish() checks membership in levels (#226, #237)", {
+  expect_identical(
+    .chr_are_fctish(c("a", "b", "c"), levels = c("a", "b")),
+    c(TRUE, TRUE, FALSE)
+  )
+})
+
+test_that(".chr_are_fctish() treats NA as fctish regardless of levels (#226, #237)", {
+  expect_identical(
+    .chr_are_fctish(NA_character_, levels = c("a", "b")),
+    TRUE
+  )
+})
+
+test_that(".chr_are_fctish() treats to_na values as fctish (#226, #237)", {
+  expect_identical(
+    .chr_are_fctish(c("a", "z"), levels = c("a", "b"), to_na = "z"),
+    c(TRUE, TRUE)
+  )
+})
+
 # chr -> fn --------------------------------------------------------------------
 
 test_that(".chr_to_fn() works for dot-prefixed function names (#noissue)", {
@@ -281,6 +186,175 @@ test_that(".chr_to_fn() works for dot-prefixed function names (#noissue)", {
 
 test_that(".chr_are_fnish() returns TRUE for a dot-prefixed identifier (#noissue)", {
   expect_identical(.chr_are_fnish(".foo"), TRUE)
+})
+
+# chr -> int -------------------------------------------------------------------
+
+test_that(".chr_to_int() converts integer strings (#219, #237)", {
+  res <- .chr_to_int(c("1", "2", "-3", "0"))
+  expect_identical(res[["result"]], c(1L, 2L, -3L, 0L))
+  expect_false(any(res[["non_number"]]))
+  expect_false(any(res[["bad_precision"]]))
+})
+
+test_that(".chr_to_int() converts whole-number double strings (#219, #237)", {
+  res <- .chr_to_int(c("1.0", "2.00", "-3.0"))
+  expect_identical(res[["result"]], c(1L, 2L, -3L))
+})
+
+test_that(".chr_to_int() passes NA through (#219, #237)", {
+  res <- .chr_to_int(NA_character_)
+  expect_identical(res[["result"]], NA_integer_)
+  expect_identical(res[["non_number"]], FALSE)
+  expect_identical(res[["bad_precision"]], FALSE)
+})
+
+test_that(".chr_to_int() marks fractional strings as bad_precision (#219, #237)", {
+  res <- .chr_to_int(c("1.5", "2.9"))
+  expect_identical(res[["result"]], c(NA_integer_, NA_integer_))
+  expect_identical(res[["bad_precision"]], c(TRUE, TRUE))
+  expect_false(any(res[["non_number"]]))
+})
+
+test_that(".chr_to_int() marks non-number strings as non_number (#219, #237)", {
+  res <- .chr_to_int(c("a", "", "NaN"))
+  expect_identical(res[["result"]], c(NA_integer_, NA_integer_, NA_integer_))
+  expect_identical(res[["non_number"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_int() marks Inf strings as bad_precision (#219, #237)", {
+  res <- .chr_to_int(c("Inf", "-Inf"))
+  expect_identical(res[["result"]], c(NA_integer_, NA_integer_))
+  expect_identical(res[["bad_precision"]], c(TRUE, TRUE))
+})
+
+test_that(".chr_are_intish() flags non-integer strings (#noissue)", {
+  expect_identical(
+    .chr_are_intish(c("1", "-2", "1.0", "1.5", "a", NA)),
+    c(TRUE, TRUE, TRUE, FALSE, FALSE, TRUE)
+  )
+})
+
+# chr -> lgl -------------------------------------------------------------------
+
+test_that(".chr_to_lgl() converts TRUE/T strings to TRUE (#218, #237)", {
+  res <- .chr_to_lgl(c("TRUE", "true", "T", "t"))
+  expect_identical(res[["result"]], c(TRUE, TRUE, TRUE, TRUE))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_lgl() converts FALSE/F strings to FALSE (#218, #237)", {
+  res <- .chr_to_lgl(c("FALSE", "false", "F", "f"))
+  expect_identical(res[["result"]], c(FALSE, FALSE, FALSE, FALSE))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_lgl() passes NA through as valid (#218, #237)", {
+  res <- .chr_to_lgl(NA_character_)
+  expect_identical(res[["result"]], NA)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".chr_to_lgl() converts numeric strings (#218, #237)", {
+  res <- .chr_to_lgl(c("0", "1", "-1", "1.5"))
+  expect_identical(res[["result"]], c(FALSE, TRUE, TRUE, TRUE))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
+})
+
+test_that(".chr_to_lgl() marks invalid strings as not valid (#218, #237)", {
+  res <- .chr_to_lgl(c("a", "", "NaN"))
+  expect_identical(res[["result"]], c(NA, NA, NA))
+  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
+})
+
+test_that(".chr_are_lglish() flags strings that can't be logical (#noissue)", {
+  expect_identical(
+    .chr_are_lglish(c("TRUE", "f", "1", "a", NA)),
+    c(TRUE, TRUE, TRUE, FALSE, TRUE)
+  )
+})
+
+# chr -> time ------------------------------------------------------------------
+
+test_that(".chr_to_time() parses RFC 3339 times (#440)", {
+  expect_identical(
+    .chr_to_time(c("01:00:00Z", "bad")),
+    list(result = c(3600, NA), valid = c(TRUE, FALSE))
+  )
+})
+
+# cpx -> dbl -------------------------------------------------------------------
+
+test_that(".cpx_to_dbl() extracts real part when Im is zero (#226, #237)", {
+  res <- .cpx_to_dbl(c(1 + 0i, -2 + 0i))
+  expect_identical(res[["result"]], c(1.0, -2.0))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".cpx_to_dbl() passes NA complex through as NA_real; valid TRUE (#226, #237)", {
+  res <- .cpx_to_dbl(NA_complex_)
+  expect_identical(res[["result"]], NA_real_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".cpx_to_dbl() returns real part and valid FALSE for non-zero Im (#226, #237)", {
+  res <- .cpx_to_dbl(1 + 2i)
+  expect_identical(res[["result"]], 1.0)
+  expect_identical(res[["valid"]], FALSE)
+})
+
+test_that(".cpx_are_dblish() flags non-zero imaginary parts (#noissue)", {
+  expect_identical(
+    .cpx_are_dblish(c(1 + 0i, 1 + 1i, NA)),
+    c(TRUE, FALSE, TRUE)
+  )
+})
+
+# cpx -> int -------------------------------------------------------------------
+
+test_that(".cpx_to_int() converts whole-number complex with Im 0 (#226, #237)", {
+  res <- .cpx_to_int(c(1 + 0i, -3 + 0i))
+  expect_identical(res[["result"]], c(1L, -3L))
+  expect_false(any(res[["non_number"]]))
+  expect_false(any(res[["bad_precision"]]))
+})
+
+test_that(".cpx_to_int() passes NA complex through; flags FALSE (#226, #237)", {
+  res <- .cpx_to_int(NA_complex_)
+  expect_identical(res[["result"]], NA_integer_)
+  expect_identical(res[["non_number"]], FALSE)
+  expect_identical(res[["bad_precision"]], FALSE)
+})
+
+test_that(".cpx_to_int() marks non-zero Im as non_number (#226, #237)", {
+  res <- .cpx_to_int(1 + 2i)
+  expect_identical(res[["result"]], NA_integer_)
+  expect_identical(res[["non_number"]], TRUE)
+})
+
+test_that(".cpx_to_int() marks fractional real part as bad_precision (#226, #237)", {
+  res <- .cpx_to_int(1.5 + 0i)
+  expect_identical(res[["result"]], NA_integer_)
+  expect_identical(res[["bad_precision"]], TRUE)
+})
+
+test_that(".cpx_are_intish() flags fractional or imaginary values (#noissue)", {
+  expect_identical(
+    .cpx_are_intish(c(1 + 0i, 1.5 + 0i, 1 + 1i, NA)),
+    c(TRUE, FALSE, FALSE, TRUE)
+  )
+})
+
+# dbl -> chr -------------------------------------------------------------------
+
+test_that(".dbl_to_chr() converts doubles to character (#noissue)", {
+  res <- .dbl_to_chr(c(1.5, -3.14, NA_real_))
+  expect_identical(res[["result"]], c("1.5", "-3.14", NA_character_))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".dbl_are_chrish() returns all TRUE (#noissue)", {
+  expect_identical(.dbl_are_chrish(c(1.5, NA_real_, Inf)), rep(TRUE, 3))
 })
 
 # dbl -> int -------------------------------------------------------------------
@@ -359,176 +433,26 @@ test_that(".dbl_are_lglish() returns all TRUE (#218, #237)", {
   expect_identical(.dbl_are_lglish(c(0.0, 1.0, NA_real_, NaN)), rep(TRUE, 4))
 })
 
-# dbl -> chr -------------------------------------------------------------------
+# fct -> chr -------------------------------------------------------------------
 
-test_that(".dbl_to_chr() converts doubles to character (#noissue)", {
-  res <- .dbl_to_chr(c(1.5, -3.14, NA_real_))
-  expect_identical(res[["result"]], c("1.5", "-3.14", NA_character_))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".dbl_are_chrish() returns all TRUE (#noissue)", {
-  expect_identical(.dbl_are_chrish(c(1.5, NA_real_, Inf)), rep(TRUE, 3))
-})
-
-# int -> dbl -------------------------------------------------------------------
-
-test_that(".int_to_dbl() converts integers to doubles; valid always TRUE (#226, #237)", {
-  res <- .int_to_dbl(c(1L, 2L, -3L, 0L))
-  expect_identical(res[["result"]], c(1.0, 2.0, -3.0, 0.0))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
-})
-
-test_that(".int_to_dbl() passes NA through; valid TRUE (#226, #237)", {
-  res <- .int_to_dbl(NA_integer_)
-  expect_identical(res[["result"]], NA_real_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".int_are_dblish() returns all TRUE (#226, #237)", {
-  expect_identical(.int_are_dblish(c(1L, NA_integer_, 0L)), rep(TRUE, 3))
-})
-
-# int -> chr -------------------------------------------------------------------
-
-test_that(".int_to_chr() converts integers to character (#noissue)", {
-  res <- .int_to_chr(c(1L, -3L, NA_integer_))
-  expect_identical(res[["result"]], c("1", "-3", NA_character_))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".int_are_chrish() returns all TRUE (#noissue)", {
-  expect_identical(.int_are_chrish(c(1L, NA_integer_, 0L)), rep(TRUE, 3))
-})
-
-# int -> fct -------------------------------------------------------------------
-
-test_that(".int_to_fct() marks integers not matching any level as not valid (#noissue)", {
-  res <- .int_to_fct(5L, c("1", "2"), FALSE)
-  expect_true(is.na(res[["result"]]))
+test_that(".fct_to_chr() handles a malformed factor code gracefully (#noissue)", {
+  # A factor with a code that exceeds the number of levels is malformed.
+  bad_fct <- structure(3L, levels = c("a", "b"), class = "factor")
+  res <- .fct_to_chr(bad_fct)
+  expect_identical(res[["result"]], NA_character_)
   expect_identical(res[["valid"]], FALSE)
 })
 
-# lgl -> dbl -------------------------------------------------------------------
-
-test_that(".lgl_to_dbl() converts TRUE to 1.0; valid TRUE (#226, #237)", {
-  res <- .lgl_to_dbl(TRUE)
-  expect_identical(res[["result"]], 1.0)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_to_dbl() converts FALSE to 0.0; valid TRUE (#226, #237)", {
-  res <- .lgl_to_dbl(FALSE)
-  expect_identical(res[["result"]], 0.0)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_to_dbl() passes NA through; valid TRUE (#226, #237)", {
-  res <- .lgl_to_dbl(NA)
-  expect_identical(res[["result"]], NA_real_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_are_dblish() returns all TRUE (#226, #237)", {
-  expect_identical(.lgl_are_dblish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
-})
-
-# lgl -> int -------------------------------------------------------------------
-
-test_that(".lgl_to_int() converts TRUE to 1L; valid TRUE (#226, #237)", {
-  res <- .lgl_to_int(TRUE)
-  expect_identical(res[["result"]], 1L)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_to_int() converts FALSE to 0L; valid TRUE (#226, #237)", {
-  res <- .lgl_to_int(FALSE)
-  expect_identical(res[["result"]], 0L)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_to_int() passes NA through; valid TRUE (#226, #237)", {
-  res <- .lgl_to_int(NA)
-  expect_identical(res[["result"]], NA_integer_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lgl_are_intish() returns all TRUE (#237)", {
-  expect_identical(.lgl_are_intish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
-})
-
-# lgl -> chr -------------------------------------------------------------------
-
-test_that(".lgl_to_chr() converts logicals to character (#noissue)", {
-  res <- .lgl_to_chr(c(TRUE, FALSE, NA))
-  expect_identical(res[["result"]], c("TRUE", "FALSE", NA_character_))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".lgl_are_chrish() returns all TRUE (#noissue)", {
-  expect_identical(.lgl_are_chrish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
-})
-
-# cpx -> dbl -------------------------------------------------------------------
-
-test_that(".cpx_to_dbl() extracts real part when Im is zero (#226, #237)", {
-  res <- .cpx_to_dbl(c(1 + 0i, -2 + 0i))
-  expect_identical(res[["result"]], c(1.0, -2.0))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".cpx_to_dbl() passes NA complex through as NA_real; valid TRUE (#226, #237)", {
-  res <- .cpx_to_dbl(NA_complex_)
-  expect_identical(res[["result"]], NA_real_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".cpx_to_dbl() returns real part and valid FALSE for non-zero Im (#226, #237)", {
-  res <- .cpx_to_dbl(1 + 2i)
-  expect_identical(res[["result"]], 1.0)
-  expect_identical(res[["valid"]], FALSE)
-})
-
-test_that(".cpx_are_dblish() flags non-zero imaginary parts (#noissue)", {
+test_that(".fct_are_chrish() returns TRUE for valid and NA codes (#noissue)", {
   expect_identical(
-    .cpx_are_dblish(c(1 + 0i, 1 + 1i, NA)),
-    c(TRUE, FALSE, TRUE)
+    .fct_are_chrish(factor(c("a", "b", NA))),
+    c(TRUE, TRUE, TRUE)
   )
 })
 
-# cpx -> int -------------------------------------------------------------------
-
-test_that(".cpx_to_int() converts whole-number complex with Im 0 (#226, #237)", {
-  res <- .cpx_to_int(c(1 + 0i, -3 + 0i))
-  expect_identical(res[["result"]], c(1L, -3L))
-  expect_false(any(res[["non_number"]]))
-  expect_false(any(res[["bad_precision"]]))
-})
-
-test_that(".cpx_to_int() passes NA complex through; flags FALSE (#226, #237)", {
-  res <- .cpx_to_int(NA_complex_)
-  expect_identical(res[["result"]], NA_integer_)
-  expect_identical(res[["non_number"]], FALSE)
-  expect_identical(res[["bad_precision"]], FALSE)
-})
-
-test_that(".cpx_to_int() marks non-zero Im as non_number (#226, #237)", {
-  res <- .cpx_to_int(1 + 2i)
-  expect_identical(res[["result"]], NA_integer_)
-  expect_identical(res[["non_number"]], TRUE)
-})
-
-test_that(".cpx_to_int() marks fractional real part as bad_precision (#226, #237)", {
-  res <- .cpx_to_int(1.5 + 0i)
-  expect_identical(res[["result"]], NA_integer_)
-  expect_identical(res[["bad_precision"]], TRUE)
-})
-
-test_that(".cpx_are_intish() flags fractional or imaginary values (#noissue)", {
-  expect_identical(
-    .cpx_are_intish(c(1 + 0i, 1.5 + 0i, 1 + 1i, NA)),
-    c(TRUE, FALSE, FALSE, TRUE)
-  )
+test_that(".fct_are_chrish() returns FALSE for out-of-range factor codes (#noissue)", {
+  bad_fct <- structure(c(1L, 3L), levels = c("a", "b"), class = "factor")
+  expect_identical(.fct_are_chrish(bad_fct), c(TRUE, FALSE))
 })
 
 # fct -> dbl -------------------------------------------------------------------
@@ -555,6 +479,39 @@ test_that(".fct_are_dblish() flags levels that aren't numbers (#noissue)", {
   expect_identical(
     .fct_are_dblish(factor(c("1.5", "a", NA))),
     c(TRUE, FALSE, TRUE)
+  )
+})
+
+# fct -> fct -------------------------------------------------------------------
+
+test_that(".fct_are_fctish() returns all TRUE when levels is NULL (#226, #237)", {
+  expect_identical(
+    .fct_are_fctish(factor(c("a", "b"))),
+    c(TRUE, TRUE)
+  )
+})
+
+test_that(".fct_are_fctish() checks factor level membership in target levels (#226, #237)", {
+  f <- factor(c("a", "b", "c"))
+  expect_identical(
+    .fct_are_fctish(f, levels = c("a", "b")),
+    c(TRUE, TRUE, FALSE)
+  )
+})
+
+test_that(".fct_are_fctish() treats NA as fctish regardless of levels (#226, #237)", {
+  f <- factor(c("a", NA))
+  expect_identical(
+    .fct_are_fctish(f, levels = c("a", "b")),
+    c(TRUE, TRUE)
+  )
+})
+
+test_that(".fct_are_fctish() treats to_na values as fctish (#noissue)", {
+  f <- factor(c("a", "z", NA))
+  expect_identical(
+    .fct_are_fctish(f, levels = c("a", "b"), to_na = "z"),
+    c(TRUE, TRUE, TRUE)
   )
 })
 
@@ -621,59 +578,164 @@ test_that(".fct_are_lglish() flags levels that aren't logical (#noissue)", {
   )
 })
 
-# fct -> fct -------------------------------------------------------------------
+# int -> chr -------------------------------------------------------------------
 
-test_that(".fct_are_fctish() returns all TRUE when levels is NULL (#226, #237)", {
-  expect_identical(
-    .fct_are_fctish(factor(c("a", "b"))),
-    c(TRUE, TRUE)
-  )
+test_that(".int_to_chr() converts integers to character (#noissue)", {
+  res <- .int_to_chr(c(1L, -3L, NA_integer_))
+  expect_identical(res[["result"]], c("1", "-3", NA_character_))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
 })
 
-test_that(".fct_are_fctish() checks factor level membership in target levels (#226, #237)", {
-  f <- factor(c("a", "b", "c"))
-  expect_identical(
-    .fct_are_fctish(f, levels = c("a", "b")),
-    c(TRUE, TRUE, FALSE)
-  )
+test_that(".int_are_chrish() returns all TRUE (#noissue)", {
+  expect_identical(.int_are_chrish(c(1L, NA_integer_, 0L)), rep(TRUE, 3))
 })
 
-test_that(".fct_are_fctish() treats NA as fctish regardless of levels (#226, #237)", {
-  f <- factor(c("a", NA))
-  expect_identical(
-    .fct_are_fctish(f, levels = c("a", "b")),
-    c(TRUE, TRUE)
-  )
+# int -> dbl -------------------------------------------------------------------
+
+test_that(".int_to_dbl() converts integers to doubles; valid always TRUE (#226, #237)", {
+  res <- .int_to_dbl(c(1L, 2L, -3L, 0L))
+  expect_identical(res[["result"]], c(1.0, 2.0, -3.0, 0.0))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE, TRUE))
 })
 
-test_that(".fct_are_fctish() treats to_na values as fctish (#noissue)", {
-  f <- factor(c("a", "z", NA))
-  expect_identical(
-    .fct_are_fctish(f, levels = c("a", "b"), to_na = "z"),
-    c(TRUE, TRUE, TRUE)
-  )
+test_that(".int_to_dbl() passes NA through; valid TRUE (#226, #237)", {
+  res <- .int_to_dbl(NA_integer_)
+  expect_identical(res[["result"]], NA_real_)
+  expect_identical(res[["valid"]], TRUE)
 })
 
-# fct -> chr -------------------------------------------------------------------
+test_that(".int_are_dblish() returns all TRUE (#226, #237)", {
+  expect_identical(.int_are_dblish(c(1L, NA_integer_, 0L)), rep(TRUE, 3))
+})
 
-test_that(".fct_to_chr() handles a malformed factor code gracefully (#noissue)", {
-  # A factor with a code that exceeds the number of levels is malformed.
-  bad_fct <- structure(3L, levels = c("a", "b"), class = "factor")
-  res <- .fct_to_chr(bad_fct)
+# int -> fct -------------------------------------------------------------------
+
+test_that(".int_to_fct() marks integers not matching any level as not valid (#noissue)", {
+  res <- .int_to_fct(5L, c("1", "2"), FALSE)
+  expect_true(is.na(res[["result"]]))
+  expect_identical(res[["valid"]], FALSE)
+})
+
+# lgl -> chr -------------------------------------------------------------------
+
+test_that(".lgl_to_chr() converts logicals to character (#noissue)", {
+  res <- .lgl_to_chr(c(TRUE, FALSE, NA))
+  expect_identical(res[["result"]], c("TRUE", "FALSE", NA_character_))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".lgl_are_chrish() returns all TRUE (#noissue)", {
+  expect_identical(.lgl_are_chrish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
+})
+
+# lgl -> dbl -------------------------------------------------------------------
+
+test_that(".lgl_to_dbl() converts TRUE to 1.0; valid TRUE (#226, #237)", {
+  res <- .lgl_to_dbl(TRUE)
+  expect_identical(res[["result"]], 1.0)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_to_dbl() converts FALSE to 0.0; valid TRUE (#226, #237)", {
+  res <- .lgl_to_dbl(FALSE)
+  expect_identical(res[["result"]], 0.0)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_to_dbl() passes NA through; valid TRUE (#226, #237)", {
+  res <- .lgl_to_dbl(NA)
+  expect_identical(res[["result"]], NA_real_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_are_dblish() returns all TRUE (#226, #237)", {
+  expect_identical(.lgl_are_dblish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
+})
+
+# lgl -> int -------------------------------------------------------------------
+
+test_that(".lgl_to_int() converts TRUE to 1L; valid TRUE (#226, #237)", {
+  res <- .lgl_to_int(TRUE)
+  expect_identical(res[["result"]], 1L)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_to_int() converts FALSE to 0L; valid TRUE (#226, #237)", {
+  res <- .lgl_to_int(FALSE)
+  expect_identical(res[["result"]], 0L)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_to_int() passes NA through; valid TRUE (#226, #237)", {
+  res <- .lgl_to_int(NA)
+  expect_identical(res[["result"]], NA_integer_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lgl_are_intish() returns all TRUE (#237)", {
+  expect_identical(.lgl_are_intish(c(TRUE, FALSE, NA)), rep(TRUE, 3))
+})
+
+# lst -> chr -------------------------------------------------------------------
+
+test_that(".lst_to_chr() passes character scalars through; valid TRUE (#226, #237)", {
+  res <- .lst_to_chr(list("a", "b", "c"))
+  expect_identical(res[["result"]], c("a", "b", "c"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".lst_to_chr() passes NA_character_ through; valid TRUE (#226, #237)", {
+  res <- .lst_to_chr(list(NA_character_))
+  expect_identical(res[["result"]], NA_character_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lst_to_chr() converts non-character atomic scalars to strings (#226, #237, #239)", {
+  res <- .lst_to_chr(list(1.0, 1L, TRUE))
+  expect_identical(res[["result"]], c("1", "1", "TRUE"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".lst_to_chr() converts factor elements via their level labels (#226, #237, #239)", {
+  res <- .lst_to_chr(list(factor("a")))
+  expect_identical(res[["result"]], "a")
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lst_to_chr() unpacks a one-element list with a character vector (#237)", {
+  res <- .lst_to_chr(list(c("a", "b")))
+  expect_identical(res[["result"]], c("a", "b"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".lst_to_chr() marks non-character single-element vectors as not valid (#226, #237)", {
+  res <- .lst_to_chr(list(c(1L, 2L, 3L)))
   expect_identical(res[["result"]], NA_character_)
   expect_identical(res[["valid"]], FALSE)
 })
 
-test_that(".fct_are_chrish() returns TRUE for valid and NA codes (#noissue)", {
-  expect_identical(
-    .fct_are_chrish(factor(c("a", "b", NA))),
-    c(TRUE, TRUE, TRUE)
-  )
+test_that(".lst_to_chr() marks non-scalar elements in multi-element lists as not valid (#226, #237)", {
+  res <- .lst_to_chr(list(c("a", "b"), "c"))
+  expect_identical(res[["result"]], c(NA_character_, "c"))
+  expect_identical(res[["valid"]], c(FALSE, TRUE))
 })
 
-test_that(".fct_are_chrish() returns FALSE for out-of-range factor codes (#noissue)", {
-  bad_fct <- structure(c(1L, 3L), levels = c("a", "b"), class = "factor")
-  expect_identical(.fct_are_chrish(bad_fct), c(TRUE, FALSE))
+test_that(".lst_to_chr() unwraps singly-nested lists (#239)", {
+  res <- .lst_to_chr(list(list("a"), "b"))
+  expect_identical(res[["result"]], c("a", "b"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".lst_to_chr() marks multiply-nested lists as not valid (#239)", {
+  res <- .lst_to_chr(list(list("a", "b"), "c"))
+  expect_identical(res[["result"]], c(NA_character_, "c"))
+  expect_identical(res[["valid"]], c(FALSE, TRUE))
+})
+
+test_that(".lst_to_chr() marks raw scalar elements as not valid (#noissue)", {
+  res <- .lst_to_chr(list(as.raw(1)))
+  expect_identical(res[["result"]], NA_character_)
+  expect_identical(res[["valid"]], FALSE)
 })
 
 # lst -> dbl -------------------------------------------------------------------
@@ -807,6 +869,76 @@ test_that(".lst_to_dbl() marks NaN strings as not valid (#noissue)", {
   res <- .lst_to_dbl(list("NaN"))
   expect_identical(res[["result"]], NA_real_)
   expect_identical(res[["valid"]], FALSE)
+})
+
+# lst -> fct -------------------------------------------------------------------
+
+test_that(".lst_to_fct() passes character scalars through; valid TRUE (#226, #237)", {
+  res <- .lst_to_fct(list("a", "b", "c"))
+  expect_identical(res[["result"]], c("a", "b", "c"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".lst_to_fct() passes NA_character_ through; valid TRUE (#226, #237)", {
+  res <- .lst_to_fct(list(NA_character_))
+  expect_identical(res[["result"]], NA_character_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lst_to_fct() marks non-character scalars as not valid (#226, #237)", {
+  res <- .lst_to_fct(list(1.0, 1L, TRUE))
+  expect_identical(
+    res[["result"]],
+    c(NA_character_, NA_character_, NA_character_)
+  )
+  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
+})
+
+test_that(".lst_to_fct() marks factor elements as valid (#226, #237)", {
+  res <- .lst_to_fct(list(factor("a")))
+  expect_identical(res[["result"]], "a")
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lst_to_fct() treats NA factor element as NA_character_ and valid (#noissue)", {
+  res <- .lst_to_fct(list(factor(NA_character_)))
+  expect_identical(res[["result"]], NA_character_)
+  expect_identical(res[["valid"]], TRUE)
+})
+
+test_that(".lst_to_fct() unpacks a one-element list with a character vector (#237)", {
+  res <- .lst_to_fct(list(c("a", "b")))
+  expect_identical(res[["result"]], c("a", "b"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".lst_to_fct() unpacks a one-element list with a factor (#237)", {
+  res <- .lst_to_fct(list(factor(c("x", "y", "z"))))
+  expect_identical(res[["result"]], c("x", "y", "z"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
+})
+
+test_that(".lst_to_fct() marks non-character/factor single-element vectors as not valid (#226, #237)", {
+  res <- .lst_to_fct(list(c(1L, 2L, 3L)))
+  expect_identical(res[["result"]], NA_character_)
+  expect_identical(res[["valid"]], FALSE)
+})
+
+test_that(".lst_to_fct() marks non-scalar elements in multi-element lists as not valid (#226, #237)", {
+  res <- .lst_to_fct(list(c("a", "b"), "c"))
+  expect_identical(res[["result"]], c(NA_character_, "c"))
+  expect_identical(res[["valid"]], c(FALSE, TRUE))
+})
+
+test_that(".lst_to_fct() unwraps singly-nested lists (#239)", {
+  res <- .lst_to_fct(list(list("a"), "b"))
+  expect_identical(res[["result"]], c("a", "b"))
+  expect_identical(res[["valid"]], c(TRUE, TRUE))
+})
+
+test_that(".lst_to_fct() marks multiply-nested lists as not valid (#239)", {
+  res <- .lst_to_fct(list(list("a", "b"), "c"))
+  expect_identical(res[["valid"]], c(FALSE, TRUE))
 })
 
 # lst -> int -------------------------------------------------------------------
@@ -1099,68 +1231,9 @@ test_that(".lst_to_lgl() marks NaN numeric strings as not valid (#noissue)", {
   expect_identical(res[["valid"]], FALSE)
 })
 
-# lst -> chr -------------------------------------------------------------------
+# stbl_to ----------------------------------------------------------------------
 
-test_that(".lst_to_chr() passes character scalars through; valid TRUE (#226, #237)", {
-  res <- .lst_to_chr(list("a", "b", "c"))
-  expect_identical(res[["result"]], c("a", "b", "c"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".lst_to_chr() passes NA_character_ through; valid TRUE (#226, #237)", {
-  res <- .lst_to_chr(list(NA_character_))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lst_to_chr() converts non-character atomic scalars to strings (#226, #237, #239)", {
-  res <- .lst_to_chr(list(1.0, 1L, TRUE))
-  expect_identical(res[["result"]], c("1", "1", "TRUE"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".lst_to_chr() converts factor elements via their level labels (#226, #237, #239)", {
-  res <- .lst_to_chr(list(factor("a")))
-  expect_identical(res[["result"]], "a")
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lst_to_chr() unpacks a one-element list with a character vector (#237)", {
-  res <- .lst_to_chr(list(c("a", "b")))
-  expect_identical(res[["result"]], c("a", "b"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".lst_to_chr() marks non-character single-element vectors as not valid (#226, #237)", {
-  res <- .lst_to_chr(list(c(1L, 2L, 3L)))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], FALSE)
-})
-
-test_that(".lst_to_chr() marks non-scalar elements in multi-element lists as not valid (#226, #237)", {
-  res <- .lst_to_chr(list(c("a", "b"), "c"))
-  expect_identical(res[["result"]], c(NA_character_, "c"))
-  expect_identical(res[["valid"]], c(FALSE, TRUE))
-})
-
-test_that(".lst_to_chr() unwraps singly-nested lists (#239)", {
-  res <- .lst_to_chr(list(list("a"), "b"))
-  expect_identical(res[["result"]], c("a", "b"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".lst_to_chr() marks multiply-nested lists as not valid (#239)", {
-  res <- .lst_to_chr(list(list("a", "b"), "c"))
-  expect_identical(res[["result"]], c(NA_character_, "c"))
-  expect_identical(res[["valid"]], c(FALSE, TRUE))
-})
-
-test_that(".lst_to_chr() marks raw scalar elements as not valid (#noissue)", {
-  res <- .lst_to_chr(list(as.raw(1)))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], FALSE)
-})
-
+# error context
 test_that(".stbl_to() uses x_arg and call when supplied (#369, #377)", {
   .stbl_to("a", logical(), x_arg = "my_arg", call = quote(my_fn())) |>
     expect_pkg_error_snapshot("stbl", "incompatible_values", "logical")
@@ -1176,6 +1249,336 @@ test_that(".stbl_to() doesn't derive a to_arg when it is NULL (#371, #377)", {
     expect_pkg_error_snapshot("stbl", "incompatible_values", "logical")
 })
 
+# passthrough: same type returns x unchanged
+test_that(".stbl_to() returns lgl unchanged when to is lgl", {
+  expect_identical(.stbl_to(c(TRUE, FALSE, NA), TRUE), c(TRUE, FALSE, NA))
+})
+
+test_that(".stbl_to() returns int unchanged when to is int", {
+  expect_identical(.stbl_to(1L, 0L), 1L)
+})
+
+test_that(".stbl_to() returns chr unchanged when to is chr", {
+  expect_identical(.stbl_to("a", ""), "a")
+})
+
+# NULL passes through
+test_that(".stbl_to() passes NULL through for all target types", {
+  expect_null(.stbl_to(NULL, TRUE))
+  expect_null(.stbl_to(NULL, 1L))
+  expect_null(.stbl_to(NULL, 1.0))
+  expect_null(.stbl_to(NULL, ""))
+})
+
+# conversions
+test_that(".stbl_to() converts int to lgl", {
+  expect_identical(.stbl_to(c(0L, 1L, NA_integer_), TRUE), c(FALSE, TRUE, NA))
+})
+
+test_that(".stbl_to() converts dbl to lgl", {
+  expect_identical(.stbl_to(c(0.0, 1.5, NA_real_), TRUE), c(FALSE, TRUE, NA))
+})
+
+test_that(".stbl_to() converts chr to lgl", {
+  expect_identical(
+    .stbl_to(c("TRUE", "FALSE", "T", "F"), TRUE),
+    c(TRUE, FALSE, TRUE, FALSE)
+  )
+})
+
+test_that(".stbl_to() errors on non-convertible chr to lgl (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to("a", TRUE),
+    "stbl",
+    "incompatible_values",
+    "logical"
+  )
+})
+
+test_that(".stbl_to() converts factor to lgl", {
+  expect_identical(.stbl_to(factor(c("TRUE", "FALSE")), TRUE), c(TRUE, FALSE))
+})
+
+test_that(".stbl_to() converts list to lgl", {
+  expect_identical(.stbl_to(list(TRUE, 0L, 1.0), TRUE), c(TRUE, FALSE, TRUE))
+})
+
+test_that(".stbl_to() converts lgl to int", {
+  expect_identical(.stbl_to(c(TRUE, FALSE, NA), 0L), c(1L, 0L, NA_integer_))
+})
+
+test_that(".stbl_to() converts whole-number dbl to int", {
+  expect_identical(.stbl_to(c(1.0, 2.0), 0L), c(1L, 2L))
+})
+
+test_that(".stbl_to() errors on fractional dbl to int (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(1.5, 0L),
+    "stbl",
+    "incompatible_values",
+    "integer"
+  )
+})
+
+test_that(".stbl_to() converts chr integer strings to int", {
+  expect_identical(.stbl_to(c("1", "2"), 0L), c(1L, 2L))
+})
+
+test_that(".stbl_to() converts factor integer levels to int", {
+  expect_identical(.stbl_to(factor(c("1", "2")), 0L), c(1L, 2L))
+})
+
+test_that(".stbl_to() converts list to int", {
+  expect_identical(.stbl_to(list(1L, TRUE), 0L), c(1L, 1L))
+})
+
+test_that(".stbl_to() converts cpx with Im == 0 to int", {
+  expect_identical(.stbl_to(c(1 + 0i, -3 + 0i), 0L), c(1L, -3L))
+})
+
+test_that(".stbl_to() errors on cpx with Im != 0 to int (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(1 + 2i, 0L),
+    "stbl",
+    "incompatible_values",
+    "integer"
+  )
+})
+
+test_that(".stbl_to() errors on fractional cpx to int (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(1.5 + 0i, 0L),
+    "stbl",
+    "incompatible_values",
+    "integer"
+  )
+})
+
+test_that(".stbl_to() converts int to dbl", {
+  expect_identical(.stbl_to(c(1L, 2L, NA_integer_), 0.0), c(1.0, 2.0, NA_real_))
+})
+
+test_that(".stbl_to() converts lgl to dbl", {
+  expect_identical(.stbl_to(c(TRUE, FALSE, NA), 0.0), c(1.0, 0.0, NA_real_))
+})
+
+test_that(".stbl_to() converts chr numeric strings to dbl", {
+  expect_identical(.stbl_to(c("1.5", "-3.14"), 0.0), c(1.5, -3.14))
+})
+
+test_that(".stbl_to() errors on non-numeric chr to dbl (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to("a", 0.0),
+    "stbl",
+    "incompatible_values",
+    "double"
+  )
+})
+
+test_that(".stbl_to() converts factor numeric levels to dbl", {
+  expect_identical(.stbl_to(factor(c("1.5", "2.0")), 0.0), c(1.5, 2.0))
+})
+
+test_that(".stbl_to() converts list to dbl", {
+  expect_identical(.stbl_to(list(1.0, 2L), 0.0), c(1.0, 2.0))
+})
+
+test_that(".stbl_to() converts cpx with Im == 0 to dbl", {
+  expect_identical(.stbl_to(c(1 + 0i, -2 + 0i), 0.0), c(1.0, -2.0))
+})
+
+test_that(".stbl_to() errors on cpx with Im != 0 to dbl (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(1 + 2i, 0.0),
+    "stbl",
+    "incompatible_values",
+    "double"
+  )
+})
+
+test_that(".stbl_to() converts int to chr", {
+  expect_identical(
+    .stbl_to(c(1L, -3L, NA_integer_), ""),
+    c("1", "-3", NA_character_)
+  )
+})
+
+test_that(".stbl_to() converts dbl to chr", {
+  expect_identical(.stbl_to(c(1.5, NA_real_), ""), c("1.5", NA_character_))
+})
+
+test_that(".stbl_to() converts lgl to chr", {
+  expect_identical(
+    .stbl_to(c(TRUE, FALSE, NA), ""),
+    c("TRUE", "FALSE", NA_character_)
+  )
+})
+
+test_that(".stbl_to() converts factor to chr", {
+  expect_identical(.stbl_to(factor(c("a", "b")), ""), c("a", "b"))
+})
+
+# delegation to the R-level to()
+test_that(".stbl_to() converts to list via R-level to() (#366)", {
+  expect_identical(.stbl_to(1:3, list()), as.list(1:3))
+})
+
+test_that(".stbl_to() converts chr to Date via R-level to() (#366)", {
+  expect_identical(
+    .stbl_to("2024-01-01", as.Date("2024-01-01")),
+    as.Date("2024-01-01")
+  )
+})
+
+test_that(".stbl_to() converts chr to POSIXct via R-level to() (#366)", {
+  expect_identical(
+    .stbl_to("2024-01-01T12:00:00Z", as.POSIXct("2024-01-01", tz = "UTC")),
+    as.POSIXct("2024-01-01 12:00:00", tz = "UTC")
+  )
+})
+
+test_that(".stbl_to() falls back to vctrs for unknown targets (#367)", {
+  proto <- as.difftime(1, units = "days")
+  expect_identical(.stbl_to(proto, proto), proto)
+})
+
+test_that(".stbl_to() errors for unsupported target types (#367, #401)", {
+  expect_pkg_error_classes(
+    .stbl_to(1L, as.raw(1L)),
+    "stbl",
+    "coerce",
+    "raw"
+  )
+})
+
+test_that(".stbl_to() routes matrix targets through R-level to() (#366)", {
+  result <- .stbl_to(1:4, matrix(0L, 2, 2))
+  # vctrs recycles to size-4 rows; the point is that dims are preserved.
+  expect_identical(dim(result), c(4L, 2L))
+  expect_identical(result[, 1], 1:4)
+})
+
+test_that(".stbl_to() treats language-valued input as data (#366)", {
+  given <- quote(a + b)
+  result <- .stbl_to(given, list())
+  expect_identical(result, to(given, list()))
+})
+
+# factor targets
+test_that(".stbl_to() converts chr to fct, inferring levels", {
+  out <- .stbl_to(c("b", "a", "b"), factor())
+  expect_s3_class(out, "factor")
+  expect_identical(as.character(out), c("b", "a", "b"))
+  expect_identical(levels(out), c("a", "b"))
+})
+
+test_that(".stbl_to() converts chr to fct, respecting levels from `to`", {
+  out <- .stbl_to(c("a", "b"), factor(NA_character_, levels = c("b", "a")))
+  expect_identical(levels(out), c("b", "a"))
+  expect_identical(as.character(out), c("a", "b"))
+})
+
+test_that(".stbl_to() errors on chr to fct when value not in levels (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to("c", factor(NA_character_, levels = c("a", "b"))),
+    "stbl",
+    "fct_levels"
+  )
+})
+
+test_that(".stbl_to() converts int to fct, respecting levels from `to`", {
+  out <- .stbl_to(c(1L, 2L), factor(NA_character_, levels = c("2", "1")))
+  expect_identical(levels(out), c("2", "1"))
+})
+
+test_that(".stbl_to() converts dbl to fct, inferring levels", {
+  out <- .stbl_to(c(1.5, 2.5), factor())
+  expect_s3_class(out, "factor")
+  expect_identical(as.character(out), c("1.5", "2.5"))
+})
+
+test_that(".stbl_to() converts lgl to fct, inferring levels", {
+  out <- .stbl_to(c(TRUE, FALSE), factor())
+  expect_s3_class(out, "factor")
+  expect_identical(as.character(out), c("TRUE", "FALSE"))
+})
+
+test_that(".stbl_to() converts fct to fct, respecting levels from `to`", {
+  out <- .stbl_to(
+    factor(c("a", "b")),
+    factor(NA_character_, levels = c("b", "a"))
+  )
+  expect_identical(levels(out), c("b", "a"))
+})
+
+test_that(".stbl_to() converts lst to fct, inferring levels", {
+  out <- .stbl_to(list("b", "a"), factor())
+  expect_s3_class(out, "factor")
+  expect_identical(as.character(out), c("b", "a"))
+})
+
+test_that(".stbl_to() produces an ordered factor when `to` is ordered", {
+  out <- .stbl_to(c("a", "b"), ordered(NA_character_, levels = c("a", "b")))
+  expect_s3_class(out, "ordered")
+  expect_identical(levels(out), c("a", "b"))
+})
+
+test_that(".stbl_to() produces an unordered factor when `to` is unordered", {
+  out <- .stbl_to(c("a", "b"), factor(NA_character_, levels = c("a", "b")))
+  expect_false(is.ordered(out))
+})
+
+test_that(".stbl_to() passes NA through in fct conversion", {
+  out <- .stbl_to(c("a", NA_character_), factor())
+  expect_identical(is.na(out), c(FALSE, TRUE))
+})
+
+# unsupported source and target types
+test_that(".stbl_to() errors on raw source -> lgl target (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(as.raw(1), TRUE),
+    "stbl",
+    "coerce",
+    "logical"
+  )
+})
+
+test_that(".stbl_to() errors on raw source -> int target (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(as.raw(1), 1L),
+    "stbl",
+    "coerce",
+    "integer"
+  )
+})
+
+test_that(".stbl_to() errors on raw source -> dbl target (#369)", {
+  expect_pkg_error_classes(
+    .stbl_to(as.raw(1), 1.0),
+    "stbl",
+    "coerce",
+    "double"
+  )
+})
+
+test_that(".stbl_to() matches to() for raw source -> chr target (#369)", {
+  expect_identical(.stbl_to(as.raw(1), ""), to(as.raw(1), character()))
+})
+
+test_that(".stbl_to() matches to() for cpx source -> fct target (#369)", {
+  expect_identical(.stbl_to(1 + 0i, factor()), to(1 + 0i, factor()))
+})
+
+test_that(".stbl_to() errors on raw target (#367, #401)", {
+  expect_pkg_error_classes(
+    .stbl_to(1L, as.raw(0)),
+    "stbl",
+    "coerce",
+    "raw"
+  )
+})
+
+# args (#447)
 test_that(".stbl_to() treats NULL and empty args like no args (#447)", {
   expect_identical(.stbl_to("a", "", args = NULL), "a")
   expect_identical(.stbl_to("a", "", args = list()), "a")
@@ -1211,6 +1614,11 @@ test_that(".stbl_to() rejects a bare function with coerce_function = TRUE (#447)
 
 test_that(".stbl_to() rejects a bare function with coerce_function = FALSE (#447)", {
   .stbl_to(mean, "", args = list(coerce_function = FALSE)) |>
+    expect_pkg_error_classes("stbl", "bad_function")
+})
+
+test_that(".stbl_to() rejects a bare function when args lack coerce_function (#447)", {
+  .stbl_to(mean, "", args = list(allow_null = TRUE)) |>
     expect_pkg_error_classes("stbl", "bad_function")
 })
 
@@ -1280,14 +1688,6 @@ test_that(".stbl_to() respects allow_null in args (#447)", {
   expect_error(
     .stbl_to(NULL, 1L, args = list(allow_null = FALSE)),
     class = "stbl-error-bad_null"
-  )
-})
-
-test_that(".stbl_to() treats language-valued args as data (#447)", {
-  expect_identical(
-    .stbl_to("a", factor(), args = list(levels = c("a", "b"), to_na = "z")) |>
-      levels(),
-    c("a", "b")
   )
 })
 
@@ -1366,441 +1766,6 @@ test_that(".stbl_to() rejects numeric truthy function coercion (#447)", {
     .stbl_to(mean, "", args = list(coerce_function = 0L)),
     "stbl",
     "bad_function"
-  )
-})
-
-# lst -> fct -------------------------------------------------------------------
-
-test_that(".lst_to_fct() passes character scalars through; valid TRUE (#226, #237)", {
-  res <- .lst_to_fct(list("a", "b", "c"))
-  expect_identical(res[["result"]], c("a", "b", "c"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".lst_to_fct() passes NA_character_ through; valid TRUE (#226, #237)", {
-  res <- .lst_to_fct(list(NA_character_))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lst_to_fct() marks non-character scalars as not valid (#226, #237)", {
-  res <- .lst_to_fct(list(1.0, 1L, TRUE))
-  expect_identical(
-    res[["result"]],
-    c(NA_character_, NA_character_, NA_character_)
-  )
-  expect_identical(res[["valid"]], c(FALSE, FALSE, FALSE))
-})
-
-test_that(".lst_to_fct() marks factor elements as valid (#226, #237)", {
-  res <- .lst_to_fct(list(factor("a")))
-  expect_identical(res[["result"]], "a")
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lst_to_fct() treats NA factor element as NA_character_ and valid (#noissue)", {
-  res <- .lst_to_fct(list(factor(NA_character_)))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], TRUE)
-})
-
-test_that(".lst_to_fct() unpacks a one-element list with a character vector (#237)", {
-  res <- .lst_to_fct(list(c("a", "b")))
-  expect_identical(res[["result"]], c("a", "b"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".lst_to_fct() unpacks a one-element list with a factor (#237)", {
-  res <- .lst_to_fct(list(factor(c("x", "y", "z"))))
-  expect_identical(res[["result"]], c("x", "y", "z"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE, TRUE))
-})
-
-test_that(".lst_to_fct() marks non-character/factor single-element vectors as not valid (#226, #237)", {
-  res <- .lst_to_fct(list(c(1L, 2L, 3L)))
-  expect_identical(res[["result"]], NA_character_)
-  expect_identical(res[["valid"]], FALSE)
-})
-
-test_that(".lst_to_fct() marks non-scalar elements in multi-element lists as not valid (#226, #237)", {
-  res <- .lst_to_fct(list(c("a", "b"), "c"))
-  expect_identical(res[["result"]], c(NA_character_, "c"))
-  expect_identical(res[["valid"]], c(FALSE, TRUE))
-})
-
-test_that(".lst_to_fct() unwraps singly-nested lists (#239)", {
-  res <- .lst_to_fct(list(list("a"), "b"))
-  expect_identical(res[["result"]], c("a", "b"))
-  expect_identical(res[["valid"]], c(TRUE, TRUE))
-})
-
-test_that(".lst_to_fct() marks multiply-nested lists as not valid (#239)", {
-  res <- .lst_to_fct(list(list("a", "b"), "c"))
-  expect_identical(res[["valid"]], c(FALSE, TRUE))
-})
-
-# stbl_to ----------------------------------------------------------------------
-
-# passthrough: same type returns x unchanged
-test_that(".stbl_to() returns lgl unchanged when to is lgl", {
-  expect_identical(.stbl_to(c(TRUE, FALSE, NA), TRUE), c(TRUE, FALSE, NA))
-})
-
-test_that(".stbl_to() returns int unchanged when to is int", {
-  expect_identical(.stbl_to(1L, 0L), 1L)
-})
-
-test_that(".stbl_to() returns dbl unchanged when to is dbl", {
-  expect_identical(.stbl_to(1.5, 0.0), 1.5)
-})
-
-test_that(".stbl_to() returns chr unchanged when to is chr", {
-  expect_identical(.stbl_to("a", ""), "a")
-})
-
-# NULL passes through
-test_that(".stbl_to() passes NULL through for all target types", {
-  expect_null(.stbl_to(NULL, TRUE))
-  expect_null(.stbl_to(NULL, 1L))
-  expect_null(.stbl_to(NULL, 1.0))
-  expect_null(.stbl_to(NULL, ""))
-})
-
-# -> logical
-test_that(".stbl_to() converts int to lgl", {
-  expect_identical(.stbl_to(c(0L, 1L, NA_integer_), TRUE), c(FALSE, TRUE, NA))
-})
-
-test_that(".stbl_to() converts dbl to lgl", {
-  expect_identical(.stbl_to(c(0.0, 1.5, NA_real_), TRUE), c(FALSE, TRUE, NA))
-})
-
-test_that(".stbl_to() converts chr to lgl", {
-  expect_identical(
-    .stbl_to(c("TRUE", "FALSE", "T", "F"), TRUE),
-    c(TRUE, FALSE, TRUE, FALSE)
-  )
-})
-
-test_that(".stbl_to() errors on non-convertible chr to lgl (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to("a", TRUE),
-    "stbl",
-    "incompatible_values",
-    "logical"
-  )
-})
-
-test_that(".stbl_to() converts factor to lgl", {
-  expect_identical(.stbl_to(factor(c("TRUE", "FALSE")), TRUE), c(TRUE, FALSE))
-})
-
-test_that(".stbl_to() converts list to lgl", {
-  expect_identical(.stbl_to(list(TRUE, 0L, 1.0), TRUE), c(TRUE, FALSE, TRUE))
-})
-
-# -> integer
-test_that(".stbl_to() converts lgl to int", {
-  expect_identical(.stbl_to(c(TRUE, FALSE, NA), 0L), c(1L, 0L, NA_integer_))
-})
-
-test_that(".stbl_to() converts whole-number dbl to int", {
-  expect_identical(.stbl_to(c(1.0, 2.0), 0L), c(1L, 2L))
-})
-
-test_that(".stbl_to() errors on fractional dbl to int (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(1.5, 0L),
-    "stbl",
-    "incompatible_values",
-    "integer"
-  )
-})
-
-test_that(".stbl_to() converts chr integer strings to int", {
-  expect_identical(.stbl_to(c("1", "2"), 0L), c(1L, 2L))
-})
-
-test_that(".stbl_to() errors on non-number chr to int (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to("a", 0L),
-    "stbl",
-    "incompatible_values",
-    "integer"
-  )
-})
-
-test_that(".stbl_to() converts factor integer levels to int", {
-  expect_identical(.stbl_to(factor(c("1", "2")), 0L), c(1L, 2L))
-})
-
-test_that(".stbl_to() converts list to int", {
-  expect_identical(.stbl_to(list(1L, TRUE), 0L), c(1L, 1L))
-})
-
-test_that(".stbl_to() converts cpx with Im == 0 to int", {
-  expect_identical(.stbl_to(c(1 + 0i, -3 + 0i), 0L), c(1L, -3L))
-})
-
-test_that(".stbl_to() errors on cpx with Im != 0 to int (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(1 + 2i, 0L),
-    "stbl",
-    "incompatible_values",
-    "integer"
-  )
-})
-
-test_that(".stbl_to() errors on fractional cpx to int (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(1.5 + 0i, 0L),
-    "stbl",
-    "incompatible_values",
-    "integer"
-  )
-})
-
-# -> double
-test_that(".stbl_to() converts int to dbl", {
-  expect_identical(.stbl_to(c(1L, 2L, NA_integer_), 0.0), c(1.0, 2.0, NA_real_))
-})
-
-test_that(".stbl_to() converts lgl to dbl", {
-  expect_identical(.stbl_to(c(TRUE, FALSE, NA), 0.0), c(1.0, 0.0, NA_real_))
-})
-
-test_that(".stbl_to() converts chr numeric strings to dbl", {
-  expect_identical(.stbl_to(c("1.5", "-3.14"), 0.0), c(1.5, -3.14))
-})
-
-test_that(".stbl_to() errors on non-numeric chr to dbl (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to("a", 0.0),
-    "stbl",
-    "incompatible_values",
-    "double"
-  )
-})
-
-test_that(".stbl_to() converts factor numeric levels to dbl", {
-  expect_identical(.stbl_to(factor(c("1.5", "2.0")), 0.0), c(1.5, 2.0))
-})
-
-test_that(".stbl_to() converts list to dbl", {
-  expect_identical(.stbl_to(list(1.0, 2L), 0.0), c(1.0, 2.0))
-})
-
-test_that(".stbl_to() converts cpx with Im == 0 to dbl", {
-  expect_identical(.stbl_to(c(1 + 0i, -2 + 0i), 0.0), c(1.0, -2.0))
-})
-
-test_that(".stbl_to() errors on cpx with Im != 0 to dbl (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(1 + 2i, 0.0),
-    "stbl",
-    "incompatible_values",
-    "double"
-  )
-})
-
-# -> character
-test_that(".stbl_to() converts int to chr", {
-  expect_identical(
-    .stbl_to(c(1L, -3L, NA_integer_), ""),
-    c("1", "-3", NA_character_)
-  )
-})
-
-test_that(".stbl_to() converts dbl to chr", {
-  expect_identical(.stbl_to(c(1.5, NA_real_), ""), c("1.5", NA_character_))
-})
-
-test_that(".stbl_to() converts lgl to chr", {
-  expect_identical(
-    .stbl_to(c(TRUE, FALSE, NA), ""),
-    c("TRUE", "FALSE", NA_character_)
-  )
-})
-
-test_that(".stbl_to() converts factor to chr", {
-  expect_identical(.stbl_to(factor(c("a", "b")), ""), c("a", "b"))
-})
-
-test_that(".stbl_to() converts list of chr scalars to chr", {
-  expect_identical(.stbl_to(list("a", "b"), ""), c("a", "b"))
-})
-
-# targets delegated to R-level to() --------------------------------------------
-
-test_that(".stbl_to() converts to list via R-level to() (#366)", {
-  expect_identical(.stbl_to(1:3, list()), as.list(1:3))
-})
-
-test_that(".stbl_to() converts chr to Date via R-level to() (#366)", {
-  expect_identical(
-    .stbl_to("2024-01-01", as.Date("2024-01-01")),
-    as.Date("2024-01-01")
-  )
-})
-
-test_that(".stbl_to() converts chr to POSIXct via R-level to() (#366)", {
-  expect_identical(
-    .stbl_to("2024-01-01T12:00:00Z", as.POSIXct("2024-01-01", tz = "UTC")),
-    as.POSIXct("2024-01-01 12:00:00", tz = "UTC")
-  )
-})
-
-test_that(".stbl_to() falls back to vctrs for unknown targets (#367)", {
-  proto <- as.difftime(1, units = "days")
-  expect_identical(.stbl_to(proto, proto), proto)
-})
-
-test_that(".stbl_to() errors for unsupported target types (#367, #401)", {
-  expect_pkg_error_classes(
-    .stbl_to(1L, as.raw(1L)),
-    "stbl",
-    "coerce",
-    "raw"
-  )
-})
-
-test_that(".stbl_to() routes matrix targets through R-level to() (#366)", {
-  result <- .stbl_to(1:4, matrix(0L, 2, 2))
-  # vctrs recycles to size-4 rows; the point is that dims are preserved.
-  expect_identical(dim(result), c(4L, 2L))
-  expect_identical(result[, 1], 1:4)
-})
-
-test_that(".stbl_to() treats language-valued input as data (#366)", {
-  given <- quote(a + b)
-  result <- .stbl_to(given, list())
-  expect_identical(result, to(given, list()))
-})
-
-# -> factor --------------------------------------------------------------------
-
-test_that(".stbl_to() converts chr to fct, inferring levels", {
-  out <- .stbl_to(c("b", "a", "b"), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(as.character(out), c("b", "a", "b"))
-  expect_identical(levels(out), c("a", "b"))
-})
-
-test_that(".stbl_to() converts chr to fct, respecting levels from `to`", {
-  out <- .stbl_to(c("a", "b"), factor(NA_character_, levels = c("b", "a")))
-  expect_identical(levels(out), c("b", "a"))
-  expect_identical(as.character(out), c("a", "b"))
-})
-
-test_that(".stbl_to() errors on chr to fct when value not in levels (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to("c", factor(NA_character_, levels = c("a", "b"))),
-    "stbl",
-    "fct_levels"
-  )
-})
-
-test_that(".stbl_to() converts int to fct, inferring levels", {
-  out <- .stbl_to(c(2L, 1L, 2L), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(levels(out), c("1", "2"))
-})
-
-test_that(".stbl_to() converts int to fct, respecting levels from `to`", {
-  out <- .stbl_to(c(1L, 2L), factor(NA_character_, levels = c("2", "1")))
-  expect_identical(levels(out), c("2", "1"))
-})
-
-test_that(".stbl_to() converts dbl to fct, inferring levels", {
-  out <- .stbl_to(c(1.5, 2.5), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(as.character(out), c("1.5", "2.5"))
-})
-
-test_that(".stbl_to() converts lgl to fct, inferring levels", {
-  out <- .stbl_to(c(TRUE, FALSE), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(as.character(out), c("TRUE", "FALSE"))
-})
-
-test_that(".stbl_to() converts fct to fct, inferring levels", {
-  out <- .stbl_to(factor(c("b", "a")), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(as.character(out), c("b", "a"))
-})
-
-test_that(".stbl_to() converts fct to fct, respecting levels from `to`", {
-  out <- .stbl_to(
-    factor(c("a", "b")),
-    factor(NA_character_, levels = c("b", "a"))
-  )
-  expect_identical(levels(out), c("b", "a"))
-})
-
-test_that(".stbl_to() converts lst to fct, inferring levels", {
-  out <- .stbl_to(list("b", "a"), factor())
-  expect_s3_class(out, "factor")
-  expect_identical(as.character(out), c("b", "a"))
-})
-
-test_that(".stbl_to() produces an ordered factor when `to` is ordered", {
-  out <- .stbl_to(c("a", "b"), ordered(NA_character_, levels = c("a", "b")))
-  expect_s3_class(out, "ordered")
-  expect_identical(levels(out), c("a", "b"))
-})
-
-test_that(".stbl_to() produces an unordered factor when `to` is unordered", {
-  out <- .stbl_to(c("a", "b"), factor(NA_character_, levels = c("a", "b")))
-  expect_false(is.ordered(out))
-})
-
-test_that(".stbl_to() passes NA through in fct conversion", {
-  out <- .stbl_to(c("a", NA_character_), factor())
-  expect_identical(is.na(out), c(FALSE, TRUE))
-})
-
-# unsupported source and target types
-test_that(".stbl_to() errors on raw source -> lgl target (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(as.raw(1), TRUE),
-    "stbl",
-    "coerce",
-    "logical"
-  )
-})
-
-test_that(".stbl_to() errors on raw source -> int target (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(as.raw(1), 1L),
-    "stbl",
-    "coerce",
-    "integer"
-  )
-})
-
-test_that(".stbl_to() errors on raw source -> dbl target (#369)", {
-  expect_pkg_error_classes(
-    .stbl_to(as.raw(1), 1.0),
-    "stbl",
-    "coerce",
-    "double"
-  )
-})
-
-test_that(".stbl_to() matches to() for raw source -> chr target (#369)", {
-  expect_identical(.stbl_to(as.raw(1), ""), to(as.raw(1), character()))
-})
-
-test_that(".stbl_to() matches to() for cpx source -> fct target (#369)", {
-  expect_identical(.stbl_to(1 + 0i, factor()), to(1 + 0i, factor()))
-})
-
-test_that(".stbl_to() errors on raw target (#367, #401)", {
-  expect_pkg_error_classes(
-    .stbl_to(1L, as.raw(0)),
-    "stbl",
-    "coerce",
-    "raw"
   )
 })
 
@@ -1910,8 +1875,6 @@ test_that(".check_max_dbl_exclusive() handles integer input (#276)", {
   expect_identical(.check_max_dbl_exclusive(c(1L, 2L, 3L), 3.0), 3L)
   expect_null(.check_max_dbl_exclusive(c(NA_integer_, 1L), 2.0))
 })
-
-# .check_range_dbl() ---------------------------------------------------------
 
 test_that(".check_range_dbl() matches the specific range checks (#440)", {
   given <- c(0, 1, 2, 3, NA)

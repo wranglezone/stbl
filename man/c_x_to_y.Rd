@@ -2,59 +2,59 @@
 % Please edit documentation in R/c_api.R
 \name{c_x_to_y}
 \alias{c_x_to_y}
-\alias{.chr_to_lgl}
-\alias{.chr_are_lglish}
-\alias{.chr_to_int}
-\alias{.chr_are_intish}
-\alias{.chr_to_dbl}
-\alias{.chr_are_dblish}
-\alias{.chr_to_fct}
-\alias{.chr_are_fctish}
 \alias{.chr_to_date}
 \alias{.chr_are_dateish}
+\alias{.chr_to_dbl}
+\alias{.chr_are_dblish}
 \alias{.chr_to_dttm}
 \alias{.chr_are_dttmish}
-\alias{.chr_to_time}
-\alias{.chr_are_timeish}
 \alias{.chr_to_dur}
 \alias{.chr_are_durish}
+\alias{.chr_to_fct}
+\alias{.chr_are_fctish}
 \alias{.chr_to_fn}
 \alias{.chr_are_fnish}
-\alias{.dbl_to_int}
-\alias{.dbl_are_intish}
-\alias{.dbl_to_lgl}
-\alias{.dbl_are_lglish}
-\alias{.dbl_to_chr}
-\alias{.dbl_are_chrish}
-\alias{.int_to_dbl}
-\alias{.int_are_dblish}
-\alias{.int_to_chr}
-\alias{.int_are_chrish}
-\alias{.int_to_fct}
-\alias{.lgl_to_dbl}
-\alias{.lgl_are_dblish}
-\alias{.lgl_to_int}
-\alias{.lgl_are_intish}
-\alias{.lgl_to_chr}
-\alias{.lgl_are_chrish}
+\alias{.chr_to_int}
+\alias{.chr_are_intish}
+\alias{.chr_to_lgl}
+\alias{.chr_are_lglish}
+\alias{.chr_to_time}
+\alias{.chr_are_timeish}
 \alias{.cpx_to_dbl}
 \alias{.cpx_are_dblish}
 \alias{.cpx_to_int}
 \alias{.cpx_are_intish}
+\alias{.dbl_to_chr}
+\alias{.dbl_are_chrish}
+\alias{.dbl_to_int}
+\alias{.dbl_are_intish}
+\alias{.dbl_to_lgl}
+\alias{.dbl_are_lglish}
+\alias{.fct_to_chr}
+\alias{.fct_are_chrish}
 \alias{.fct_to_dbl}
 \alias{.fct_are_dblish}
+\alias{.fct_are_fctish}
 \alias{.fct_to_int}
 \alias{.fct_are_intish}
 \alias{.fct_to_lgl}
 \alias{.fct_are_lglish}
-\alias{.fct_are_fctish}
-\alias{.fct_to_chr}
-\alias{.fct_are_chrish}
+\alias{.int_to_chr}
+\alias{.int_are_chrish}
+\alias{.int_to_dbl}
+\alias{.int_are_dblish}
+\alias{.int_to_fct}
+\alias{.lgl_to_chr}
+\alias{.lgl_are_chrish}
+\alias{.lgl_to_dbl}
+\alias{.lgl_are_dblish}
+\alias{.lgl_to_int}
+\alias{.lgl_are_intish}
+\alias{.lst_to_chr}
 \alias{.lst_to_dbl}
+\alias{.lst_to_fct}
 \alias{.lst_to_int}
 \alias{.lst_to_lgl}
-\alias{.lst_to_chr}
-\alias{.lst_to_fct}
 \alias{.stbl_to}
 \alias{.check_min_dbl}
 \alias{.check_max_dbl}
@@ -63,75 +63,41 @@
 \alias{.check_range_dbl}
 \title{Call the C routine to convert a vector to another type}
 \usage{
-.chr_to_lgl(x)
+.chr_to_date(x, formats = "\%Y-\%m-\%d")
 
-.chr_are_lglish(x)
-
-.chr_to_int(x)
-
-.chr_are_intish(x)
+.chr_are_dateish(x, formats = "\%Y-\%m-\%d")
 
 .chr_to_dbl(x)
 
 .chr_are_dblish(x)
 
-.chr_to_fct(x, levels = NULL, ordered = FALSE)
-
-.chr_are_fctish(x, levels = NULL, to_na = character())
-
-.chr_to_date(x, formats = "\%Y-\%m-\%d")
-
-.chr_are_dateish(x, formats = "\%Y-\%m-\%d")
-
 .chr_to_dttm(x, formats = NULL)
 
 .chr_are_dttmish(x, formats = NULL)
-
-.chr_to_time(x)
-
-.chr_are_timeish(x)
 
 .chr_to_dur(x)
 
 .chr_are_durish(x)
 
+.chr_to_fct(x, levels = NULL, ordered = FALSE)
+
+.chr_are_fctish(x, levels = NULL, to_na = character())
+
 .chr_to_fn(x, definition_env = rlang::global_env())
 
 .chr_are_fnish(x)
 
-.dbl_to_int(x)
+.chr_to_int(x)
 
-.dbl_are_intish(x)
+.chr_are_intish(x)
 
-.dbl_to_lgl(x)
+.chr_to_lgl(x)
 
-.dbl_are_lglish(x)
+.chr_are_lglish(x)
 
-.dbl_to_chr(x)
+.chr_to_time(x)
 
-.dbl_are_chrish(x)
-
-.int_to_dbl(x)
-
-.int_are_dblish(x)
-
-.int_to_chr(x)
-
-.int_are_chrish(x)
-
-.int_to_fct(x, to = NULL, ordered = FALSE)
-
-.lgl_to_dbl(x)
-
-.lgl_are_dblish(x)
-
-.lgl_to_int(x)
-
-.lgl_are_intish(x)
-
-.lgl_to_chr(x)
-
-.lgl_are_chrish(x)
+.chr_are_timeish(x)
 
 .cpx_to_dbl(x)
 
@@ -141,9 +107,27 @@
 
 .cpx_are_intish(x)
 
+.dbl_to_chr(x)
+
+.dbl_are_chrish(x)
+
+.dbl_to_int(x)
+
+.dbl_are_intish(x)
+
+.dbl_to_lgl(x)
+
+.dbl_are_lglish(x)
+
+.fct_to_chr(x)
+
+.fct_are_chrish(x)
+
 .fct_to_dbl(x)
 
 .fct_are_dblish(x)
+
+.fct_are_fctish(x, levels = NULL, to_na = character())
 
 .fct_to_int(x)
 
@@ -153,21 +137,37 @@
 
 .fct_are_lglish(x)
 
-.fct_are_fctish(x, levels = NULL, to_na = character())
+.int_to_chr(x)
 
-.fct_to_chr(x)
+.int_are_chrish(x)
 
-.fct_are_chrish(x)
+.int_to_dbl(x)
+
+.int_are_dblish(x)
+
+.int_to_fct(x, to = NULL, ordered = FALSE)
+
+.lgl_to_chr(x)
+
+.lgl_are_chrish(x)
+
+.lgl_to_dbl(x)
+
+.lgl_are_dblish(x)
+
+.lgl_to_int(x)
+
+.lgl_are_intish(x)
+
+.lst_to_chr(x)
 
 .lst_to_dbl(x)
+
+.lst_to_fct(x)
 
 .lst_to_int(x)
 
 .lst_to_lgl(x)
-
-.lst_to_chr(x)
-
-.lst_to_fct(x)
 
 .stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 

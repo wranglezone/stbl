@@ -2,61 +2,33 @@
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
 
-/* chr -> fn */
-SEXP stbl_chr_are_fnish(SEXP x);
-SEXP stbl_chr_to_fn(SEXP x, SEXP definition_env);
-
 /* chr -> * */
-SEXP stbl_chr_to_lgl(SEXP x);
-SEXP stbl_chr_are_lglish(SEXP x);
-
-SEXP stbl_chr_to_int(SEXP x);
-SEXP stbl_chr_are_intish(SEXP x);
+SEXP stbl_chr_to_date(SEXP x, SEXP formats);
+SEXP stbl_chr_are_dateish(SEXP x, SEXP formats);
 
 SEXP stbl_chr_to_dbl(SEXP x);
 SEXP stbl_chr_are_dblish(SEXP x);
 
-SEXP stbl_chr_are_fctish(SEXP x, SEXP levels, SEXP to_na);
-SEXP stbl_chr_to_fct(SEXP value, SEXP levels, SEXP ordered);
-
-/* chr -> date/time */
-SEXP stbl_chr_to_date(SEXP x, SEXP formats);
 SEXP stbl_chr_to_dttm(SEXP x, SEXP formats);
-SEXP stbl_chr_to_time(SEXP x);
-SEXP stbl_chr_to_dur(SEXP x);
-SEXP stbl_chr_are_dateish(SEXP x, SEXP formats);
 SEXP stbl_chr_are_dttmish(SEXP x, SEXP formats);
-SEXP stbl_chr_are_timeish(SEXP x);
+
+SEXP stbl_chr_to_dur(SEXP x);
 SEXP stbl_chr_are_durish(SEXP x);
 
-/* dbl -> * */
-SEXP stbl_dbl_to_int(SEXP x);
-SEXP stbl_dbl_are_intish(SEXP x);
+SEXP stbl_chr_to_fct(SEXP value, SEXP levels, SEXP ordered);
+SEXP stbl_chr_are_fctish(SEXP x, SEXP levels, SEXP to_na);
 
-SEXP stbl_dbl_to_lgl(SEXP x);
-SEXP stbl_dbl_are_lglish(SEXP x);
+SEXP stbl_chr_to_fn(SEXP x, SEXP definition_env);
+SEXP stbl_chr_are_fnish(SEXP x);
 
-SEXP stbl_dbl_to_chr(SEXP x);
-SEXP stbl_dbl_are_chrish(SEXP x);
+SEXP stbl_chr_to_int(SEXP x);
+SEXP stbl_chr_are_intish(SEXP x);
 
-/* int -> * */
-SEXP stbl_int_to_dbl(SEXP x);
-SEXP stbl_int_are_dblish(SEXP x);
+SEXP stbl_chr_to_lgl(SEXP x);
+SEXP stbl_chr_are_lglish(SEXP x);
 
-SEXP stbl_int_to_chr(SEXP x);
-SEXP stbl_int_are_chrish(SEXP x);
-
-SEXP stbl_int_to_fct(SEXP value, SEXP levels, SEXP ordered);
-
-/* lgl -> * */
-SEXP stbl_lgl_to_dbl(SEXP x);
-SEXP stbl_lgl_are_dblish(SEXP x);
-
-SEXP stbl_lgl_to_int(SEXP x);
-SEXP stbl_lgl_are_intish(SEXP x);
-
-SEXP stbl_lgl_to_chr(SEXP x);
-SEXP stbl_lgl_are_chrish(SEXP x);
+SEXP stbl_chr_to_time(SEXP x);
+SEXP stbl_chr_are_timeish(SEXP x);
 
 /* cpx -> * */
 SEXP stbl_cpx_to_dbl(SEXP x);
@@ -65,9 +37,24 @@ SEXP stbl_cpx_are_dblish(SEXP x);
 SEXP stbl_cpx_to_int(SEXP x);
 SEXP stbl_cpx_are_intish(SEXP x);
 
+/* dbl -> * */
+SEXP stbl_dbl_to_chr(SEXP x);
+SEXP stbl_dbl_are_chrish(SEXP x);
+
+SEXP stbl_dbl_to_int(SEXP x);
+SEXP stbl_dbl_are_intish(SEXP x);
+
+SEXP stbl_dbl_to_lgl(SEXP x);
+SEXP stbl_dbl_are_lglish(SEXP x);
+
 /* fct -> * */
+SEXP stbl_fct_to_chr(SEXP x);
+SEXP stbl_fct_are_chrish(SEXP x);
+
 SEXP stbl_fct_to_dbl(SEXP x);
 SEXP stbl_fct_are_dblish(SEXP x);
+
+SEXP stbl_fct_are_fctish(SEXP x, SEXP levels, SEXP to_na);
 
 SEXP stbl_fct_to_int(SEXP x);
 SEXP stbl_fct_are_intish(SEXP x);
@@ -75,17 +62,35 @@ SEXP stbl_fct_are_intish(SEXP x);
 SEXP stbl_fct_to_lgl(SEXP x);
 SEXP stbl_fct_are_lglish(SEXP x);
 
-SEXP stbl_fct_are_fctish(SEXP x, SEXP levels, SEXP to_na);
+/* int -> * */
+SEXP stbl_int_to_chr(SEXP x);
+SEXP stbl_int_are_chrish(SEXP x);
 
-SEXP stbl_fct_to_chr(SEXP x);
-SEXP stbl_fct_are_chrish(SEXP x);
+SEXP stbl_int_to_dbl(SEXP x);
+SEXP stbl_int_are_dblish(SEXP x);
+
+SEXP stbl_int_to_fct(SEXP value, SEXP levels, SEXP ordered);
+
+/* lgl -> * */
+SEXP stbl_lgl_to_chr(SEXP x);
+SEXP stbl_lgl_are_chrish(SEXP x);
+
+SEXP stbl_lgl_to_dbl(SEXP x);
+SEXP stbl_lgl_are_dblish(SEXP x);
+
+SEXP stbl_lgl_to_int(SEXP x);
+SEXP stbl_lgl_are_intish(SEXP x);
 
 /* lst -> * */
-SEXP stbl_lst_to_dbl(SEXP x);
-SEXP stbl_lst_to_int(SEXP x);
-SEXP stbl_lst_to_lgl(SEXP x);
 SEXP stbl_lst_to_chr(SEXP x);
+
+SEXP stbl_lst_to_dbl(SEXP x);
+
 SEXP stbl_lst_to_fct(SEXP x);
+
+SEXP stbl_lst_to_int(SEXP x);
+
+SEXP stbl_lst_to_lgl(SEXP x);
 
 /* range checks */
 SEXP stbl_check_min_dbl(SEXP x, SEXP min_val);
@@ -102,65 +107,65 @@ SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
 
 static const R_CallMethodDef callMethods[] = {
   /* chr -> * */
-  {"stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl,      1},
-  {"stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish,  1},
-  {"stbl_chr_to_int",      (DL_FUNC) &stbl_chr_to_int,      1},
-  {"stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish,  1},
-  {"stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl,      1},
-  {"stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish,  1},
-  {"stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct,      3},
-  {"stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish,  3},
   {"stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date,     2},
   {"stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish, 2},
+  {"stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl,      1},
+  {"stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish,  1},
   {"stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm,     2},
   {"stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish, 2},
-  {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
-  {"stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish, 1},
   {"stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur,      1},
   {"stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish,  1},
+  {"stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct,      3},
+  {"stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish,  3},
   {"stbl_chr_to_fn",       (DL_FUNC) &stbl_chr_to_fn,       2},
   {"stbl_chr_are_fnish",   (DL_FUNC) &stbl_chr_are_fnish,   1},
-  /* dbl -> * */
-  {"stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int,      1},
-  {"stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish,  1},
-  {"stbl_dbl_to_lgl",      (DL_FUNC) &stbl_dbl_to_lgl,      1},
-  {"stbl_dbl_are_lglish",  (DL_FUNC) &stbl_dbl_are_lglish,  1},
-  {"stbl_dbl_to_chr",      (DL_FUNC) &stbl_dbl_to_chr,      1},
-  {"stbl_dbl_are_chrish",  (DL_FUNC) &stbl_dbl_are_chrish,  1},
-  /* int -> * */
-  {"stbl_int_to_dbl",      (DL_FUNC) &stbl_int_to_dbl,      1},
-  {"stbl_int_are_dblish",  (DL_FUNC) &stbl_int_are_dblish,  1},
-  {"stbl_int_to_chr",      (DL_FUNC) &stbl_int_to_chr,      1},
-  {"stbl_int_are_chrish",  (DL_FUNC) &stbl_int_are_chrish,  1},
-  {"stbl_int_to_fct",      (DL_FUNC) &stbl_int_to_fct,      3},
-  /* lgl -> * */
-  {"stbl_lgl_to_dbl",      (DL_FUNC) &stbl_lgl_to_dbl,      1},
-  {"stbl_lgl_are_dblish",  (DL_FUNC) &stbl_lgl_are_dblish,  1},
-  {"stbl_lgl_to_int",      (DL_FUNC) &stbl_lgl_to_int,      1},
-  {"stbl_lgl_are_intish",  (DL_FUNC) &stbl_lgl_are_intish,  1},
-  {"stbl_lgl_to_chr",      (DL_FUNC) &stbl_lgl_to_chr,      1},
-  {"stbl_lgl_are_chrish",  (DL_FUNC) &stbl_lgl_are_chrish,  1},
+  {"stbl_chr_to_int",      (DL_FUNC) &stbl_chr_to_int,      1},
+  {"stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish,  1},
+  {"stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl,      1},
+  {"stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish,  1},
+  {"stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time,     1},
+  {"stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish, 1},
   /* cpx -> * */
   {"stbl_cpx_to_dbl",      (DL_FUNC) &stbl_cpx_to_dbl,      1},
   {"stbl_cpx_are_dblish",  (DL_FUNC) &stbl_cpx_are_dblish,  1},
   {"stbl_cpx_to_int",      (DL_FUNC) &stbl_cpx_to_int,      1},
   {"stbl_cpx_are_intish",  (DL_FUNC) &stbl_cpx_are_intish,  1},
+  /* dbl -> * */
+  {"stbl_dbl_to_chr",      (DL_FUNC) &stbl_dbl_to_chr,      1},
+  {"stbl_dbl_are_chrish",  (DL_FUNC) &stbl_dbl_are_chrish,  1},
+  {"stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int,      1},
+  {"stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish,  1},
+  {"stbl_dbl_to_lgl",      (DL_FUNC) &stbl_dbl_to_lgl,      1},
+  {"stbl_dbl_are_lglish",  (DL_FUNC) &stbl_dbl_are_lglish,  1},
   /* fct -> * */
+  {"stbl_fct_to_chr",      (DL_FUNC) &stbl_fct_to_chr,      1},
+  {"stbl_fct_are_chrish",  (DL_FUNC) &stbl_fct_are_chrish,  1},
   {"stbl_fct_to_dbl",      (DL_FUNC) &stbl_fct_to_dbl,      1},
   {"stbl_fct_are_dblish",  (DL_FUNC) &stbl_fct_are_dblish,  1},
+  {"stbl_fct_are_fctish",  (DL_FUNC) &stbl_fct_are_fctish,  3},
   {"stbl_fct_to_int",      (DL_FUNC) &stbl_fct_to_int,      1},
   {"stbl_fct_are_intish",  (DL_FUNC) &stbl_fct_are_intish,  1},
   {"stbl_fct_to_lgl",      (DL_FUNC) &stbl_fct_to_lgl,      1},
   {"stbl_fct_are_lglish",  (DL_FUNC) &stbl_fct_are_lglish,  1},
-  {"stbl_fct_are_fctish",  (DL_FUNC) &stbl_fct_are_fctish,  3},
-  {"stbl_fct_to_chr",      (DL_FUNC) &stbl_fct_to_chr,      1},
-  {"stbl_fct_are_chrish",  (DL_FUNC) &stbl_fct_are_chrish,  1},
+  /* int -> * */
+  {"stbl_int_to_chr",      (DL_FUNC) &stbl_int_to_chr,      1},
+  {"stbl_int_are_chrish",  (DL_FUNC) &stbl_int_are_chrish,  1},
+  {"stbl_int_to_dbl",      (DL_FUNC) &stbl_int_to_dbl,      1},
+  {"stbl_int_are_dblish",  (DL_FUNC) &stbl_int_are_dblish,  1},
+  {"stbl_int_to_fct",      (DL_FUNC) &stbl_int_to_fct,      3},
+  /* lgl -> * */
+  {"stbl_lgl_to_chr",      (DL_FUNC) &stbl_lgl_to_chr,      1},
+  {"stbl_lgl_are_chrish",  (DL_FUNC) &stbl_lgl_are_chrish,  1},
+  {"stbl_lgl_to_dbl",      (DL_FUNC) &stbl_lgl_to_dbl,      1},
+  {"stbl_lgl_are_dblish",  (DL_FUNC) &stbl_lgl_are_dblish,  1},
+  {"stbl_lgl_to_int",      (DL_FUNC) &stbl_lgl_to_int,      1},
+  {"stbl_lgl_are_intish",  (DL_FUNC) &stbl_lgl_are_intish,  1},
   /* lst -> * */
+  {"stbl_lst_to_chr",      (DL_FUNC) &stbl_lst_to_chr,      1},
   {"stbl_lst_to_dbl",      (DL_FUNC) &stbl_lst_to_dbl,      1},
+  {"stbl_lst_to_fct",      (DL_FUNC) &stbl_lst_to_fct,      1},
   {"stbl_lst_to_int",      (DL_FUNC) &stbl_lst_to_int,      1},
   {"stbl_lst_to_lgl",      (DL_FUNC) &stbl_lst_to_lgl,      1},
-  {"stbl_lst_to_chr",      (DL_FUNC) &stbl_lst_to_chr,      1},
-  {"stbl_lst_to_fct",      (DL_FUNC) &stbl_lst_to_fct,      1},
   /* range checks */
   {"stbl_check_min_dbl",             (DL_FUNC) &stbl_check_min_dbl,             2},
   {"stbl_check_max_dbl",             (DL_FUNC) &stbl_check_max_dbl,             2},
@@ -180,65 +185,65 @@ void R_init_stbl(DllInfo* dll) {
   R_forceSymbols(dll, TRUE);
 
   /* chr -> * */
-  R_RegisterCCallable("stbl", "stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl);
-  R_RegisterCCallable("stbl", "stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish);
-  R_RegisterCCallable("stbl", "stbl_chr_to_int",      (DL_FUNC) &stbl_chr_to_int);
-  R_RegisterCCallable("stbl", "stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish);
-  R_RegisterCCallable("stbl", "stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl);
-  R_RegisterCCallable("stbl", "stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish);
-  R_RegisterCCallable("stbl", "stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct);
-  R_RegisterCCallable("stbl", "stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish);
   R_RegisterCCallable("stbl", "stbl_chr_to_date",     (DL_FUNC) &stbl_chr_to_date);
   R_RegisterCCallable("stbl", "stbl_chr_are_dateish", (DL_FUNC) &stbl_chr_are_dateish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_dbl",      (DL_FUNC) &stbl_chr_to_dbl);
+  R_RegisterCCallable("stbl", "stbl_chr_are_dblish",  (DL_FUNC) &stbl_chr_are_dblish);
   R_RegisterCCallable("stbl", "stbl_chr_to_dttm",     (DL_FUNC) &stbl_chr_to_dttm);
   R_RegisterCCallable("stbl", "stbl_chr_are_dttmish", (DL_FUNC) &stbl_chr_are_dttmish);
-  R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
-  R_RegisterCCallable("stbl", "stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish);
   R_RegisterCCallable("stbl", "stbl_chr_to_dur",      (DL_FUNC) &stbl_chr_to_dur);
   R_RegisterCCallable("stbl", "stbl_chr_are_durish",  (DL_FUNC) &stbl_chr_are_durish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_fct",      (DL_FUNC) &stbl_chr_to_fct);
+  R_RegisterCCallable("stbl", "stbl_chr_are_fctish",  (DL_FUNC) &stbl_chr_are_fctish);
   R_RegisterCCallable("stbl", "stbl_chr_to_fn",      (DL_FUNC) &stbl_chr_to_fn);
   R_RegisterCCallable("stbl", "stbl_chr_are_fnish",  (DL_FUNC) &stbl_chr_are_fnish);
-  /* dbl -> * */
-  R_RegisterCCallable("stbl", "stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int);
-  R_RegisterCCallable("stbl", "stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish);
-  R_RegisterCCallable("stbl", "stbl_dbl_to_lgl",      (DL_FUNC) &stbl_dbl_to_lgl);
-  R_RegisterCCallable("stbl", "stbl_dbl_are_lglish",  (DL_FUNC) &stbl_dbl_are_lglish);
-  R_RegisterCCallable("stbl", "stbl_dbl_to_chr",      (DL_FUNC) &stbl_dbl_to_chr);
-  R_RegisterCCallable("stbl", "stbl_dbl_are_chrish",  (DL_FUNC) &stbl_dbl_are_chrish);
-  /* int -> * */
-  R_RegisterCCallable("stbl", "stbl_int_to_dbl",      (DL_FUNC) &stbl_int_to_dbl);
-  R_RegisterCCallable("stbl", "stbl_int_are_dblish",  (DL_FUNC) &stbl_int_are_dblish);
-  R_RegisterCCallable("stbl", "stbl_int_to_chr",      (DL_FUNC) &stbl_int_to_chr);
-  R_RegisterCCallable("stbl", "stbl_int_are_chrish",  (DL_FUNC) &stbl_int_are_chrish);
-  R_RegisterCCallable("stbl", "stbl_int_to_fct",      (DL_FUNC) &stbl_int_to_fct);
-  /* lgl -> * */
-  R_RegisterCCallable("stbl", "stbl_lgl_to_dbl",      (DL_FUNC) &stbl_lgl_to_dbl);
-  R_RegisterCCallable("stbl", "stbl_lgl_are_dblish",  (DL_FUNC) &stbl_lgl_are_dblish);
-  R_RegisterCCallable("stbl", "stbl_lgl_to_int",      (DL_FUNC) &stbl_lgl_to_int);
-  R_RegisterCCallable("stbl", "stbl_lgl_are_intish",  (DL_FUNC) &stbl_lgl_are_intish);
-  R_RegisterCCallable("stbl", "stbl_lgl_to_chr",      (DL_FUNC) &stbl_lgl_to_chr);
-  R_RegisterCCallable("stbl", "stbl_lgl_are_chrish",  (DL_FUNC) &stbl_lgl_are_chrish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_int",      (DL_FUNC) &stbl_chr_to_int);
+  R_RegisterCCallable("stbl", "stbl_chr_are_intish",  (DL_FUNC) &stbl_chr_are_intish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_lgl",      (DL_FUNC) &stbl_chr_to_lgl);
+  R_RegisterCCallable("stbl", "stbl_chr_are_lglish",  (DL_FUNC) &stbl_chr_are_lglish);
+  R_RegisterCCallable("stbl", "stbl_chr_to_time",     (DL_FUNC) &stbl_chr_to_time);
+  R_RegisterCCallable("stbl", "stbl_chr_are_timeish", (DL_FUNC) &stbl_chr_are_timeish);
   /* cpx -> * */
   R_RegisterCCallable("stbl", "stbl_cpx_to_dbl",      (DL_FUNC) &stbl_cpx_to_dbl);
   R_RegisterCCallable("stbl", "stbl_cpx_are_dblish",  (DL_FUNC) &stbl_cpx_are_dblish);
   R_RegisterCCallable("stbl", "stbl_cpx_to_int",      (DL_FUNC) &stbl_cpx_to_int);
   R_RegisterCCallable("stbl", "stbl_cpx_are_intish",  (DL_FUNC) &stbl_cpx_are_intish);
+  /* dbl -> * */
+  R_RegisterCCallable("stbl", "stbl_dbl_to_chr",      (DL_FUNC) &stbl_dbl_to_chr);
+  R_RegisterCCallable("stbl", "stbl_dbl_are_chrish",  (DL_FUNC) &stbl_dbl_are_chrish);
+  R_RegisterCCallable("stbl", "stbl_dbl_to_int",      (DL_FUNC) &stbl_dbl_to_int);
+  R_RegisterCCallable("stbl", "stbl_dbl_are_intish",  (DL_FUNC) &stbl_dbl_are_intish);
+  R_RegisterCCallable("stbl", "stbl_dbl_to_lgl",      (DL_FUNC) &stbl_dbl_to_lgl);
+  R_RegisterCCallable("stbl", "stbl_dbl_are_lglish",  (DL_FUNC) &stbl_dbl_are_lglish);
   /* fct -> * */
+  R_RegisterCCallable("stbl", "stbl_fct_to_chr",      (DL_FUNC) &stbl_fct_to_chr);
+  R_RegisterCCallable("stbl", "stbl_fct_are_chrish",  (DL_FUNC) &stbl_fct_are_chrish);
   R_RegisterCCallable("stbl", "stbl_fct_to_dbl",      (DL_FUNC) &stbl_fct_to_dbl);
   R_RegisterCCallable("stbl", "stbl_fct_are_dblish",  (DL_FUNC) &stbl_fct_are_dblish);
+  R_RegisterCCallable("stbl", "stbl_fct_are_fctish",  (DL_FUNC) &stbl_fct_are_fctish);
   R_RegisterCCallable("stbl", "stbl_fct_to_int",      (DL_FUNC) &stbl_fct_to_int);
   R_RegisterCCallable("stbl", "stbl_fct_are_intish",  (DL_FUNC) &stbl_fct_are_intish);
   R_RegisterCCallable("stbl", "stbl_fct_to_lgl",      (DL_FUNC) &stbl_fct_to_lgl);
   R_RegisterCCallable("stbl", "stbl_fct_are_lglish",  (DL_FUNC) &stbl_fct_are_lglish);
-  R_RegisterCCallable("stbl", "stbl_fct_are_fctish",  (DL_FUNC) &stbl_fct_are_fctish);
-  R_RegisterCCallable("stbl", "stbl_fct_to_chr",      (DL_FUNC) &stbl_fct_to_chr);
-  R_RegisterCCallable("stbl", "stbl_fct_are_chrish",  (DL_FUNC) &stbl_fct_are_chrish);
+  /* int -> * */
+  R_RegisterCCallable("stbl", "stbl_int_to_chr",      (DL_FUNC) &stbl_int_to_chr);
+  R_RegisterCCallable("stbl", "stbl_int_are_chrish",  (DL_FUNC) &stbl_int_are_chrish);
+  R_RegisterCCallable("stbl", "stbl_int_to_dbl",      (DL_FUNC) &stbl_int_to_dbl);
+  R_RegisterCCallable("stbl", "stbl_int_are_dblish",  (DL_FUNC) &stbl_int_are_dblish);
+  R_RegisterCCallable("stbl", "stbl_int_to_fct",      (DL_FUNC) &stbl_int_to_fct);
+  /* lgl -> * */
+  R_RegisterCCallable("stbl", "stbl_lgl_to_chr",      (DL_FUNC) &stbl_lgl_to_chr);
+  R_RegisterCCallable("stbl", "stbl_lgl_are_chrish",  (DL_FUNC) &stbl_lgl_are_chrish);
+  R_RegisterCCallable("stbl", "stbl_lgl_to_dbl",      (DL_FUNC) &stbl_lgl_to_dbl);
+  R_RegisterCCallable("stbl", "stbl_lgl_are_dblish",  (DL_FUNC) &stbl_lgl_are_dblish);
+  R_RegisterCCallable("stbl", "stbl_lgl_to_int",      (DL_FUNC) &stbl_lgl_to_int);
+  R_RegisterCCallable("stbl", "stbl_lgl_are_intish",  (DL_FUNC) &stbl_lgl_are_intish);
   /* lst -> * */
+  R_RegisterCCallable("stbl", "stbl_lst_to_chr",      (DL_FUNC) &stbl_lst_to_chr);
   R_RegisterCCallable("stbl", "stbl_lst_to_dbl",      (DL_FUNC) &stbl_lst_to_dbl);
+  R_RegisterCCallable("stbl", "stbl_lst_to_fct",      (DL_FUNC) &stbl_lst_to_fct);
   R_RegisterCCallable("stbl", "stbl_lst_to_int",      (DL_FUNC) &stbl_lst_to_int);
   R_RegisterCCallable("stbl", "stbl_lst_to_lgl",      (DL_FUNC) &stbl_lst_to_lgl);
-  R_RegisterCCallable("stbl", "stbl_lst_to_chr",      (DL_FUNC) &stbl_lst_to_chr);
-  R_RegisterCCallable("stbl", "stbl_lst_to_fct",      (DL_FUNC) &stbl_lst_to_fct);
   /* range checks */
   R_RegisterCCallable("stbl", "stbl_check_min_dbl",           (DL_FUNC) &stbl_check_min_dbl);
   R_RegisterCCallable("stbl", "stbl_check_max_dbl",           (DL_FUNC) &stbl_check_max_dbl);
