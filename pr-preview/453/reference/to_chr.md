@@ -109,7 +109,8 @@ This function has two important differences from
 - When `coerce_function = TRUE`, named functions are converted to their
   string name. If the function comes from a package namespace, the
   result is a `"pkg::fn"` string. For example, `to_chr(mean)` returns
-  `"base::mean"`. Anonymous functions produce an error.
+  `"base::mean"`. This also applies to function and quosure elements in
+  lists. Anonymous functions produce an error.
 
 ## See also
 
