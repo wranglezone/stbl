@@ -10,13 +10,13 @@
  *
  * Two input shapes are accepted:
  *
- *   1. A flat list of scalars (any length).  Each element must be a
+ *   1. A flat list of scalars (any length). Each element must be a
  *      length-1 atomic value convertible to logical (or a singly-nested
  *      list that unwraps to one); elements that are not produce
  *      NA / valid = FALSE.
  *
  *   2. A one-element list whose single element is a convertible atomic
- *      vector of any length.  The vector is unpacked and each of its
+ *      vector of any length. The vector is unpacked and each of its
  *      elements is processed individually, yielding an output of the
  *      same length as the vector.
  *

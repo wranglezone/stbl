@@ -194,8 +194,8 @@ static inline void chr_to_lgl_core(SEXP x, R_xlen_t n,
  * Recursively unwrap singly-nested lists to reach a leaf element.
  *
  * If x is a VECSXP with exactly one element, unwraps that element and
- * recurses.  Returns R_NilValue when a VECSXP has length != 1, signalling
- * that the element cannot be reduced to a single scalar.  Non-list values
+ * recurses. Returns R_NilValue when a VECSXP has length != 1, signalling
+ * that the element cannot be reduced to a single scalar. Non-list values
  * are returned unchanged.
  */
 static inline SEXP lst_unwrap_elem(SEXP x) {
@@ -226,7 +226,7 @@ static inline SEXP lst_build_out(SEXP x, SEXP result, SEXP valid) {
 
 /*
  * Set the class and levels attributes on a pre-populated integer codes SEXP,
- * making it a factor or ordered factor.  Caller must PROTECT codes before
+ * making it a factor or ordered factor. Caller must PROTECT codes before
  * calling; this function is internally balanced (no net change to the protect
  * stack on return).
  *
@@ -254,5 +254,12 @@ static inline void set_factor_attribs (SEXP codes, SEXP lev, int is_ordered) {
  * See that file for full documentation.
  */
 SEXP signal_classed_error(const char* cls0);
+
+/*
+ * Evaluate the R function `fn` from the stbl namespace as
+ * fn(x, .to, x_arg, to_arg, call, <args>...) (defined in utils.c).
+ * See that file for full documentation.
+ */
+SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args);
 
 #endif /* STBL_H */

@@ -10,16 +10,16 @@ SEXP stbl_lst_to_lgl(SEXP x);
  *
  * Accepted source types and their behaviour:
  *   - logical:  returned unchanged.
- *   - integer:  0L -> FALSE, non-zero -> TRUE, NA -> NA.  All values are
+ *   - integer:  0L -> FALSE, non-zero -> TRUE, NA -> NA. All values are
  *               valid; conversion never fails.
  *   - factor:   level strings are parsed as logical (same rules as character).
  *               Fails (via to_fail()) for any unparseable level.
- *   - double:   0.0/NaN/NA_real_ -> FALSE/NA/NA, non-zero -> TRUE.  Always
+ *   - double:   0.0/NaN/NA_real_ -> FALSE/NA/NA, non-zero -> TRUE. Always
  *               succeeds.
  *   - character: "TRUE"/"T"/"1" -> TRUE, "FALSE"/"F"/"0" -> FALSE
- *               (case-insensitive).  Fails (via to_fail()) for anything else.
+ *               (case-insensitive). Fails (via to_fail()) for anything else.
  *   - list:     each element is unwrapped to a scalar and converted by the
- *               same rules.  Raises the R-level to() error if any element is invalid.
+ *               same rules. Raises the R-level to() error if any element is invalid.
  *
  * @param x  The vector to convert.
  * @param to,x_arg,to_arg,call  Context forwarded to the R-level to() on failure.

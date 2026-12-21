@@ -31,3 +31,13 @@
       * Locations: 1
       * Values: "a"
 
+# .stbl_to() rejects a bare function with coerce_function = TRUE (#447)
+
+    Code
+      .stbl_to(mean, "", args = list(coerce_function = TRUE))
+    Condition <stbl-error-coerce-character>
+      Error:
+      ! Can't convert `x` <function> to <character>.
+      i The C API can't determine the name of a function.
+      i Pass a quosure wrapping the function instead.
+

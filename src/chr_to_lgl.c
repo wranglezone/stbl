@@ -37,7 +37,7 @@ static int is_false_str(const char* s) {
  *
  * Recognises (case-insensitively): "TRUE"/"T" -> TRUE, "FALSE"/"F" -> FALSE,
  * NA_STRING -> NA (valid), and any string parseable as a finite non-NaN double
- * (via R_strtod) -> (double != 0.0).  Everything else is invalid.
+ * (via R_strtod) -> (double != 0.0). Everything else is invalid.
  */
 static void chr_to_lgl_core(SEXP x, R_xlen_t n, int* p_result, int* p_valid) {
   for (R_xlen_t i = 0; i < n; i++) {
@@ -65,7 +65,7 @@ static void chr_to_lgl_core(SEXP x, R_xlen_t n, int* p_result, int* p_valid) {
 
     /* Try parsing as a double using R's own parser (matches as.double() behaviour).
        Reject NaN: R treats NaN as NA (is.na(NaN) == TRUE), so are_dbl_ish("NaN")
-       is FALSE and "NaN" is not a valid logical.  Inf/-Inf are accepted because
+       is FALSE and "NaN" is not a valid logical. Inf/-Inf are accepted because
        is.na(Inf) == FALSE and to_lgl("Inf") == TRUE in R. */
     char* endptr;
     double dval = R_strtod(s, &endptr);

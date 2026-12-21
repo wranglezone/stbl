@@ -12,16 +12,16 @@ SEXP stbl_lst_to_dbl(SEXP x);
  *
  * Accepted source types and their behaviour:
  *   - double:   returned unchanged.
- *   - integer:  converted to double.  Always succeeds.
- *   - factor:   level strings are parsed as double.  Fails (via to_fail()) for
+ *   - integer:  converted to double. Always succeeds.
+ *   - factor:   level strings are parsed as double. Fails (via to_fail()) for
  *               any non-numeric level string.
- *   - logical:  FALSE -> 0.0, TRUE -> 1.0, NA -> NA_real_.  Always succeeds.
- *   - character: parsed via strtod.  Fails (via to_fail()) for non-numeric strings
+ *   - logical:  FALSE -> 0.0, TRUE -> 1.0, NA -> NA_real_. Always succeeds.
+ *   - character: parsed via strtod. Fails (via to_fail()) for non-numeric strings
  *               (NaN is treated as non-numeric and also errors).
- *   - complex:  real part extracted when imaginary part is zero.  Calls
+ *   - complex:  real part extracted when imaginary part is zero. Calls
  *               Rf_error() for non-zero imaginary parts.
  *   - list:     each element is unwrapped to a scalar and converted by the
- *               same rules.  Raises the R-level to() error if any element is invalid.
+ *               same rules. Raises the R-level to() error if any element is invalid.
  *
  * @param x  The vector to convert.
  * @param to,x_arg,to_arg,call  Context forwarded to the R-level to() on failure.

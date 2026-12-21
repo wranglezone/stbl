@@ -10,13 +10,13 @@
  *
  * Two input shapes are accepted:
  *
- *   1. A flat list of scalars (any length).  Each element must be a
+ *   1. A flat list of scalars (any length). Each element must be a
  *      length-1 atomic value convertible to character (or a singly-nested
  *      list that unwraps to one); elements that are not produce
  *      NA_character_ / valid = FALSE.
  *
  *   2. A one-element list whose single element is a character vector of
- *      any length.  The vector is passed through directly with all
+ *      any length. The vector is passed through directly with all
  *      valid = TRUE.
  *
  * Conversion rules (per element, same as to_chr for non-list types):
@@ -60,7 +60,7 @@ SEXP stbl_lst_to_chr(SEXP x) {
   R_xlen_t n = XLENGTH(x);
 
   /* Single-vector unpack: one-element list whose single element is a
-   * character vector of length != 1.  Pass strings through; all valid. */
+   * character vector of length != 1. Pass strings through; all valid. */
   if (n == 1) {
     SEXP elem = VECTOR_ELT(x, 0);
     R_xlen_t m;

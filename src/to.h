@@ -69,4 +69,11 @@ SEXP to_double(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
 SEXP to_character(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
 SEXP to_factor(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
 
+/* ── stbl_to() helpers ───────────────────────────────────────────────── */
+
+int chr_args_fast_ok(SEXP args);
+int chr_null_allowed(SEXP args);
+int needs_fn_name(SEXP x, SEXP args);
+SEXP stop_fn_name(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
+
 #endif /* TO_H */

@@ -16,7 +16,7 @@ Armed with your reprex, the next step is to figure out where to ask.
 
 *   If it's a question: It's best to ask on the [Data Science Learning Community Slack](https://dslc.io). Other options include [Posit Community](https://community.rstudio.com/), and StackOverflow. There are more people there to answer questions.
 
-*   If it's a bug: you're in the right place, [file an issue](https://github.com/wranglezone/stbl/issues/new).  
+*   If it's a bug: you're in the right place, [file an issue](https://github.com/wranglezone/stbl/issues/new).
   
 *   If you're not sure: let the community help you figure it out! 
     If your problem _is_ a bug or a feature request, you can easily return here and report it. 

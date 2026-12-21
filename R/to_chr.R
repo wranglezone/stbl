@@ -410,3 +410,35 @@ to_chr_scalar <- function(
 #' @export
 #' @rdname to_chr_scalar
 to_character_scalar <- to_chr_scalar
+
+#' Error because a function's name isn't available from the C API
+#'
+#' Called by `stbl_to()` when a bare function is converted with
+#' `coerce_function = TRUE`. The C code has no call-site symbol to deparse, so
+#' the caller must wrap the function in a quosure.
+#'
+#' @param x The function.
+#' @param .to The target prototype.
+#' @param ... Ignored.
+#' @inheritParams .shared-params
+#' @keywords internal
+.stop_c_fn_name <- function(
+  x,
+  .to,
+  ...,
+  x_arg = "x",
+  to_arg = NULL,
+  call = rlang::caller_env()
+) {
+  .stop_cant_convert(
+    from_class = object_type(x),
+    to_class = "character",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call,
+    additional_msg = c(
+      i = "The C API can't determine the name of a function.",
+      i = "Pass a quosure wrapping the function instead."
+    )
+  )
+}

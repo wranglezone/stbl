@@ -40,7 +40,7 @@ static int is_valid_r_name(const char* s) {
  * Validate colon usage in a potential function name.
  *
  * Accepts either no colons at all, or exactly one "::" with non-empty
- * tokens on both sides and no other ":" anywhere.  All other patterns
+ * tokens on both sides and no other ":" anywhere. All other patterns
  * (bare ":", multiple "::", mixed ":" and "::") are rejected.
  *
  * Returns 1 if the colon usage is valid, 0 otherwise.
@@ -62,7 +62,7 @@ static int is_valid_colon_usage(const char* s) {
  * Single-pass element-wise check: is each string a syntactically valid
  * function name (bare identifier or "pkg::fn")?
  *
- * NA strings and empty strings produce 0.  The check is purely syntactic;
+ * NA strings and empty strings produce 0. The check is purely syntactic;
  * it does not verify that the function exists in any environment.
  */
 static void chr_are_fnish_core(SEXP x, R_xlen_t n, int* p_result) {
@@ -100,7 +100,7 @@ SEXP stbl_chr_are_fnish(SEXP x) {
  * R_tryCatchError wrappers for namespace + function lookup.
  *
  * Rf_findFun() and R_FindNamespace() call Rf_error() internally when they
- * fail.  We wrap them with R_tryCatchError() so that any plain error can be
+ * fail. We wrap them with R_tryCatchError() so that any plain error can be
  * re-signaled as a classed stbl_unknown_function condition that the R-side
  * try_fetch() can catch by name.
  * --------------------------------------------------------------------------*/
@@ -132,8 +132,8 @@ static SEXP handle_fn_not_found(SEXP cond, void* data_) {
 /*
  * stbl_chr_to_fn: public API entry point.
  *
- * Converts a length-1 character string to a function.  Length checks and
- * NULL handling are done in R before calling this.  Two paths:
+ * Converts a length-1 character string to a function. Length checks and
+ * NULL handling are done in R before calling this. Two paths:
  *
  *   "pkg::fn"  -- find namespace via R_FindNamespace(), look up function
  *   "name"     -- look up function in definition_env
