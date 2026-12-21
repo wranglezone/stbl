@@ -5,33 +5,49 @@ Call the C routine to convert a vector to another type
 ## Usage
 
 ``` r
-.chr_are_fnish(x)
-
-.chr_to_fn(x, definition_env = rlang::global_env())
-
-.chr_to_lgl(x)
-
-.chr_to_int(x)
-
-.chr_to_dbl(x)
-
-.chr_are_fctish(x, levels = NULL, to_na = character())
-
 .chr_to_date(x, formats = "%Y-%m-%d")
-
-.chr_to_dttm(x, formats = NULL)
-
-.chr_to_time(x)
-
-.chr_to_dur(x)
 
 .chr_are_dateish(x, formats = "%Y-%m-%d")
 
+.chr_to_dbl(x)
+
+.chr_are_dblish(x)
+
+.chr_to_dttm(x, formats = NULL)
+
 .chr_are_dttmish(x, formats = NULL)
+
+.chr_to_dur(x)
+
+.chr_are_durish(x)
+
+.chr_to_fct(x, levels = NULL, ordered = FALSE)
+
+.chr_are_fctish(x, levels = NULL, to_na = character())
+
+.chr_to_fn(x, definition_env = rlang::global_env())
+
+.chr_are_fnish(x)
+
+.chr_to_int(x)
+
+.chr_are_intish(x)
+
+.chr_to_lgl(x)
+
+.chr_are_lglish(x)
+
+.chr_to_time(x)
 
 .chr_are_timeish(x)
 
-.chr_are_durish(x)
+.cpx_to_dbl(x)
+
+.cpx_are_dblish(x)
+
+.cpx_to_int(x)
+
+.cpx_are_intish(x)
 
 .dbl_to_chr(x)
 
@@ -39,35 +55,11 @@ Call the C routine to convert a vector to another type
 
 .dbl_to_int(x)
 
+.dbl_are_intish(x)
+
 .dbl_to_lgl(x)
 
 .dbl_are_lglish(x)
-
-.int_to_chr(x)
-
-.int_are_chrish(x)
-
-.int_to_fct(x, to = NULL, ordered = FALSE)
-
-.int_to_dbl(x)
-
-.int_are_dblish(x)
-
-.lgl_to_chr(x)
-
-.lgl_are_chrish(x)
-
-.lgl_to_dbl(x)
-
-.lgl_to_int(x)
-
-.lgl_are_dblish(x)
-
-.lgl_are_intish(x)
-
-.cpx_to_dbl(x)
-
-.cpx_to_int(x)
 
 .fct_to_chr(x)
 
@@ -75,21 +67,49 @@ Call the C routine to convert a vector to another type
 
 .fct_to_dbl(x)
 
-.fct_to_int(x)
-
-.fct_to_lgl(x)
+.fct_are_dblish(x)
 
 .fct_are_fctish(x, levels = NULL, to_na = character())
 
+.fct_to_int(x)
+
+.fct_are_intish(x)
+
+.fct_to_lgl(x)
+
+.fct_are_lglish(x)
+
+.int_to_chr(x)
+
+.int_are_chrish(x)
+
+.int_to_dbl(x)
+
+.int_are_dblish(x)
+
+.int_to_fct(x, to = NULL, ordered = FALSE)
+
+.lgl_to_chr(x)
+
+.lgl_are_chrish(x)
+
+.lgl_to_dbl(x)
+
+.lgl_are_dblish(x)
+
+.lgl_to_int(x)
+
+.lgl_are_intish(x)
+
+.lst_to_chr(x)
+
 .lst_to_dbl(x)
+
+.lst_to_fct(x)
 
 .lst_to_int(x)
 
 .lst_to_lgl(x)
-
-.lst_to_chr(x)
-
-.lst_to_fct(x)
 
 .stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 
@@ -116,6 +136,10 @@ Call the C routine to convert a vector to another type
   `levels` play the same role that `allowed_values` plays for other
   types: they restrict `x` to a fixed set of permitted values.
 
+- ordered:
+
+  (`logical(1)`) Should the result be an ordered factor?
+
 - to_na:
 
   `(character)` Values to convert to `NA`.
@@ -123,10 +147,6 @@ Call the C routine to convert a vector to another type
 - to:
 
   The target object for the conversion.
-
-- ordered:
-
-  (`logical(1)`) Should the result be an ordered factor?
 
 - args:
 
