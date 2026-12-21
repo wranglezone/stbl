@@ -1637,12 +1637,18 @@ test_that(".stbl_to() converts lists to character with known args (#447)", {
   )
 })
 
-test_that(".stbl_to() reports list failures the same way with args (#447)", {
-  expect_pkg_error_classes(
+test_that(".stbl_to() converts functions inside lists when allowed (#451)", {
+  expect_identical(
     .stbl_to(list(mean), "", args = list(coerce_function = TRUE)),
-    "stbl",
-    "incompatible_values",
-    "character"
+    "mean"
+  )
+  expect_identical(
+    .stbl_to(
+      list(rlang::quo(mean)),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    "base::mean"
   )
 })
 

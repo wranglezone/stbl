@@ -62,6 +62,15 @@
       Error:
       ! `function(x) x` must not be a <function>.
 
+# to_chr() converts functions inside lists when allowed (#451)
+
+    Code
+      to_chr(list(function(x) x), coerce_function = TRUE)
+    Condition <stbl-error-coerce-character>
+      Error:
+      ! Can't convert `list(function(x) x)` <function> to <character>.
+      i Anonymous functions can't be converted to a string name.
+
 # to_chr() errors for anonymous functions (#251, #377, #393)
 
     Code

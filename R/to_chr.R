@@ -18,6 +18,7 @@
 #' - When `coerce_function = TRUE`, named functions are converted to their
 #'   string name. If the function comes from a package namespace, the result is
 #'   a `"pkg::fn"` string. For example, `to_chr(mean)` returns `"base::mean"`.
+#'   This also applies to function and quosure elements in lists.
 #'   Anonymous functions produce an error.
 #'
 #' @inheritParams rlang::args_dots_empty
@@ -84,6 +85,7 @@ to_chr <- function(
     x,
     allow_null = allow_null,
     coerce_function = coerce_function,
+    x_quo = x_quo,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -152,11 +154,100 @@ to_character <- to_chr
 .to_chr_impl.list <- function(
   x,
   ...,
+  coerce_function = FALSE,
+  x_quo = NULL,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
+  if (coerce_function) {
+    x_expr <- if (rlang::is_quosure(x_quo)) {
+      rlang::quo_get_expr(x_quo)
+    } else {
+      NULL
+    }
+    x_exprs <- if (
+      rlang::is_call(x_expr, "list") && length(x_expr) == length(x) + 1L
+    ) {
+      as.list(x_expr)[-1L]
+    } else {
+      NULL
+    }
+    coerce_elem <- function(elem, elem_expr = NULL) {
+      if (is.function(elem)) {
+        if (rlang::is_symbol(elem_expr)) {
+          return(rlang::as_string(elem_expr))
+        }
+        if (rlang::is_call(elem_expr, c("::", ":::"))) {
+          return(.chr_from_op_call(elem_expr))
+        }
+        if (rlang::is_call(elem_expr, "function")) {
+          .stop_if_anon_fn(
+            elem_expr,
+            x_class = object_type(elem),
+            x_arg = x_arg,
+            to_arg = to_arg,
+            call = call
+          )
+        }
+        fn_env <- rlang::fn_env(elem)
+        fn_names <- rlang::env_names(fn_env)
+        fn_names <- fn_names[!startsWith(fn_names, ".")]
+        fn_names <- fn_names[
+          !vapply(fn_names, bindingIsActive, logical(1), env = fn_env)
+        ]
+        fn_matches <- vapply(
+          fn_names,
+          function(fn_name) {
+            identical(rlang::env_get(fn_env, fn_name, inherit = FALSE), elem)
+          },
+          logical(1)
+        )
+        if (any(fn_matches)) {
+          return(fn_names[which(fn_matches)[[1]]])
+        }
+        .stop_if_anon_fn(
+          elem,
+          x_class = object_type(elem),
+          x_arg = x_arg,
+          to_arg = to_arg,
+          call = call
+        )
+      }
+      if (rlang::is_quosure(elem)) {
+        return(
+          .to_chr_impl.quosure(
+            elem,
+            coerce_function = coerce_function,
+            x_arg = x_arg,
+            to_arg = to_arg,
+            call = call
+          )
+        )
+      }
+      elem_exprs <- if (
+        is.list(elem) &&
+          length(elem) == 1L &&
+          rlang::is_call(elem_expr, "list") &&
+          length(elem_expr) == length(elem) + 1L
+      ) {
+        as.list(elem_expr)[-1L]
+      } else {
+        NULL
+      }
+      if (is.list(elem) && length(elem) == 1L) {
+        elem[[1L]] <- coerce_elem(elem[[1L]], elem_exprs[[1L]])
+      }
+      elem
+    }
+
+    for (i in seq_along(x)) {
+      elem_expr <- if (is.null(x_exprs)) NULL else x_exprs[[i]]
+      x[[i]] <- coerce_elem(x[[i]], elem_expr)
+    }
+  }
+
   res <- .Call(stbl_lst_to_chr, x)
   .check_lst_failures(
     x,
