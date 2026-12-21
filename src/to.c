@@ -49,6 +49,15 @@ static int is_plain_target(SEXP to) {
 }
 
 /*
+ * The C routines convert by base type, so they only apply to unclassed input
+ * (and factors, which they handle explicitly). Any other classed `x` (a Date,
+ * a data frame, and so on) needs the R-level to(), which dispatches on class.
+ */
+static int is_plain_input(SEXP x) {
+  return !Rf_isObject(x) || Rf_inherits(x, "factor");
+}
+
+/*
  * stbl_to() with a non-empty `args`.
  *
  * Options can change the result for every target except plain character, so
@@ -68,6 +77,7 @@ static SEXP to_with_args(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SE
     return eval_r_to(x, to, x_arg, to_arg, call, args);
   }
   if (needs_fn_name(x, args)) return stop_fn_name(x, to, x_arg, to_arg, call);
+  if (!is_plain_input(x)) return eval_r_to(x, to, x_arg, to_arg, call, args);
   switch (TYPEOF(x)) {
     case NILSXP:
       if (chr_null_allowed(args)) return x;
@@ -103,6 +113,9 @@ static SEXP to_with_args(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SE
  * pass a quosure wrapping the function, with the function's name (or
  * `pkg::name`) as its expression, as `x`; quosures go through the R-level to().
  *
+ * Classed `x` other than a factor (a Date, a data frame, and so on) is
+ * always delegated to the R-level to(), which dispatches on class.
+ *
  * NULL x is returned unchanged when no extra arguments are supplied.
  *
  * `args` is NULL or a fully named list of extra arguments forwarded to the
@@ -128,6 +141,8 @@ SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call) {
 
   /* NULL input passes through unchanged */
   if (x_type == NILSXP) return x;
+
+  if (!is_plain_input(x)) return eval_r_to(x, to, x_arg, to_arg, call, R_NilValue);
 
   if (to_type == INTSXP && Rf_inherits(to, "factor")) return to_factor(x, to, x_arg, to_arg, call);
 

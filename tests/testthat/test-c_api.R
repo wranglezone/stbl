@@ -1769,6 +1769,86 @@ test_that(".stbl_to() rejects numeric truthy function coercion (#447)", {
   )
 })
 
+test_that(".stbl_to() agrees with to() across inputs, targets, and args (#447, #452)", {
+  inputs <- list(
+    null = NULL,
+    lgl = c(TRUE, NA),
+    int = c(1L, NA),
+    dbl = c(1, 2.5),
+    dbl_whole = c(1, 2),
+    chr = c("a", "1"),
+    chr_num = c("1", "2"),
+    fct = factor(c("a", "b")),
+    lst = list("a", "b"),
+    lst_bad = list("a", 1:2),
+    cpx = 1i,
+    date = as.Date("2020-01-01"),
+    dttm = as.POSIXct("2020-01-01", tz = "UTC"),
+    difftime = as.difftime(1, units = "secs"),
+    mat = matrix(1:4, 2),
+    fn_bare = mean,
+    fn_quo = rlang::new_quosure(mean)
+  )
+  targets <- list(
+    lgl = logical(),
+    int = integer(),
+    dbl = double(),
+    chr = character(),
+    fct = factor(),
+    fct_levels = factor(levels = c("a", "b")),
+    date = as.Date(character()),
+    lst = list()
+  )
+  args <- list(
+    none = NULL,
+    empty = list(),
+    allow_null = list(allow_null = TRUE),
+    no_null = list(allow_null = FALSE),
+    coerce_fn = list(coerce_function = TRUE),
+    no_coerce_fn = list(coerce_function = FALSE),
+    both = list(allow_null = FALSE, coerce_function = TRUE),
+    unknown = list(not_an_arg = 1)
+  )
+  # Compare the value, or the class and message of the error.
+  outcome <- function(expr) {
+    tryCatch(
+      list(value = expr),
+      error = function(e) list(class = class(e), message = conditionMessage(e))
+    )
+  }
+
+  for (x_name in names(inputs)) {
+    for (to_name in names(targets)) {
+      for (args_name in names(args)) {
+        x <- inputs[[x_name]]
+        target <- targets[[to_name]]
+        a <- args[[args_name]]
+        # The one known difference: C can't name a bare function (#447).
+        if (
+          x_name == "fn_bare" &&
+            to_name == "chr" &&
+            isTRUE(a[["coerce_function"]])
+        ) {
+          next
+        }
+        r_fn <- function() {
+          rlang::inject(
+            to(x, target, x_arg = "x", to_arg = NULL, !!!a)
+          )
+        }
+        c_fn <- function() {
+          .stbl_to(x, target, a, x_arg = "x", to_arg = NULL)
+        }
+        expect_identical(
+          outcome(c_fn()),
+          outcome(r_fn()),
+          info = paste("x:", x_name, "to:", to_name, "args:", args_name)
+        )
+      }
+    }
+  }
+})
+
 # reconcile --------------------------------------------------------------------
 
 test_that(".reconcile() returns the narrowest value and no mismatch (#414)", {
