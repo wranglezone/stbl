@@ -32,6 +32,14 @@
   character target) gain a `coerce_function` argument, defaulting to
   `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior
   ([\#393](https://github.com/wranglezone/stbl/issues/393)).
+- `stbl_to()` (C API) gains an `args` argument for extra arguments such
+  as `coerce_function` that are forwarded to
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md). Update
+  existing C callers to pass `R_NilValue` for none. A bare function with
+  `coerce_function = TRUE` can’t be converted to its name from C and
+  raises a `<stbl-error-coerce-character>` error; pass a quosure
+  wrapping the function instead
+  ([\#447](https://github.com/wranglezone/stbl/issues/447)).
 
 ### New features
 
@@ -196,6 +204,13 @@
   [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   so a specified list stabilizer can allow duplicate names
   ([\#400](https://github.com/wranglezone/stbl/issues/400)).
+- `stbl_to()` (C API) now sends classed input other than factors, such
+  as a `Date`, to
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md), so it gives
+  the same result or error as
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) instead of
+  converting by base type
+  ([\#452](https://github.com/wranglezone/stbl/issues/452)).
 - [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
   the [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md) and
   [`to_fn()`](https://stbl.wrangle.zone/dev/reference/to_fn.md) methods
