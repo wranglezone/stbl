@@ -69,7 +69,21 @@ test_that(".check_tz() reports an undetermined local time zone (#370)", {
 test_that(".olson_names() caches OlsonNames() in a writable closure (#440)", {
   cache_env <- environment(.olson_names)
   expect_false(environmentIsLocked(cache_env))
-  expect_identical(.olson_names(), OlsonNames())
-  expect_identical(cache_env$cache, OlsonNames())
-  expect_identical(.olson_names(), .olson_names())
+  old_cache <- cache_env$cache
+  withr::defer(cache_env$cache <- old_cache)
+  cache_env$cache <- NULL
+  calls <- 0L
+  names <- structure(c("UTC", "America/Chicago"), Version = "test")
+  local_mocked_bindings(
+    OlsonNames = function(...) {
+      calls <<- calls + 1L
+      names
+    },
+    .package = "base"
+  )
+
+  expect_identical(.olson_names(), names)
+  expect_identical(cache_env$cache, names)
+  expect_identical(.olson_names(), names)
+  expect_identical(calls, 1L)
 })
