@@ -91,10 +91,14 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_value_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_value_time.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-check_x_no_more_than_y.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-chr_from_fn_in_list.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-chr_from_fn_sym.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-chr_from_op_call.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-chr_list_exprs.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-cli_escape.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-cli_mark.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-coerce_chr_list_elem.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-coerce_chr_list_functions.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-collapse_dash.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_dash.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-compile_pkg_condition_classes.html</loc></url>
@@ -130,6 +134,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_range_failures.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-find_spec_matches.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-fmt_token_to_regex.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-fn_binding_matches.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_missing_required.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_to_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-glue2.html</loc></url>
