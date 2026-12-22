@@ -1605,6 +1605,22 @@ test_that(".stbl_to() converts a quosured function to its name (#447)", {
   )
 })
 
+test_that(".stbl_to() converts non-function quosures like to_chr() (#451)", {
+  value <- "hello"
+  expect_identical(
+    .stbl_to(rlang::quo(value), "", args = list(coerce_function = TRUE)),
+    "hello"
+  )
+  expect_identical(
+    .stbl_to(
+      list(rlang::quo(value), rlang::quo(mean)),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    c("hello", "base::mean")
+  )
+})
+
 test_that(".stbl_to() rejects a bare function with coerce_function = TRUE (#447)", {
   .stbl_to(mean, "", args = list(coerce_function = TRUE)) |>
     expect_pkg_error_snapshot("stbl", "coerce", "character")

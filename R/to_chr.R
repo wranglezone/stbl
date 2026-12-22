@@ -19,7 +19,8 @@
 #'   string name. If the function comes from a package namespace, the result is
 #'   a `"pkg::fn"` string. For example, `to_chr(mean)` returns `"base::mean"`.
 #'   This also applies to function and quosure elements in lists.
-#'   Anonymous functions produce an error.
+#'   Anonymous functions produce an error. Quosures containing other values
+#'   are evaluated and converted as those values.
 #'
 #' @inheritParams rlang::args_dots_empty
 #' @inheritParams .shared-params
@@ -77,10 +78,6 @@ to_chr <- function(
   # `to_chr()` is the user-facing entry point.
   check_dots_empty0(..., call = call)
   x_quo <- rlang::enquo(x)
-  if (is.function(x)) {
-    force(x_class)
-    x <- x_quo
-  }
   .to_chr_impl(
     x,
     allow_null = allow_null,
@@ -174,36 +171,18 @@ to_character <- to_chr
   identical(rlang::env_get(fn_env, fn_name, inherit = FALSE), fn)
 }
 
-#' Get the name of a function in a list
+#' Find the name of a function in its environment
 #'
 #' @param fn (`function`) The evaluated function.
-#' @param fn_expr The expression used to create `fn`.
 #' @inheritParams .shared-params
 #' @returns A string name for `fn`, or an error if it is anonymous.
 #' @keywords internal
-.chr_from_fn_in_list <- function(
+.find_fn_name <- function(
   fn,
-  fn_expr,
   x_arg = caller_arg(fn),
   to_arg = NULL,
   call = caller_env()
 ) {
-  if (rlang::is_symbol(fn_expr)) {
-    return(rlang::as_string(fn_expr))
-  }
-  if (rlang::is_call(fn_expr, c("::", ":::"))) {
-    return(.chr_from_op_call(fn_expr))
-  }
-  if (rlang::is_call(fn_expr, "function")) {
-    .stop_if_anon_fn(
-      fn_expr,
-      x_class = object_type(fn),
-      x_arg = x_arg,
-      to_arg = to_arg,
-      call = call
-    )
-  }
-
   fn_env <- rlang::fn_env(fn)
   fn_names <- rlang::env_names(fn_env)
   fn_names <- fn_names[!startsWith(fn_names, ".")]
@@ -233,21 +212,39 @@ to_character <- to_chr
 #'
 #' @param elem The list element.
 #' @param elem_expr The expression used to create `elem`.
+#' @param expr_env (`environment`) The environment for `elem_expr`.
 #' @inheritParams .shared-params
 #' @returns The element, with functions or quosures converted to character.
 #' @keywords internal
 .coerce_chr_list_elem <- function(
   elem,
   elem_expr = NULL,
+  expr_env = rlang::empty_env(),
   x_arg = caller_arg(elem),
   to_arg = NULL,
   call = caller_env()
 ) {
   if (is.function(elem)) {
+    if (
+      !rlang::is_symbol(elem_expr) &&
+        !rlang::is_call(elem_expr, c("::", ":::", "function"))
+    ) {
+      elem_expr <- rlang::sym(
+        .find_fn_name(
+          elem,
+          x_arg = x_arg,
+          to_arg = to_arg,
+          call = call
+        )
+      )
+    }
     return(
-      .chr_from_fn_in_list(
-        elem,
-        elem_expr,
+      .to_chr_impl.quosure(
+        rlang::new_quosure(elem_expr, expr_env),
+        x_value = elem,
+        coerce_function = TRUE,
+        qualify_function = FALSE,
+        x_class = object_type(elem),
         x_arg = x_arg,
         to_arg = to_arg,
         call = call
@@ -269,12 +266,15 @@ to_character <- to_chr
     return(elem)
   }
   elem_exprs <- .chr_list_exprs(elem, elem_expr)
-  elem[[1L]] <- .coerce_chr_list_elem(
-    elem[[1L]],
-    if (is.null(elem_exprs)) NULL else elem_exprs[[1L]],
-    x_arg = x_arg,
-    to_arg = to_arg,
-    call = call
+  elem[1L] <- list(
+    .coerce_chr_list_elem(
+      elem[[1L]],
+      if (is.null(elem_exprs)) NULL else elem_exprs[[1L]],
+      expr_env = expr_env,
+      x_arg = x_arg,
+      to_arg = to_arg,
+      call = call
+    )
   )
   elem
 }
@@ -295,15 +295,23 @@ to_character <- to_chr
   call = caller_env()
 ) {
   x_expr <- if (rlang::is_quosure(x_quo)) rlang::quo_get_expr(x_quo) else NULL
+  expr_env <- if (rlang::is_quosure(x_quo)) {
+    rlang::quo_get_env(x_quo)
+  } else {
+    rlang::empty_env()
+  }
   x_exprs <- .chr_list_exprs(x, x_expr)
   for (i in seq_along(x)) {
     elem_expr <- if (is.null(x_exprs)) NULL else x_exprs[[i]]
-    x[[i]] <- .coerce_chr_list_elem(
-      x[[i]],
-      elem_expr,
-      x_arg = x_arg,
-      to_arg = to_arg,
-      call = call
+    x[i] <- list(
+      .coerce_chr_list_elem(
+        x[[i]],
+        elem_expr,
+        expr_env = expr_env,
+        x_arg = x_arg,
+        to_arg = to_arg,
+        call = call
+      )
     )
   }
   x
@@ -362,18 +370,55 @@ to_character <- to_chr
 }
 
 #' @export
-.to_chr_impl.quosure <- function(
+.to_chr_impl.function <- function(
   x,
   ...,
-  coerce_function = FALSE,
+  x_quo,
   x_arg = caller_arg(x),
   to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  # Quosures wrap functions to preserve their call-site name.
+  .to_chr_impl.quosure(
+    x_quo,
+    ...,
+    x_value = x,
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call,
+    x_class = x_class
+  )
+}
+
+#' @export
+.to_chr_impl.quosure <- function(
+  x,
+  ...,
+  coerce_function = FALSE,
+  x_quo = NULL,
+  x_value = rlang::eval_tidy(x),
+  qualify_function = TRUE,
+  x_arg = caller_arg(x),
+  to_arg = NULL,
+  call = caller_env(),
+  x_class = object_type(x)
+) {
+  if (!is.function(x_value)) {
+    return(
+      .to_chr_impl(
+        x_value,
+        ...,
+        coerce_function = coerce_function,
+        x_quo = x,
+        x_arg = x_arg,
+        to_arg = to_arg,
+        call = call,
+        x_class = object_type(x_value)
+      )
+    )
+  }
   .check_function_allowed(
-    rlang::eval_tidy(x),
+    x_value,
     coerce_function,
     x_arg = x_arg,
     call = call
@@ -389,7 +434,11 @@ to_character <- to_chr
     to_arg = to_arg,
     call = call
   )
-  .chr_from_fn_sym(x, x_name = rlang::as_string(x_expr))
+  x_name <- rlang::as_string(x_expr)
+  if (!qualify_function) {
+    return(x_name)
+  }
+  .chr_from_fn_sym(x_value, x_name = x_name)
 }
 
 #' @export
@@ -450,17 +499,16 @@ to_character <- to_chr
 
 #' Return the name of a function
 #'
-#' @param x A quosure wrapping the function.
+#' @param x The function.
 #' @param x_name The name used to refer to the function at the call site.
 #' @returns A length-1 character string.
 #' @keywords internal
 .chr_from_fn_sym <- function(x, x_name) {
-  fn <- rlang::eval_tidy(x)
-  fn_env <- rlang::fn_env(fn)
+  fn_env <- rlang::fn_env(x)
   if (!rlang::is_namespace(fn_env)) {
     return(x_name)
   }
-  .maybe_qualify_fn_name(fn, fn_env, x_name)
+  .maybe_qualify_fn_name(x, fn_env, x_name)
 }
 
 #' Return a package-qualified name if the name resolves to the same function

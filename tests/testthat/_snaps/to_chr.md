@@ -14,6 +14,36 @@
       Error in `wrapped_to_chr()`:
       ! `val` must not be <NULL>.
 
+# to_chr() evaluates non-function quosures before conversion (#451)
+
+    Code
+      to_chr(rlang::quo(NULL), allow_null = FALSE)
+    Condition <stbl-error-bad_null>
+      Error:
+      ! `rlang::quo(NULL)` must not be <NULL>.
+
+# to_chr() rejects NULL list elements without dropping them (#451)
+
+    Code
+      to_chr(list(NULL, "a"), coerce_function = TRUE)
+    Condition <stbl-error-incompatible_values-character>
+      Error:
+      ! `list(NULL, "a")` <list> must be convertible to <character>
+      x Can't convert some values due to incompatible element types.
+      * Locations: 1
+      * Values: "NULL"
+
+---
+
+    Code
+      to_chr(list(rlang::quo(NULL), "a"), coerce_function = TRUE)
+    Condition <stbl-error-incompatible_values-character>
+      Error:
+      ! `list(rlang::quo(NULL), "a")` <list> must be convertible to <character>
+      x Can't convert some values due to incompatible element types.
+      * Locations: 1
+      * Values: "NULL"
+
 # to_chr() rejects functions by default (#393)
 
     Code

@@ -7,6 +7,7 @@
 .coerce_chr_list_elem(
   elem,
   elem_expr = NULL,
+  expr_env = rlang::empty_env(),
   x_arg = caller_arg(elem),
   to_arg = NULL,
   call = caller_env()
@@ -16,6 +17,8 @@
 \item{elem}{The list element.}
 
 \item{elem_expr}{The expression used to create \code{elem}.}
+
+\item{expr_env}{(\code{environment}) The environment for \code{elem_expr}.}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it

@@ -77,6 +77,59 @@ test_that("to_chr() tries to flatten lists (#22)", {
   )
 })
 
+test_that("to_chr() evaluates non-function quosures before conversion (#451)", {
+  value <- "hello"
+  expect_identical(to_chr(rlang::quo(value)), "hello")
+  expect_identical(to_chr(rlang::quo(1L)), "1")
+  expect_identical(to_chr(rlang::quo(list("a", 1L))), c("a", "1"))
+  expect_null(to_chr(rlang::quo(NULL)))
+  expect_pkg_error_snapshot(
+    to_chr(rlang::quo(NULL), allow_null = FALSE),
+    "stbl",
+    "bad_null"
+  )
+  expect_identical(
+    to_chr(list(rlang::quo(value)), coerce_function = TRUE),
+    "hello"
+  )
+  expect_identical(
+    to_chr(rlang::quo(list(mean)), coerce_function = TRUE),
+    "mean"
+  )
+})
+
+test_that("to_chr() evaluates list elements only once (#451)", {
+  calls <- 0L
+  make_fn <- function() {
+    calls <<- calls + 1L
+    rlang::quo(mean)
+  }
+  expect_identical(
+    to_chr(list(make_fn()), coerce_function = TRUE),
+    "base::mean"
+  )
+  expect_identical(calls, 1L)
+})
+
+test_that("to_chr() preserves computed function values in lists (#451)", {
+  expect_identical(to_chr(list(identity(mean)), coerce_function = TRUE), "mean")
+})
+
+test_that("to_chr() rejects NULL list elements without dropping them (#451)", {
+  expect_pkg_error_snapshot(
+    to_chr(list(NULL, "a"), coerce_function = TRUE),
+    "stbl",
+    "incompatible_values",
+    "character"
+  )
+  expect_pkg_error_snapshot(
+    to_chr(list(rlang::quo(NULL), "a"), coerce_function = TRUE),
+    "stbl",
+    "incompatible_values",
+    "character"
+  )
+})
+
 test_that("to_chr() rejects functions by default (#393)", {
   expect_pkg_error_snapshot(
     to_chr(mean),
@@ -206,10 +259,6 @@ test_that("list conversion helpers preserve function names (#451)", {
     list(rlang::expr(mean))
   )
   expect_null(stbl:::.chr_list_exprs(list(mean), rlang::expr(given)))
-  expect_identical(
-    stbl:::.chr_from_fn_in_list(mean, rlang::expr(base::mean)),
-    "base::mean"
-  )
   expect_identical(
     to_chr(list("a", mean), coerce_function = TRUE),
     c("a", "mean")

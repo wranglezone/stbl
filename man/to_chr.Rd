@@ -84,7 +84,8 @@ that this is the expected behavior, use \code{as.character()} instead.
 string name. If the function comes from a package namespace, the result is
 a \code{"pkg::fn"} string. For example, \code{to_chr(mean)} returns \code{"base::mean"}.
 This also applies to function and quosure elements in lists.
-Anonymous functions produce an error.
+Anonymous functions produce an error. Quosures containing other values
+are evaluated and converted as those values.
 }
 }
 \examples{
