@@ -150,6 +150,165 @@ to_character <- to_chr
   .to_null(x, allow_null = allow_null, x_arg = x_arg, call = call)
 }
 
+#' Get element expressions from a list call
+#'
+#' @param x (`list`) The evaluated list.
+#' @param x_expr The expression used to create `x`.
+#' @returns A list of element expressions, or `NULL`.
+#' @keywords internal
+.chr_list_exprs <- function(x, x_expr) {
+  if (!rlang::is_call(x_expr, "list") || length(x_expr) != length(x) + 1L) {
+    return(NULL)
+  }
+  as.list(x_expr)[-1L]
+}
+
+#' Check whether a function matches an environment binding
+#'
+#' @param fn_name (`character(1)`) The binding name.
+#' @param fn_env (`environment`) The function environment.
+#' @param fn (`function`) The function to match.
+#' @returns `TRUE` if the binding refers to `fn`.
+#' @keywords internal
+.fn_binding_matches <- function(fn_name, fn_env, fn) {
+  identical(rlang::env_get(fn_env, fn_name, inherit = FALSE), fn)
+}
+
+#' Get the name of a function in a list
+#'
+#' @param fn (`function`) The evaluated function.
+#' @param fn_expr The expression used to create `fn`.
+#' @inheritParams .shared-params
+#' @returns A string name for `fn`, or an error if it is anonymous.
+#' @keywords internal
+.chr_from_fn_in_list <- function(
+  fn,
+  fn_expr,
+  x_arg = caller_arg(fn),
+  to_arg = NULL,
+  call = caller_env()
+) {
+  if (rlang::is_symbol(fn_expr)) {
+    return(rlang::as_string(fn_expr))
+  }
+  if (rlang::is_call(fn_expr, c("::", ":::"))) {
+    return(.chr_from_op_call(fn_expr))
+  }
+  if (rlang::is_call(fn_expr, "function")) {
+    .stop_if_anon_fn(
+      fn_expr,
+      x_class = object_type(fn),
+      x_arg = x_arg,
+      to_arg = to_arg,
+      call = call
+    )
+  }
+
+  fn_env <- rlang::fn_env(fn)
+  fn_names <- rlang::env_names(fn_env)
+  fn_names <- fn_names[!startsWith(fn_names, ".")]
+  fn_names <- fn_names[
+    !vapply(fn_names, bindingIsActive, logical(1), env = fn_env)
+  ]
+  fn_matches <- vapply(
+    fn_names,
+    .fn_binding_matches,
+    logical(1),
+    fn_env = fn_env,
+    fn = fn
+  )
+  if (any(fn_matches)) {
+    return(fn_names[which(fn_matches)[[1]]])
+  }
+  .stop_if_anon_fn(
+    fn,
+    x_class = object_type(fn),
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
+  )
+}
+
+#' Coerce a function or quosure element in a list
+#'
+#' @param elem The list element.
+#' @param elem_expr The expression used to create `elem`.
+#' @inheritParams .shared-params
+#' @returns The element, with functions or quosures converted to character.
+#' @keywords internal
+.coerce_chr_list_elem <- function(
+  elem,
+  elem_expr = NULL,
+  x_arg = caller_arg(elem),
+  to_arg = NULL,
+  call = caller_env()
+) {
+  if (is.function(elem)) {
+    return(
+      .chr_from_fn_in_list(
+        elem,
+        elem_expr,
+        x_arg = x_arg,
+        to_arg = to_arg,
+        call = call
+      )
+    )
+  }
+  if (rlang::is_quosure(elem)) {
+    return(
+      .to_chr_impl.quosure(
+        elem,
+        coerce_function = TRUE,
+        x_arg = x_arg,
+        to_arg = to_arg,
+        call = call
+      )
+    )
+  }
+  if (!is.list(elem) || length(elem) != 1L) {
+    return(elem)
+  }
+  elem_exprs <- .chr_list_exprs(elem, elem_expr)
+  elem[[1L]] <- .coerce_chr_list_elem(
+    elem[[1L]],
+    if (is.null(elem_exprs)) NULL else elem_exprs[[1L]],
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
+  )
+  elem
+}
+
+#' Coerce function and quosure elements in a list
+#'
+#' @param x (`list`) The list to convert.
+#' @param x_quo (`quosure` or `NULL`) The quosure captured from the original
+#'   call.
+#' @inheritParams .shared-params
+#' @returns The list with function and quosure elements converted to character.
+#' @keywords internal
+.coerce_chr_list_functions <- function(
+  x,
+  x_quo,
+  x_arg = caller_arg(x),
+  to_arg = NULL,
+  call = caller_env()
+) {
+  x_expr <- if (rlang::is_quosure(x_quo)) rlang::quo_get_expr(x_quo) else NULL
+  x_exprs <- .chr_list_exprs(x, x_expr)
+  for (i in seq_along(x)) {
+    elem_expr <- if (is.null(x_exprs)) NULL else x_exprs[[i]]
+    x[[i]] <- .coerce_chr_list_elem(
+      x[[i]],
+      elem_expr,
+      x_arg = x_arg,
+      to_arg = to_arg,
+      call = call
+    )
+  }
+  x
+}
+
 #' @export
 .to_chr_impl.list <- function(
   x,
@@ -162,90 +321,13 @@ to_character <- to_chr
   x_class = object_type(x)
 ) {
   if (coerce_function) {
-    x_expr <- if (rlang::is_quosure(x_quo)) {
-      rlang::quo_get_expr(x_quo)
-    } else {
-      NULL
-    }
-    x_exprs <- if (
-      rlang::is_call(x_expr, "list") && length(x_expr) == length(x) + 1L
-    ) {
-      as.list(x_expr)[-1L]
-    } else {
-      NULL
-    }
-    coerce_elem <- function(elem, elem_expr = NULL) {
-      if (is.function(elem)) {
-        if (rlang::is_symbol(elem_expr)) {
-          return(rlang::as_string(elem_expr))
-        }
-        if (rlang::is_call(elem_expr, c("::", ":::"))) {
-          return(.chr_from_op_call(elem_expr))
-        }
-        if (rlang::is_call(elem_expr, "function")) {
-          .stop_if_anon_fn(
-            elem_expr,
-            x_class = object_type(elem),
-            x_arg = x_arg,
-            to_arg = to_arg,
-            call = call
-          )
-        }
-        fn_env <- rlang::fn_env(elem)
-        fn_names <- rlang::env_names(fn_env)
-        fn_names <- fn_names[!startsWith(fn_names, ".")]
-        fn_names <- fn_names[
-          !vapply(fn_names, bindingIsActive, logical(1), env = fn_env)
-        ]
-        fn_matches <- vapply(
-          fn_names,
-          function(fn_name) {
-            identical(rlang::env_get(fn_env, fn_name, inherit = FALSE), elem)
-          },
-          logical(1)
-        )
-        if (any(fn_matches)) {
-          return(fn_names[which(fn_matches)[[1]]])
-        }
-        .stop_if_anon_fn(
-          elem,
-          x_class = object_type(elem),
-          x_arg = x_arg,
-          to_arg = to_arg,
-          call = call
-        )
-      }
-      if (rlang::is_quosure(elem)) {
-        return(
-          .to_chr_impl.quosure(
-            elem,
-            coerce_function = coerce_function,
-            x_arg = x_arg,
-            to_arg = to_arg,
-            call = call
-          )
-        )
-      }
-      elem_exprs <- if (
-        is.list(elem) &&
-          length(elem) == 1L &&
-          rlang::is_call(elem_expr, "list") &&
-          length(elem_expr) == length(elem) + 1L
-      ) {
-        as.list(elem_expr)[-1L]
-      } else {
-        NULL
-      }
-      if (is.list(elem) && length(elem) == 1L) {
-        elem[[1L]] <- coerce_elem(elem[[1L]], elem_exprs[[1L]])
-      }
-      elem
-    }
-
-    for (i in seq_along(x)) {
-      elem_expr <- if (is.null(x_exprs)) NULL else x_exprs[[i]]
-      x[[i]] <- coerce_elem(x[[i]], elem_expr)
-    }
+    x <- .coerce_chr_list_functions(
+      x,
+      x_quo,
+      x_arg = x_arg,
+      to_arg = to_arg,
+      call = call
+    )
   }
 
   res <- .Call(stbl_lst_to_chr, x)

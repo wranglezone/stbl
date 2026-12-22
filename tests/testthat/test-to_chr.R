@@ -205,9 +205,20 @@ test_that("list conversion helpers preserve function names (#451)", {
     stbl:::.chr_list_exprs(list(mean), rlang::expr(list(mean))),
     list(rlang::expr(mean))
   )
+  expect_null(stbl:::.chr_list_exprs(list(mean), rlang::expr(given)))
   expect_identical(
     stbl:::.chr_from_fn_in_list(mean, rlang::expr(base::mean)),
     "base::mean"
+  )
+  expect_identical(
+    to_chr(list("a", mean), coerce_function = TRUE),
+    c("a", "mean")
+  )
+  expect_pkg_error_classes(
+    .stbl_to(mean, "", args = list(coerce_function = TRUE)),
+    "stbl",
+    "coerce",
+    "character"
   )
 })
 
