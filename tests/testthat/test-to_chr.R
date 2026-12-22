@@ -200,6 +200,17 @@ test_that("to_chr() converts functions inside lists when allowed (#451)", {
   )
 })
 
+test_that("list conversion helpers preserve function names (#451)", {
+  expect_identical(
+    stbl:::.chr_list_exprs(list(mean), rlang::expr(list(mean))),
+    list(rlang::expr(mean))
+  )
+  expect_identical(
+    stbl:::.chr_from_fn_in_list(mean, rlang::expr(base::mean)),
+    "base::mean"
+  )
+})
+
 test_that("to_chr() errors for anonymous functions (#251, #377, #393)", {
   expect_pkg_error_snapshot(
     to_chr(function(x) x, coerce_function = TRUE),
