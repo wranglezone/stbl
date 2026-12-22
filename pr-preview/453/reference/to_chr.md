@@ -110,7 +110,8 @@ This function has two important differences from
   string name. If the function comes from a package namespace, the
   result is a `"pkg::fn"` string. For example, `to_chr(mean)` returns
   `"base::mean"`. This also applies to function and quosure elements in
-  lists. Anonymous functions produce an error.
+  lists. Anonymous functions produce an error. Quosures containing other
+  values are evaluated and converted as those values.
 
 ## See also
 

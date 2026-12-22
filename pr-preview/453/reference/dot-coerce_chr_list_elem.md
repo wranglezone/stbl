@@ -8,6 +8,7 @@ Coerce a function or quosure element in a list
 .coerce_chr_list_elem(
   elem,
   elem_expr = NULL,
+  expr_env = rlang::empty_env(),
   x_arg = caller_arg(elem),
   to_arg = NULL,
   call = caller_env()
@@ -23,6 +24,10 @@ Coerce a function or quosure element in a list
 - elem_expr:
 
   The expression used to create `elem`.
+
+- expr_env:
+
+  (`environment`) The environment for `elem_expr`.
 
 - x_arg:
 
