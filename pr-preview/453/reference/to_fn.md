@@ -207,24 +207,24 @@ Other stabilization functions:
 to_fn("mean")
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x56506cbf5990>
+#> <bytecode: 0x560c41421500>
 #> <environment: namespace:base>
 to_fn(~ . + 1)
 #> <lambda>
 #> function (..., .x = ..1, .y = ..2, . = ..1) 
 #> . + 1
-#> <environment: 0x565072200cc8>
+#> <environment: 0x560c4926d2d0>
 #> attr(,"class")
 #> [1] "rlang_lambda_function" "function"             
 to_fn(mean)
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x56506cbf5990>
+#> <bytecode: 0x560c41421500>
 #> <environment: namespace:base>
 to_fn("stats::median")
 #> function (x, na.rm = FALSE, ...) 
 #> UseMethod("median")
-#> <bytecode: 0x56506c566b70>
+#> <bytecode: 0x560c40d926e0>
 #> <environment: namespace:stats>
 to_fn(NULL)
 #> NULL
