@@ -259,3 +259,15 @@ test_that("to_lgl() errors for unused dots (#444)", {
   )
   expect_dots_not_empty_errors(to_lgl_scalar, list(TRUE, "TRUE"))
 })
+
+test_that("to_lgl() converts complex with zero imaginary part (#450)", {
+  expect_identical(to_lgl(c(0 + 0i, 2 + 0i, NA)), c(FALSE, TRUE, NA))
+  expect_identical(to_lgl(list(1 + 0i)), TRUE)
+  given <- 1 + 1i
+  expect_pkg_error_snapshot(
+    to_lgl(given),
+    "stbl",
+    "incompatible_values",
+    "logical"
+  )
+})

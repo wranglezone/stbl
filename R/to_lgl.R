@@ -74,6 +74,29 @@ to_lgl.numeric <- function(x, ...) {
 }
 
 #' @export
+to_lgl.complex <- function(
+  x,
+  ...,
+  x_arg = caller_arg(x),
+  to_arg = NULL,
+  call = caller_env(),
+  x_class = object_type(x)
+) {
+  res <- .Call(stbl_cpx_to_lgl, x)
+  .check_conversion_failures(
+    x,
+    !res[["valid"]],
+    x_class,
+    logical(),
+    "non-zero complex components",
+    x_arg,
+    call,
+    to_arg
+  )
+  return(res[["result"]])
+}
+
+#' @export
 to_lgl.character <- function(
   x,
   ...,

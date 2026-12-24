@@ -124,6 +124,16 @@
 # cpx -> * ----
 
 #' @rdname c_x_to_y
+.cpx_to_chr <- function(x) {
+  .Call(stbl_cpx_to_chr, x)
+}
+
+#' @rdname c_x_to_y
+.cpx_are_chrish <- function(x) {
+  .Call(stbl_cpx_are_chrish, x)
+}
+
+#' @rdname c_x_to_y
 .cpx_to_dbl <- function(x) {
   .Call(stbl_cpx_to_dbl, x)
 }
@@ -131,6 +141,16 @@
 #' @rdname c_x_to_y
 .cpx_are_dblish <- function(x) {
   .Call(stbl_cpx_are_dblish, x)
+}
+
+#' @rdname c_x_to_y
+.cpx_to_fct <- function(x, levels = NULL, ordered = FALSE) {
+  .Call(stbl_cpx_to_fct, x, levels, ordered)
+}
+
+#' @rdname c_x_to_y
+.cpx_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_cpx_are_fctish, x, levels, to_na)
 }
 
 #' @rdname c_x_to_y
@@ -143,6 +163,16 @@
   .Call(stbl_cpx_are_intish, x)
 }
 
+#' @rdname c_x_to_y
+.cpx_to_lgl <- function(x) {
+  .Call(stbl_cpx_to_lgl, x)
+}
+
+#' @rdname c_x_to_y
+.cpx_are_lglish <- function(x) {
+  .Call(stbl_cpx_are_lglish, x)
+}
+
 # dbl -> * ----
 
 #' @rdname c_x_to_y
@@ -153,6 +183,16 @@
 #' @rdname c_x_to_y
 .dbl_are_chrish <- function(x) {
   .Call(stbl_dbl_are_chrish, x)
+}
+
+#' @rdname c_x_to_y
+.dbl_to_fct <- function(x, levels = NULL, ordered = FALSE) {
+  .Call(stbl_dbl_to_fct, x, levels, ordered)
+}
+
+#' @rdname c_x_to_y
+.dbl_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_dbl_are_fctish, x, levels, to_na)
 }
 
 #' @rdname c_x_to_y
@@ -195,6 +235,11 @@
 #' @rdname c_x_to_y
 .fct_are_dblish <- function(x) {
   .Call(stbl_fct_are_dblish, x)
+}
+
+#' @rdname c_x_to_y
+.fct_to_fct <- function(x, levels = NULL, ordered = FALSE) {
+  .Call(stbl_fct_to_fct, x, levels, ordered)
 }
 
 #' @rdname c_x_to_y
@@ -249,6 +294,21 @@
   .Call(stbl_int_to_fct, x, to, ordered)
 }
 
+#' @rdname c_x_to_y
+.int_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_int_are_fctish, x, levels, to_na)
+}
+
+#' @rdname c_x_to_y
+.int_to_lgl <- function(x) {
+  .Call(stbl_int_to_lgl, x)
+}
+
+#' @rdname c_x_to_y
+.int_are_lglish <- function(x) {
+  .Call(stbl_int_are_lglish, x)
+}
+
 # lgl -> * ----
 
 #' @rdname c_x_to_y
@@ -272,6 +332,16 @@
 }
 
 #' @rdname c_x_to_y
+.lgl_to_fct <- function(x, levels = NULL, ordered = FALSE) {
+  .Call(stbl_lgl_to_fct, x, levels, ordered)
+}
+
+#' @rdname c_x_to_y
+.lgl_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_lgl_are_fctish, x, levels, to_na)
+}
+
+#' @rdname c_x_to_y
 .lgl_to_int <- function(x) {
   .Call(stbl_lgl_to_int, x)
 }
@@ -289,8 +359,18 @@
 }
 
 #' @rdname c_x_to_y
+.lst_are_chrish <- function(x) {
+  .Call(stbl_lst_are_chrish, x)
+}
+
+#' @rdname c_x_to_y
 .lst_to_dbl <- function(x) {
   .Call(stbl_lst_to_dbl, x)
+}
+
+#' @rdname c_x_to_y
+.lst_are_dblish <- function(x) {
+  .Call(stbl_lst_are_dblish, x)
 }
 
 #' @rdname c_x_to_y
@@ -299,8 +379,18 @@
 }
 
 #' @rdname c_x_to_y
+.lst_are_fctish <- function(x, levels = NULL, to_na = character()) {
+  .Call(stbl_lst_are_fctish, x, levels, to_na)
+}
+
+#' @rdname c_x_to_y
 .lst_to_int <- function(x) {
   .Call(stbl_lst_to_int, x)
+}
+
+#' @rdname c_x_to_y
+.lst_are_intish <- function(x) {
+  .Call(stbl_lst_are_intish, x)
 }
 
 #' @rdname c_x_to_y
@@ -308,35 +398,9 @@
   .Call(stbl_lst_to_lgl, x)
 }
 
-# stbl_to ----
-
 #' @rdname c_x_to_y
-.stbl_to <- function(
-  x,
-  to,
-  args = NULL,
-  x_arg = NULL,
-  to_arg = NULL,
-  call = NULL
-) {
-  .Call(stbl_to, x, to, args, x_arg, to_arg, call)
-}
-
-# reconcile ----
-
-#' Call the C routine that reconciles equivalent values
-#'
-#' @param values `(list)` At least one value.
-#'
-#' @returns A list with two elements. `result` is the narrowest common
-#'   representation of `values`, and `mismatch` is `NULL`, if every value is
-#'   equivalent to every other value. Otherwise `result` is `NULL` and
-#'   `mismatch` is a list with the positions `i` and `j` of the first pair of
-#'   values that disagree, the positions `at` of the first difference inside
-#'   lists and data frames, and an integer `reason` code (see `stbl.h`).
-#' @keywords internal
-.reconcile <- function(values) {
-  .Call(stbl_reconcile, values)
+.lst_are_lglish <- function(x) {
+  .Call(stbl_lst_are_lglish, x)
 }
 
 # range checks ----
@@ -364,4 +428,35 @@
 #' @rdname c_x_to_y
 .check_range_dbl <- function(x, bound, direction, exclusive = FALSE) {
   .Call(stbl_check_range_dbl, x, bound, direction, exclusive)
+}
+
+# reconcile ----
+
+#' Call the C routine that reconciles equivalent values
+#'
+#' @param values `(list)` At least one value.
+#'
+#' @returns A list with two elements. `result` is the narrowest common
+#'   representation of `values`, and `mismatch` is `NULL`, if every value is
+#'   equivalent to every other value. Otherwise `result` is `NULL` and
+#'   `mismatch` is a list with the positions `i` and `j` of the first pair of
+#'   values that disagree, the positions `at` of the first difference inside
+#'   lists and data frames, and an integer `reason` code (see `stbl.h`).
+#' @keywords internal
+.reconcile <- function(values) {
+  .Call(stbl_reconcile, values)
+}
+
+# stbl_to ----
+
+#' @rdname c_x_to_y
+.stbl_to <- function(
+  x,
+  to,
+  args = NULL,
+  x_arg = NULL,
+  to_arg = NULL,
+  call = NULL
+) {
+  .Call(stbl_to, x, to, args, x_arg, to_arg, call)
 }

@@ -3,6 +3,15 @@
 #include <stdio.h>
 
 /*
+ * stbl_int_are_fctish: public API entry point.
+ *
+ * Like stbl_chr_are_fctish(), applied to the values of `x` as strings.
+ */
+SEXP stbl_int_are_fctish(SEXP x, SEXP levels, SEXP to_na) {
+  return atomic_are_fctish(x, levels, to_na);
+}
+
+/*
  * stbl_int_to_fct: public API entry point.
  *
  * Converts an integer vector to a factor. When `levels` is R_NilValue the

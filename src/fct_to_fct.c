@@ -1,5 +1,31 @@
-#include <R.h>
-#include <Rinternals.h>
+#include "stbl.h"
+
+/*
+ * stbl_fct_to_fct: public API entry point.
+ *
+ *   value:   factor to convert
+ *   levels:  character vector of target levels, or R_NilValue (keep the
+ *            levels of `value`, including unused ones)
+ *   ordered: length-1 logical; TRUE to produce an ordered factor
+ *
+ * Returns a named list of two vectors of length(value):
+ *   $result: factor
+ *   $valid:  logical -- FALSE for values not in levels, and for out-of-range
+ *            codes
+ */
+SEXP stbl_fct_to_fct(SEXP value, SEXP levels, SEXP ordered) {
+  SEXP chr = PROTECT(stbl_fct_to_chr(value));
+  SEXP lev = Rf_isNull(levels) ? Rf_getAttrib(value, R_LevelsSymbol) : levels;
+  SEXP out = PROTECT(stbl_chr_to_fct(VECTOR_ELT(chr, 0), lev, ordered));
+
+  int* p_chr = LOGICAL(VECTOR_ELT(chr, 1));
+  int* p_out = LOGICAL(VECTOR_ELT(out, 1));
+  R_xlen_t n = XLENGTH(value);
+  for (R_xlen_t i = 0; i < n; i++) p_out[i] = p_out[i] && p_chr[i];
+
+  UNPROTECT(2);
+  return out;
+}
 
 /*
  * stbl_fct_are_fctish: public API entry point.

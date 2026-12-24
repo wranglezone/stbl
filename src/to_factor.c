@@ -1,11 +1,10 @@
 #include "to.h"
 
-SEXP stbl_chr_to_fct(SEXP value, SEXP levels, SEXP ordered);
-SEXP stbl_dbl_to_chr(SEXP x);
-SEXP stbl_fct_to_chr(SEXP x);
+SEXP stbl_cpx_to_fct(SEXP value, SEXP levels, SEXP ordered);
+SEXP stbl_dbl_to_fct(SEXP value, SEXP levels, SEXP ordered);
+SEXP stbl_fct_to_fct(SEXP value, SEXP levels, SEXP ordered);
 SEXP stbl_int_to_fct(SEXP value, SEXP levels, SEXP ordered);
-SEXP stbl_lgl_to_chr(SEXP x);
-SEXP stbl_lst_to_fct(SEXP x);
+SEXP stbl_lgl_to_fct(SEXP value, SEXP levels, SEXP ordered);
 
 /**
  * @brief Convert any supported vector to factor, using @p to as a template.
@@ -20,9 +19,11 @@ SEXP stbl_lst_to_fct(SEXP x);
  * Accepted source types and their behaviour:
  *   - character: values are matched against the levels directly.
  *   - integer:   values are formatted as decimal strings then matched.
- *   - factor:    level labels are extracted then matched against the new levels.
- *   - double:    values are formatted as strings (same as as.character()) then
- *               matched.
+ *   - factor:    level labels are matched against the new levels. Without new
+ *               levels, the levels of @p x are kept.
+ *   - double and complex: values are formatted as strings (same as
+ *               as.character()) then matched. Inferred levels are in numeric
+ *               order.
  *   - logical:   values are formatted as "TRUE"/"FALSE" then matched.
  *   - list:      each element is first reduced to a character scalar via
  *               stbl_lst_to_fct(), then matched against the levels.
@@ -62,28 +63,32 @@ SEXP to_factor(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
     UNPROTECT(2);
     return out;
   }
-  /* fct -> fct: convert to chr first, then to fct */
+  /* fct -> fct */
   if (x_type == INTSXP && Rf_inherits(x, "factor")) {
-    chr = PROTECT(stbl_fct_to_chr(x));
-    res = PROTECT(stbl_chr_to_fct(result_of(chr), to_levels, ordered));
+    res = PROTECT(stbl_fct_to_fct(x, to_levels, ordered));
     out = check_valid(res, x, to, x_arg, to_arg, call);
-    UNPROTECT(3); /* ordered, chr, res */
+    UNPROTECT(2);
     return out;
   }
-  /* dbl -> fct: convert to chr first, then to fct */
+  /* dbl -> fct */
   if (x_type == REALSXP) {
-    chr = PROTECT(stbl_dbl_to_chr(x));
-    res = PROTECT(stbl_chr_to_fct(result_of(chr), to_levels, ordered));
+    res = PROTECT(stbl_dbl_to_fct(x, to_levels, ordered));
     out = check_valid(res, x, to, x_arg, to_arg, call);
-    UNPROTECT(3);
+    UNPROTECT(2);
     return out;
   }
-  /* lgl -> fct: convert to chr first, then to fct */
-  if (x_type == LGLSXP) {
-    chr = PROTECT(stbl_lgl_to_chr(x));
-    res = PROTECT(stbl_chr_to_fct(result_of(chr), to_levels, ordered));
+  /* cpx -> fct */
+  if (x_type == CPLXSXP) {
+    res = PROTECT(stbl_cpx_to_fct(x, to_levels, ordered));
     out = check_valid(res, x, to, x_arg, to_arg, call);
-    UNPROTECT(3);
+    UNPROTECT(2);
+    return out;
+  }
+  /* lgl -> fct */
+  if (x_type == LGLSXP) {
+    res = PROTECT(stbl_lgl_to_fct(x, to_levels, ordered));
+    out = check_valid(res, x, to, x_arg, to_arg, call);
+    UNPROTECT(2);
     return out;
   }
   /* lst -> fct: lst_to_fct produces a chr result, then chr_to_fct */

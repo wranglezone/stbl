@@ -1,6 +1,7 @@
 #include <string.h>
 #include "to.h"
 
+SEXP stbl_cpx_to_chr(SEXP x);
 SEXP stbl_dbl_to_chr(SEXP x);
 SEXP stbl_fct_to_chr(SEXP x);
 SEXP stbl_int_to_chr(SEXP x);
@@ -18,6 +19,7 @@ SEXP stbl_lst_to_chr(SEXP x);
  *   - double:    formatted by R's default rules (same as as.character()).
  *                Always succeeds.
  *   - logical:   "TRUE", "FALSE", or NA_character_. Always succeeds.
+ *   - complex:   formatted as by as.character(). Always succeeds.
  *   - list:      each element must be a character scalar (or a one-element
  *                list/vector that unpacks to one). Fails (via to_fail()) for
  *                elements that cannot be reduced to a single string.
@@ -53,6 +55,12 @@ SEXP to_character(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
   }
   if (x_type == LGLSXP) {
     res = PROTECT(stbl_lgl_to_chr(x));
+    SEXP out = result_of(res);
+    UNPROTECT(1);
+    return out;
+  }
+  if (x_type == CPLXSXP) {
+    res = PROTECT(stbl_cpx_to_chr(x));
     SEXP out = result_of(res);
     UNPROTECT(1);
     return out;

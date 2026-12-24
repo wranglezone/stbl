@@ -163,3 +163,14 @@
       Error in `wrapped_to_lgl_scalar()`:
       ! `val` must not be <NULL>.
 
+# to_lgl() converts complex with zero imaginary part (#450)
+
+    Code
+      to_lgl(given)
+    Condition <stbl-error-incompatible_values-logical>
+      Error:
+      ! `given` <complex> must be convertible to <logical>
+      x Can't convert some values due to non-zero complex components.
+      * Locations: 1
+      * Values: "1+1i"
+
