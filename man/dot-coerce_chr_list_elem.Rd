@@ -6,9 +6,9 @@
 \usage{
 .coerce_chr_list_elem(
   elem,
-  elem_expr = NULL,
-  expr_env = rlang::empty_env(),
-  x_arg = caller_arg(elem),
+  elem_expr,
+  coerce_function,
+  x_arg,
   to_arg = NULL,
   call = caller_env()
 )
@@ -16,9 +16,9 @@
 \arguments{
 \item{elem}{The list element.}
 
-\item{elem_expr}{The expression used to create \code{elem}.}
+\item{elem_expr}{The expression used to create \code{elem}, or \code{NULL} if unknown.}
 
-\item{expr_env}{(\code{environment}) The environment for \code{elem_expr}.}
+\item{coerce_function}{(\code{logical(1)}) Should functions be converted?}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
@@ -34,7 +34,7 @@ both \code{x_arg} and \code{to_arg}.}
 source of error messages.}
 }
 \value{
-The element, with functions or quosures converted to character.
+The element, with functions or quosures converted when possible.
 }
 \description{
 Coerce a function or quosure element in a list

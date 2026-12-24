@@ -2,6 +2,20 @@
 #include "to.h"
 
 /*
+ * Returns 1 when `args` contains `coerce_function` set to anything other than
+ * a single FALSE, so the R-level to() must handle it; otherwise 0.
+ */
+int may_coerce_function(SEXP args) {
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
+    if (strcmp(CHAR(STRING_ELT(names, i)), "coerce_function") != 0) continue;
+    SEXP v = VECTOR_ELT(args, i);
+    return !(TYPEOF(v) == LGLSXP && XLENGTH(v) == 1 && LOGICAL(v)[0] == FALSE);
+  }
+  return 0;
+}
+
+/*
  * Decide whether `stbl_to()` must reject a function `x` that is being
  * converted to a plain character target.
  *
