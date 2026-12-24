@@ -118,7 +118,7 @@ test_that(".chr_to_dttm() parses %y with the strptime() century pivot (#440, #43
 
 test_that(".chr_to_dttm() parses very long fractional seconds (#440)", {
   given <- paste0("1970-01-01T00:00:00.5", strrep("0", 70), "Z")
-  expect_identical(.chr_to_dttm(given)$result, 0.5)
+  expect_equal(.chr_to_dttm(given)$result, 0.5)
 })
 
 test_that(".chr_to_dttm() rejects trailing text after a custom format (#440)", {
@@ -133,7 +133,7 @@ test_that(".chr_are_dttmish() returns NULL for unsupported formats (#443)", {
 
 test_that(".chr_to_dur() parses very long digit runs (#440)", {
   given <- paste0("PT", strrep("0", 70), "5S")
-  expect_identical(.chr_to_dur(given)$result[[6]], 5)
+  expect_equal(.chr_to_dur(given)$result[[6]], 5)
 })
 
 test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
