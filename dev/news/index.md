@@ -148,6 +148,14 @@
   validate and optionally convert only the names of an object, leaving
   its class and values alone
   ([\#26](https://github.com/wranglezone/stbl/issues/26)).
+- The C API fills the gaps in its conversion routines. It gains
+  `stbl_cpx_to_chr()`, `stbl_cpx_to_fct()`, `stbl_cpx_to_lgl()`,
+  `stbl_dbl_to_fct()`, `stbl_fct_to_fct()`, `stbl_int_to_lgl()`, and
+  `stbl_lgl_to_fct()`, the matching `stbl_*_are_*ish()` routines,
+  `stbl_int_are_fctish()`, `stbl_lst_are_chrish()`,
+  `stbl_lst_are_dblish()`, `stbl_lst_are_fctish()`,
+  `stbl_lst_are_intish()`, and `stbl_lst_are_lglish()`
+  ([\#450](https://github.com/wranglezone/stbl/issues/450)).
 - The C API gains `stbl_chr_to_date()`, `stbl_chr_to_dttm()`,
   `stbl_chr_to_time()`, and `stbl_chr_to_dur()` for parsing character
   vectors in C, and `stbl_check_range_dbl()` for checking whether a
@@ -188,6 +196,11 @@
   use C for range checks, and an `NA` bound is now ignored instead of
   failing with an obscure error
   ([\#440](https://github.com/wranglezone/stbl/issues/440)).
+- [`to_lgl()`](https://stbl.wrangle.zone/dev/reference/to_lgl.md) and
+  [`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md)
+  (and their synonyms and related functions) now accept complex values
+  with a zero imaginary part
+  ([\#450](https://github.com/wranglezone/stbl/issues/450)).
 
 ### Bug fixes
 
@@ -204,6 +217,10 @@
   [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   so a specified list stabilizer can allow duplicate names
   ([\#400](https://github.com/wranglezone/stbl/issues/400)).
+- `stbl_to()` (C API) now builds factor levels the same way as
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md): levels
+  inferred from doubles are in numeric order, and a factor input keeps
+  its levels ([\#450](https://github.com/wranglezone/stbl/issues/450)).
 - `stbl_to()` (C API) now sends classed input other than factors, such
   as a `Date`, to
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md), so it gives

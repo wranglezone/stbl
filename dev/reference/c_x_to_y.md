@@ -41,17 +41,33 @@ Call the C routine to convert a vector to another type
 
 .chr_are_timeish(x)
 
+.cpx_to_chr(x)
+
+.cpx_are_chrish(x)
+
 .cpx_to_dbl(x)
 
 .cpx_are_dblish(x)
+
+.cpx_to_fct(x, levels = NULL, ordered = FALSE)
+
+.cpx_are_fctish(x, levels = NULL, to_na = character())
 
 .cpx_to_int(x)
 
 .cpx_are_intish(x)
 
+.cpx_to_lgl(x)
+
+.cpx_are_lglish(x)
+
 .dbl_to_chr(x)
 
 .dbl_are_chrish(x)
+
+.dbl_to_fct(x, levels = NULL, ordered = FALSE)
+
+.dbl_are_fctish(x, levels = NULL, to_na = character())
 
 .dbl_to_int(x)
 
@@ -68,6 +84,8 @@ Call the C routine to convert a vector to another type
 .fct_to_dbl(x)
 
 .fct_are_dblish(x)
+
+.fct_to_fct(x, levels = NULL, ordered = FALSE)
 
 .fct_are_fctish(x, levels = NULL, to_na = character())
 
@@ -89,6 +107,12 @@ Call the C routine to convert a vector to another type
 
 .int_to_fct(x, to = NULL, ordered = FALSE)
 
+.int_are_fctish(x, levels = NULL, to_na = character())
+
+.int_to_lgl(x)
+
+.int_are_lglish(x)
+
 .lgl_to_chr(x)
 
 .lgl_are_chrish(x)
@@ -97,21 +121,33 @@ Call the C routine to convert a vector to another type
 
 .lgl_are_dblish(x)
 
+.lgl_to_fct(x, levels = NULL, ordered = FALSE)
+
+.lgl_are_fctish(x, levels = NULL, to_na = character())
+
 .lgl_to_int(x)
 
 .lgl_are_intish(x)
 
 .lst_to_chr(x)
 
+.lst_are_chrish(x)
+
 .lst_to_dbl(x)
+
+.lst_are_dblish(x)
 
 .lst_to_fct(x)
 
+.lst_are_fctish(x, levels = NULL, to_na = character())
+
 .lst_to_int(x)
+
+.lst_are_intish(x)
 
 .lst_to_lgl(x)
 
-.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
+.lst_are_lglish(x)
 
 .check_min_dbl(x, min_val)
 
@@ -122,6 +158,8 @@ Call the C routine to convert a vector to another type
 .check_max_dbl_exclusive(x, max_val)
 
 .check_range_dbl(x, bound, direction, exclusive = FALSE)
+
+.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 ```
 
 ## Arguments
