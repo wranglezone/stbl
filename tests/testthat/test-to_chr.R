@@ -340,3 +340,24 @@ test_that("to_chr() errors for unused dots (#444)", {
   expect_dots_not_empty_errors(to_chr, list("a"))
   expect_dots_not_empty_errors(to_chr_scalar, list("a"))
 })
+
+test_that("the chr family and to() name listed functions like to_chr() (#451)", {
+  # Only the list() expression can choose between the names of as.numeric.
+  expected <- "base::as.numeric"
+  expect_identical(
+    to_chr_scalar(list(as.numeric), coerce_function = TRUE),
+    expected
+  )
+  expect_identical(
+    stabilize_chr(list(as.numeric), coerce_function = TRUE),
+    expected
+  )
+  expect_identical(
+    stabilize_chr_scalar(list(as.numeric), coerce_function = TRUE),
+    expected
+  )
+  expect_identical(
+    to(list(as.numeric), character(), coerce_function = TRUE),
+    expected
+  )
+})
