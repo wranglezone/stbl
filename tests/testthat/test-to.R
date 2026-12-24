@@ -182,6 +182,13 @@ test_that("to() converts list to character (#182)", {
   expect_identical(to(list("a", "b"), character()), c("a", "b"))
 })
 
+test_that("to() names listed functions like to_chr() (#451)", {
+  expect_identical(
+    to(list(as.numeric), character(), coerce_function = TRUE),
+    "base::as.numeric"
+  )
+})
+
 # to factor (R-level) ----------------------------------------------------------
 
 test_that("to() converts character to factor using .to levels (#182)", {

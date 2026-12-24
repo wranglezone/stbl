@@ -405,3 +405,14 @@ test_that("stabilize_chr() errors for unused dots (#444)", {
   expect_dots_not_empty_errors(stabilize_chr, list("a", 1L))
   expect_dots_not_empty_errors(stabilize_chr_scalar, list("a", 1L))
 })
+
+test_that("stabilize_chr() names listed functions like to_chr() (#451)", {
+  expect_identical(
+    stabilize_chr(list(as.numeric), coerce_function = TRUE),
+    "base::as.numeric"
+  )
+  expect_identical(
+    stabilize_chr_scalar(list(as.numeric), coerce_function = TRUE),
+    "base::as.numeric"
+  )
+})
