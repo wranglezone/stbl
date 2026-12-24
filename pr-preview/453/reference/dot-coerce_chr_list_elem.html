@@ -45,9 +45,9 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.coerce_chr_list_elem</span><span class="op">(</span></span>
 <span>  <span class="va">elem</span>,</span>
-<span>  elem_expr <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  expr_env <span class="op">=</span> <span class="fu">rlang</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/empty_env.html" class="external-link">empty_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">elem</span><span class="op">)</span>,</span>
+<span>  <span class="va">elem_expr</span>,</span>
+<span>  <span class="va">coerce_function</span>,</span>
+<span>  <span class="va">x_arg</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -62,11 +62,11 @@
 
 
 <dt id="arg-elem-expr">elem_expr<a class="anchor" aria-label="anchor" href="#arg-elem-expr"></a></dt>
-<dd><p>The expression used to create <code>elem</code>.</p></dd>
+<dd><p>The expression used to create <code>elem</code>, or <code>NULL</code> if unknown.</p></dd>
 
 
-<dt id="arg-expr-env">expr_env<a class="anchor" aria-label="anchor" href="#arg-expr-env"></a></dt>
-<dd><p>(<code>environment</code>) The environment for <code>elem_expr</code>.</p></dd>
+<dt id="arg-coerce-function">coerce_function<a class="anchor" aria-label="anchor" href="#arg-coerce-function"></a></dt>
+<dd><p>(<code>logical(1)</code>) Should functions be converted?</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
@@ -90,7 +90,7 @@ source of error messages.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The element, with functions or quosures converted to character.</p>
+    <p>The element, with functions or quosures converted when possible.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

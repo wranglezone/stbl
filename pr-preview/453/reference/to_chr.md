@@ -110,8 +110,12 @@ This function has two important differences from
   string name. If the function comes from a package namespace, the
   result is a `"pkg::fn"` string. For example, `to_chr(mean)` returns
   `"base::mean"`. This also applies to function and quosure elements in
-  lists. Anonymous functions produce an error. Quosures containing other
-  values are evaluated and converted as those values.
+  lists. When a list element's expression doesn't name the function (as
+  in `x <- list(cli::cli_abort); to_chr(x, coerce_function = TRUE)`),
+  the name is looked up where the function was defined. Anonymous
+  functions, and functions with more than one possible name, produce an
+  error. Quosures containing other values are evaluated and converted as
+  those values.
 
 ## See also
 

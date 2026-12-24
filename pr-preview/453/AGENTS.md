@@ -79,6 +79,9 @@ For any feature, fix, or refactor:
 
 ## General
 
+- When working through Posit Assistant, prefer tools like the edit tool
+  over shell edit commands.
+- Use (git) bash for shell, not powershell.
 - R console: use `--quiet --vanilla`.
 - Comments explain *why*, not *what*.
 - Line-ending-only diffs (CRLF vs LF), e.g. in `tests/testthat/_snaps/`

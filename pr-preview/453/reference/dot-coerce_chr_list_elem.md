@@ -7,9 +7,9 @@ Coerce a function or quosure element in a list
 ``` r
 .coerce_chr_list_elem(
   elem,
-  elem_expr = NULL,
-  expr_env = rlang::empty_env(),
-  x_arg = caller_arg(elem),
+  elem_expr,
+  coerce_function,
+  x_arg,
   to_arg = NULL,
   call = caller_env()
 )
@@ -23,11 +23,11 @@ Coerce a function or quosure element in a list
 
 - elem_expr:
 
-  The expression used to create `elem`.
+  The expression used to create `elem`, or `NULL` if unknown.
 
-- expr_env:
+- coerce_function:
 
-  (`environment`) The environment for `elem_expr`.
+  (`logical(1)`) Should functions be converted?
 
 - x_arg:
 
@@ -50,4 +50,4 @@ Coerce a function or quosure element in a list
 
 ## Value
 
-The element, with functions or quosures converted to character.
+The element, with functions or quosures converted when possible.
