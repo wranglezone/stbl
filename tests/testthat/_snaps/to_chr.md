@@ -182,3 +182,13 @@
       Error:
       ! Can't convert `given` <environment> to <character>.
 
+# to_chr() can't name a bare function passed from C (#451)
+
+    Code
+      .stbl_to(mean, "", args = list(coerce_function = TRUE))
+    Condition <stbl-error-coerce-character>
+      Error:
+      ! Can't convert `x` <function> to <character>.
+      i The C API can't determine the name of a function.
+      i Pass a quosure wrapping the function instead.
+

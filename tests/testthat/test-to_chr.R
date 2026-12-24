@@ -361,3 +361,12 @@ test_that("the chr family and to() name listed functions like to_chr() (#451)", 
     expected
   )
 })
+
+test_that("to_chr() can't name a bare function passed from C (#451)", {
+  expect_pkg_error_snapshot(
+    .stbl_to(mean, "", args = list(coerce_function = TRUE)),
+    "stbl",
+    "coerce",
+    "character"
+  )
+})
