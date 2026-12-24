@@ -214,8 +214,7 @@
 - [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md) now
   honors `coerce_function = TRUE` for function and quosure elements in
   lists, so `to_chr(list(cli::cli_abort), coerce_function = TRUE)`
-  returns `"cli::cli_abort"`. It also evaluates quosures containing
-  non-function values before converting them
+  returns `"cli::cli_abort"`
   ([\#451](https://github.com/wranglezone/stbl/issues/451)).
 - [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
   the [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md) and
