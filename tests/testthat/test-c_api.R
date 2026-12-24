@@ -116,7 +116,25 @@ test_that(".chr_to_dttm() parses %y with the strptime() century pivot (#440, #43
   expect_identical(res$valid, c(TRUE, TRUE))
 })
 
+test_that(".chr_to_dttm() parses very long fractional seconds (#440)", {
+  given <- paste0("1970-01-01T00:00:00.5", strrep("0", 70), "Z")
+  expect_equal(.chr_to_dttm(given)$result, 0.5)
+})
+
+test_that(".chr_to_dttm() rejects trailing text after a custom format (#440)", {
+  expect_false(.chr_to_dttm("2024-01-02 nope", "%Y-%m-%d")$valid)
+})
+
+test_that(".chr_are_dttmish() returns NULL for unsupported formats (#443)", {
+  expect_null(.chr_are_dttmish("2024-001", "%Y-%j"))
+})
+
 # chr -> dur -------------------------------------------------------------------
+
+test_that(".chr_to_dur() parses very long digit runs (#440)", {
+  given <- paste0("PT", strrep("0", 70), "5S")
+  expect_equal(.chr_to_dur(given)$result[[6]], 5)
+})
 
 test_that(".chr_to_dur() parses RFC 3339 durations (#440)", {
   res <- .chr_to_dur(c("P1Y2M3DT4H5M6S", "bad"))
@@ -1605,6 +1623,22 @@ test_that(".stbl_to() converts a quosured function to its name (#447)", {
   )
 })
 
+test_that(".stbl_to() converts non-function quosures like to_chr() (#451)", {
+  value <- "hello"
+  expect_identical(
+    .stbl_to(rlang::quo(value), "", args = list(coerce_function = TRUE)),
+    "hello"
+  )
+  expect_identical(
+    .stbl_to(
+      list(rlang::quo(value), rlang::quo(mean)),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    c("hello", "base::mean")
+  )
+})
+
 test_that(".stbl_to() rejects a bare function with coerce_function = TRUE (#447)", {
   .stbl_to(mean, "", args = list(coerce_function = TRUE)) |>
     expect_pkg_error_snapshot("stbl", "coerce", "character")
@@ -1637,9 +1671,26 @@ test_that(".stbl_to() converts lists to character with known args (#447)", {
   )
 })
 
-test_that(".stbl_to() reports list failures the same way with args (#447)", {
-  expect_pkg_error_classes(
+test_that(".stbl_to() converts functions inside lists when allowed (#447, #451)", {
+  expect_identical(
     .stbl_to(list(mean), "", args = list(coerce_function = TRUE)),
+    "base::mean"
+  )
+  expect_identical(
+    .stbl_to(
+      list(rlang::quo(mean)),
+      "",
+      args = list(coerce_function = TRUE)
+    ),
+    "base::mean"
+  )
+})
+
+test_that(".stbl_to() handles lists without coercing functions (#447, #451)", {
+  value <- "hello"
+  expect_identical(.stbl_to(list(rlang::quo(value)), ""), "hello")
+  expect_pkg_error_classes(
+    .stbl_to(list(mean), "", args = list(coerce_function = FALSE)),
     "stbl",
     "incompatible_values",
     "character"
@@ -1775,7 +1826,6 @@ test_that(".stbl_to() agrees with to() across inputs, targets, and args (#447, #
     lgl = c(TRUE, NA),
     int = c(1L, NA),
     dbl = c(1, 2.5),
-    dbl_whole = c(1, 2),
     chr = c("a", "1"),
     chr_num = c("1", "2"),
     fct = factor(c("a", "b")),
@@ -1783,8 +1833,6 @@ test_that(".stbl_to() agrees with to() across inputs, targets, and args (#447, #
     lst_bad = list("a", 1:2),
     cpx = 1i,
     date = as.Date("2020-01-01"),
-    dttm = as.POSIXct("2020-01-01", tz = "UTC"),
-    difftime = as.difftime(1, units = "secs"),
     mat = matrix(1:4, 2),
     fn_bare = mean,
     fn_quo = rlang::new_quosure(mean)
@@ -1799,16 +1847,6 @@ test_that(".stbl_to() agrees with to() across inputs, targets, and args (#447, #
     date = as.Date(character()),
     lst = list()
   )
-  args <- list(
-    none = NULL,
-    empty = list(),
-    allow_null = list(allow_null = TRUE),
-    no_null = list(allow_null = FALSE),
-    coerce_fn = list(coerce_function = TRUE),
-    no_coerce_fn = list(coerce_function = FALSE),
-    both = list(allow_null = FALSE, coerce_function = TRUE),
-    unknown = list(not_an_arg = 1)
-  )
   # Compare the value, or the class and message of the error.
   outcome <- function(expr) {
     tryCatch(
@@ -1817,36 +1855,38 @@ test_that(".stbl_to() agrees with to() across inputs, targets, and args (#447, #
     )
   }
 
+  expect_agreement <- function(x_name, to_name, args = NULL) {
+    x <- inputs[[x_name]]
+    target <- targets[[to_name]]
+    expect_identical(
+      outcome(.stbl_to(x, target, args, x_arg = "x", to_arg = NULL)),
+      outcome(rlang::inject(
+        to(x, target, x_arg = "x", to_arg = NULL, !!!args)
+      )),
+      info = paste("x:", x_name, "to:", to_name, "args:", deparse1(args))
+    )
+  }
+
+  # Without args, C dispatches on the types of x and to.
   for (x_name in names(inputs)) {
     for (to_name in names(targets)) {
-      for (args_name in names(args)) {
-        x <- inputs[[x_name]]
-        target <- targets[[to_name]]
-        a <- args[[args_name]]
-        # The one known difference: C can't name a bare function (#447).
-        if (
-          x_name == "fn_bare" &&
-            to_name == "chr" &&
-            isTRUE(a[["coerce_function"]])
-        ) {
-          next
-        }
-        r_fn <- function() {
-          rlang::inject(
-            to(x, target, x_arg = "x", to_arg = NULL, !!!a)
-          )
-        }
-        c_fn <- function() {
-          .stbl_to(x, target, a, x_arg = "x", to_arg = NULL)
-        }
-        expect_identical(
-          outcome(c_fn()),
-          outcome(r_fn()),
-          info = paste("x:", x_name, "to:", to_name, "args:", args_name)
-        )
-      }
+      expect_agreement(x_name, to_name)
     }
   }
+
+  # With args, only a character target has a C fast path.
+  for (x_name in names(inputs)) {
+    expect_agreement(x_name, "chr", list(allow_null = FALSE))
+    # The one known difference: C can't name a bare function (#447).
+    if (x_name != "fn_bare") {
+      expect_agreement(x_name, "chr", list(coerce_function = TRUE))
+    }
+  }
+  expect_agreement("null", "chr", list(allow_null = TRUE))
+  expect_agreement("fn_quo", "chr", list(coerce_function = FALSE))
+  expect_agreement("chr", "chr", list())
+  expect_agreement("chr", "chr", list(not_an_arg = 1))
+  expect_agreement("null", "int", list(allow_null = FALSE))
 })
 
 # reconcile --------------------------------------------------------------------

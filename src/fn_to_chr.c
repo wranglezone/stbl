@@ -1,6 +1,25 @@
 #include <string.h>
 #include "to.h"
 
+/* The value of `name` in the fully named list `args`, or NULL if absent. */
+static SEXP find_arg(SEXP args, const char* name) {
+  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
+  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
+    if (strcmp(CHAR(STRING_ELT(names, i)), name) == 0) return VECTOR_ELT(args, i);
+  }
+  return NULL;
+}
+
+/*
+ * Returns 1 when `args` contains `coerce_function` set to anything other than
+ * a single FALSE, so the R-level to() must handle it; otherwise 0.
+ */
+int may_coerce_function(SEXP args) {
+  SEXP v = find_arg(args, "coerce_function");
+  if (v == NULL) return 0;
+  return !(TYPEOF(v) == LGLSXP && XLENGTH(v) == 1 && LOGICAL(v)[0] == FALSE);
+}
+
 /*
  * Decide whether `stbl_to()` must reject a function `x` that is being
  * converted to a plain character target.
@@ -20,15 +39,11 @@
 int needs_fn_name(SEXP x, SEXP args) {
   int x_type = TYPEOF(x);
   if (x_type != CLOSXP && x_type != BUILTINSXP && x_type != SPECIALSXP) return 0;
-  SEXP names = Rf_getAttrib(args, R_NamesSymbol);
-  for (R_xlen_t i = 0; i < XLENGTH(args); i++) {
-    if (strcmp(CHAR(STRING_ELT(names, i)), "coerce_function") != 0) continue;
-    SEXP v = VECTOR_ELT(args, i);
-    int type = TYPEOF(v);
-    return (type == LGLSXP || type == INTSXP || type == REALSXP || type == CPLXSXP) &&
-      XLENGTH(v) == 1 && Rf_asLogical(v) == TRUE;
-  }
-  return 0;
+  SEXP v = find_arg(args, "coerce_function");
+  if (v == NULL) return 0;
+  int type = TYPEOF(v);
+  return (type == LGLSXP || type == INTSXP || type == REALSXP || type == CPLXSXP) &&
+    XLENGTH(v) == 1 && Rf_asLogical(v) == TRUE;
 }
 
 /*

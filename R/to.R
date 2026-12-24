@@ -81,10 +81,17 @@ to.character <- function(
   x_class = object_type(x)
 ) {
   x_quo <- rlang::enquo(x)
-  if (is.function(x)) {
-    force(x_class)
-    x <- x_quo
-  }
+  # Both defaults describe `x`, so evaluate them before replacing it.
+  force(x_arg)
+  force(x_class)
+  x <- .prepare_chr_input(
+    x,
+    x_quo,
+    coerce_function = coerce_function,
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
+  )
   to_chr(
     x,
     ...,

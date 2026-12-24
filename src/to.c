@@ -65,10 +65,9 @@ static int is_plain_input(SEXP x) {
  * For a plain character target the only options to() accepts that matter here
  * are `allow_null` (relevant only for a NULL `x`) and `coerce_function`
  * (relevant only for a function `x`). With just those options, atomic inputs
- * (and list) inputs are converted in C, and `args` doesn't need to go any
- * further: the R-level list method ignores both options, so a failed list
- * conversion re-runs to() without them and raises the same error. A NULL `x`
- * passes through when `allow_null` is TRUE (or absent). A bare function with
+ * and list inputs are converted in C. Lists go to the R-level to() when
+ * `coerce_function` may be set, so it can be applied to their elements. A NULL
+ * `x` passes through when `allow_null` is TRUE (or absent). A bare function with
  * `coerce_function = TRUE` is rejected because C can't supply the function's
  * name. Everything else goes to R.
  */
@@ -78,6 +77,9 @@ static SEXP to_with_args(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SE
   }
   if (needs_fn_name(x, args)) return stop_fn_name(x, to, x_arg, to_arg, call);
   if (!is_plain_input(x)) return eval_r_to(x, to, x_arg, to_arg, call, args);
+  if (TYPEOF(x) == VECSXP && may_coerce_function(args)) {
+    return eval_r_to(x, to, x_arg, to_arg, call, args);
+  }
   switch (TYPEOF(x)) {
     case NILSXP:
       if (chr_null_allowed(args)) return x;

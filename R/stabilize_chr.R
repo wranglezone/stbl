@@ -64,10 +64,16 @@ stabilize_chr <- function(
   x_class = object_type(x)
 ) {
   x_quo <- rlang::enquo(x)
-  if (is.function(x)) {
-    force(x_class)
-    x <- x_quo
-  }
+  # Both defaults describe `x`, so evaluate them before replacing it.
+  force(x_arg)
+  force(x_class)
+  x <- .prepare_chr_input(
+    x,
+    x_quo,
+    coerce_function = coerce_function,
+    x_arg = x_arg,
+    call = call
+  )
   .stabilize_cls(
     x,
     to_cls_fn = to_chr,
@@ -163,12 +169,17 @@ stabilize_chr_scalar <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  # enquo() must precede is.function(); see to_chr() for explanation.
   x_quo <- rlang::enquo(x)
-  if (is.function(x)) {
-    force(x_class)
-    x <- x_quo
-  }
+  # Both defaults describe `x`, so evaluate them before replacing it.
+  force(x_arg)
+  force(x_class)
+  x <- .prepare_chr_input(
+    x,
+    x_quo,
+    coerce_function = coerce_function,
+    x_arg = x_arg,
+    call = call
+  )
   .stabilize_cls_scalar(
     x,
     to_cls_scalar_fn = to_chr_scalar,

@@ -7,7 +7,7 @@
 .chr_from_fn_sym(x, x_name)
 }
 \arguments{
-\item{x}{A quosure wrapping the function.}
+\item{x}{The function.}
 
 \item{x_name}{The name used to refer to the function at the call site.}
 }
