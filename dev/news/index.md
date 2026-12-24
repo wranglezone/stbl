@@ -211,6 +211,11 @@
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) instead of
   converting by base type
   ([\#452](https://github.com/wranglezone/stbl/issues/452)).
+- [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md) now
+  honors `coerce_function = TRUE` for function and quosure elements in
+  lists, so `to_chr(list(cli::cli_abort), coerce_function = TRUE)`
+  returns `"cli::cli_abort"`
+  ([\#451](https://github.com/wranglezone/stbl/issues/451)).
 - [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
   the [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md) and
   [`to_fn()`](https://stbl.wrangle.zone/dev/reference/to_fn.md) methods

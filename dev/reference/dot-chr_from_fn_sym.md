@@ -12,7 +12,7 @@ Return the name of a function
 
 - x:
 
-  A quosure wrapping the function.
+  The function.
 
 - x_name:
 

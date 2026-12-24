@@ -138,7 +138,12 @@ that this is the expected behavior, use <code><a href="https://rdrr.io/r/base/ch
 <li><p>When <code>coerce_function = TRUE</code>, named functions are converted to their
 string name. If the function comes from a package namespace, the result is
 a <code>"pkg::fn"</code> string. For example, <code>to_chr(mean)</code> returns <code>"base::mean"</code>.
-Anonymous functions produce an error.</p></li>
+This also applies to function and quosure elements in lists. When a list
+element's expression doesn't name the function (as in
+<code>x &lt;- list(cli::cli_abort); to_chr(x, coerce_function = TRUE)</code>), the name
+is looked up where the function was defined. Anonymous functions, and
+functions with more than one possible name, produce an error. Quosures
+containing other values are evaluated and converted as those values.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
