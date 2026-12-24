@@ -1671,7 +1671,7 @@ test_that(".stbl_to() converts lists to character with known args (#447)", {
   )
 })
 
-test_that(".stbl_to() converts functions inside lists when allowed (#451)", {
+test_that(".stbl_to() converts functions inside lists when allowed (#447, #451)", {
   expect_identical(
     .stbl_to(list(mean), "", args = list(coerce_function = TRUE)),
     "base::mean"
@@ -1686,7 +1686,7 @@ test_that(".stbl_to() converts functions inside lists when allowed (#451)", {
   )
 })
 
-test_that(".stbl_to() handles lists without coercing functions (#451)", {
+test_that(".stbl_to() handles lists without coercing functions (#447, #451)", {
   value <- "hello"
   expect_identical(.stbl_to(list(rlang::quo(value)), ""), "hello")
   expect_pkg_error_classes(
