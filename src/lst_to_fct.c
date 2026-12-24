@@ -97,3 +97,22 @@ SEXP stbl_lst_to_fct(SEXP x) {
   UNPROTECT(2);
   return out;
 }
+
+/*
+ * stbl_lst_are_fctish: public API entry point.
+ *
+ * An element is factor-ish if stbl_lst_to_fct() can convert it and, as in
+ * stbl_chr_are_fctish(), the resulting string is allowed by `levels` and
+ * `to_na`. The length is that of the converted result (which differs from
+ * length(x) when a single vector is unpacked).
+ */
+SEXP stbl_lst_are_fctish(SEXP x, SEXP levels, SEXP to_na) {
+  SEXP res = PROTECT(stbl_lst_to_fct(x));
+  SEXP out = PROTECT(stbl_chr_are_fctish(VECTOR_ELT(res, 0), levels, to_na));
+  int* p_valid = LOGICAL(VECTOR_ELT(res, 1));
+  int* p_out = LOGICAL(out);
+  R_xlen_t n = XLENGTH(out);
+  for (R_xlen_t i = 0; i < n; i++) p_out[i] = p_out[i] && p_valid[i];
+  UNPROTECT(2);
+  return out;
+}

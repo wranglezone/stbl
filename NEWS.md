@@ -19,15 +19,18 @@
 * New `stabilize_lst_positional()` (and its synonyms `stabilise_lst_positional()`, `stabilize_list_positional()`, `stabilise_list_positional()`, `stabilize_tuple()`, and `stabilise_tuple()`) and `specify_lst_positional()` (with synonyms `specify_list_positional()` and `specify_tuple()`) validate a list positionally, applying a different spec to each element, like JSON Schema tuple arrays (#284).
 * `stabilize_names()`, `stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions accept a list for `required` / `.required` to express conditional requirements, similar to JSON Schema `dependentRequired` (#291).
 * New `stabilize_names()` (and its synonym `stabilise_names()`) and `specify_names()` validate and optionally convert only the names of an object, leaving its class and values alone (#26).
+* The C API fills the gaps in its conversion routines. It gains `stbl_cpx_to_chr()`, `stbl_cpx_to_fct()`, `stbl_cpx_to_lgl()`, `stbl_dbl_to_fct()`, `stbl_fct_to_fct()`, `stbl_int_to_lgl()`, and `stbl_lgl_to_fct()`, the matching `stbl_*_are_*ish()` routines, `stbl_int_are_fctish()`, `stbl_lst_are_chrish()`, `stbl_lst_are_dblish()`, `stbl_lst_are_fctish()`, `stbl_lst_are_intish()`, and `stbl_lst_are_lglish()` (#450).
 * The C API gains `stbl_chr_to_date()`, `stbl_chr_to_dttm()`, `stbl_chr_to_time()`, and `stbl_chr_to_dur()` for parsing character vectors in C, and `stbl_check_range_dbl()` for checking whether a number falls within a range. All are declared in `stbl.h` (#440, #441).
 * `to()` gains an explicit `allow_null` argument. `to_each()` gains `to_arg` and `x_class` arguments (forwarded to `spec` when supplied), and `to_one_of()` and `to_any_of()` gain a `to_arg` argument (#419).
 * `to_date()`, `to_dttm()`, `to_date_scalar()`, and `to_dttm_scalar()` (and their synonyms and methods) gain an `accepted_datetime_formats` argument to parse character input with custom `strptime()`-style formats. Defaults preserve the previous behavior (#437, #439).
 * `to_date()`, `to_dttm()`, `to_time()`, and `to_dur()` parse character input in C, making them up to about 100 times faster on large vectors. `stabilize_date()`, `stabilize_dttm()`, and `stabilize_time()` use C for range checks, and an `NA` bound is now ignored instead of failing with an obscure error (#440).
+* `to_lgl()` and `are_lgl_ish()` (and their synonyms and related functions) now accept complex values with a zero imaginary part (#450).
 
 ## Bug fixes
 
 * `stabilize_lst()` and `stabilize_df()` (and their `specify_*()` versions) now require every name in `.required`, not just names that have a spec in `...`. A call with `.named = FALSE` (or `.extra_cols = FALSE`) and a required name that has no spec now errors early with class `<stbl-error-bad_required>` (#291).
 * `specify_lst()` gains the `.allow_duplicate_names` argument of `stabilize_lst()`, so a specified list stabilizer can allow duplicate names (#400).
+* `stbl_to()` (C API) now builds factor levels the same way as `to()`: levels inferred from doubles are in numeric order, and a factor input keeps its levels (#450).
 * `stbl_to()` (C API) now sends classed input other than factors, such as a `Date`, to `to()`, so it gives the same result or error as `to()` instead of converting by base type (#452).
 * `to_chr()` now honors `coerce_function = TRUE` for function and quosure elements in lists, so `to_chr(list(cli::cli_abort), coerce_function = TRUE)` returns `"cli::cli_abort"` (#451).
 * `to_lst()` and the `to_df()` and `to_fn()` methods now accept an `x_class` argument, like the other `to_*()` functions, and `to()` now passes `x_class` along to `to_lst()` and `to_df()` (#419).

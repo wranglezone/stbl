@@ -91,3 +91,11 @@ test_that("are_lgl_ish() and is_lgl_ish() error on unused dots (#444)", {
   expect_dots_not_empty_errors(are_lgl_ish, xs)
   expect_dots_not_empty_errors(is_lgl_ish, xs)
 })
+
+test_that("are_lgl_ish() checks the imaginary part of complex input (#450)", {
+  expect_identical(
+    are_lgl_ish(c(1 + 0i, 1 + 1i, NA)),
+    c(TRUE, FALSE, TRUE)
+  )
+  expect_identical(are_lgl_ish(list(1 + 0i, 1i)), c(TRUE, FALSE))
+})

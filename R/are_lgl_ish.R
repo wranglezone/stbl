@@ -72,6 +72,11 @@ are_lgl_ish.numeric <- function(x, ...) {
 }
 
 #' @export
+are_lgl_ish.complex <- function(x, ...) {
+  .Call(stbl_cpx_are_lglish, x)
+}
+
+#' @export
 are_lgl_ish.character <- function(x, ...) {
   .Call(stbl_chr_are_lglish, x)
 }

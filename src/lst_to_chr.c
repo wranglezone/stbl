@@ -96,3 +96,17 @@ SEXP stbl_lst_to_chr(SEXP x) {
   UNPROTECT(2);
   return out;
 }
+
+/*
+ * stbl_lst_are_chrish: public API entry point.
+ *
+ * Returns the `valid` element of stbl_lst_to_chr(x), so its length is that of
+ * the converted result (which differs from length(x) when a single vector is
+ * unpacked).
+ */
+SEXP stbl_lst_are_chrish(SEXP x) {
+  SEXP res = PROTECT(stbl_lst_to_chr(x));
+  SEXP valid = VECTOR_ELT(res, 1);
+  UNPROTECT(1);
+  return valid;
+}

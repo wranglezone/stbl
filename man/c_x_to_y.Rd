@@ -20,12 +20,20 @@
 \alias{.chr_are_lglish}
 \alias{.chr_to_time}
 \alias{.chr_are_timeish}
+\alias{.cpx_to_chr}
+\alias{.cpx_are_chrish}
 \alias{.cpx_to_dbl}
 \alias{.cpx_are_dblish}
+\alias{.cpx_to_fct}
+\alias{.cpx_are_fctish}
 \alias{.cpx_to_int}
 \alias{.cpx_are_intish}
+\alias{.cpx_to_lgl}
+\alias{.cpx_are_lglish}
 \alias{.dbl_to_chr}
 \alias{.dbl_are_chrish}
+\alias{.dbl_to_fct}
+\alias{.dbl_are_fctish}
 \alias{.dbl_to_int}
 \alias{.dbl_are_intish}
 \alias{.dbl_to_lgl}
@@ -34,6 +42,7 @@
 \alias{.fct_are_chrish}
 \alias{.fct_to_dbl}
 \alias{.fct_are_dblish}
+\alias{.fct_to_fct}
 \alias{.fct_are_fctish}
 \alias{.fct_to_int}
 \alias{.fct_are_intish}
@@ -44,23 +53,33 @@
 \alias{.int_to_dbl}
 \alias{.int_are_dblish}
 \alias{.int_to_fct}
+\alias{.int_are_fctish}
+\alias{.int_to_lgl}
+\alias{.int_are_lglish}
 \alias{.lgl_to_chr}
 \alias{.lgl_are_chrish}
 \alias{.lgl_to_dbl}
 \alias{.lgl_are_dblish}
+\alias{.lgl_to_fct}
+\alias{.lgl_are_fctish}
 \alias{.lgl_to_int}
 \alias{.lgl_are_intish}
 \alias{.lst_to_chr}
+\alias{.lst_are_chrish}
 \alias{.lst_to_dbl}
+\alias{.lst_are_dblish}
 \alias{.lst_to_fct}
+\alias{.lst_are_fctish}
 \alias{.lst_to_int}
+\alias{.lst_are_intish}
 \alias{.lst_to_lgl}
-\alias{.stbl_to}
+\alias{.lst_are_lglish}
 \alias{.check_min_dbl}
 \alias{.check_max_dbl}
 \alias{.check_min_dbl_exclusive}
 \alias{.check_max_dbl_exclusive}
 \alias{.check_range_dbl}
+\alias{.stbl_to}
 \title{Call the C routine to convert a vector to another type}
 \usage{
 .chr_to_date(x, formats = "\%Y-\%m-\%d")
@@ -99,17 +118,33 @@
 
 .chr_are_timeish(x)
 
+.cpx_to_chr(x)
+
+.cpx_are_chrish(x)
+
 .cpx_to_dbl(x)
 
 .cpx_are_dblish(x)
+
+.cpx_to_fct(x, levels = NULL, ordered = FALSE)
+
+.cpx_are_fctish(x, levels = NULL, to_na = character())
 
 .cpx_to_int(x)
 
 .cpx_are_intish(x)
 
+.cpx_to_lgl(x)
+
+.cpx_are_lglish(x)
+
 .dbl_to_chr(x)
 
 .dbl_are_chrish(x)
+
+.dbl_to_fct(x, levels = NULL, ordered = FALSE)
+
+.dbl_are_fctish(x, levels = NULL, to_na = character())
 
 .dbl_to_int(x)
 
@@ -126,6 +161,8 @@
 .fct_to_dbl(x)
 
 .fct_are_dblish(x)
+
+.fct_to_fct(x, levels = NULL, ordered = FALSE)
 
 .fct_are_fctish(x, levels = NULL, to_na = character())
 
@@ -147,6 +184,12 @@
 
 .int_to_fct(x, to = NULL, ordered = FALSE)
 
+.int_are_fctish(x, levels = NULL, to_na = character())
+
+.int_to_lgl(x)
+
+.int_are_lglish(x)
+
 .lgl_to_chr(x)
 
 .lgl_are_chrish(x)
@@ -155,21 +198,33 @@
 
 .lgl_are_dblish(x)
 
+.lgl_to_fct(x, levels = NULL, ordered = FALSE)
+
+.lgl_are_fctish(x, levels = NULL, to_na = character())
+
 .lgl_to_int(x)
 
 .lgl_are_intish(x)
 
 .lst_to_chr(x)
 
+.lst_are_chrish(x)
+
 .lst_to_dbl(x)
+
+.lst_are_dblish(x)
 
 .lst_to_fct(x)
 
+.lst_are_fctish(x, levels = NULL, to_na = character())
+
 .lst_to_int(x)
+
+.lst_are_intish(x)
 
 .lst_to_lgl(x)
 
-.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
+.lst_are_lglish(x)
 
 .check_min_dbl(x, min_val)
 
@@ -180,6 +235,8 @@
 .check_max_dbl_exclusive(x, max_val)
 
 .check_range_dbl(x, bound, direction, exclusive = FALSE)
+
+.stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 }
 \arguments{
 \item{x}{The object to stabilize.}

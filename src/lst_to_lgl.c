@@ -26,6 +26,7 @@
  *   double    -> dbl_to_lgl (always valid)
  *   character -> chr_to_lgl (valid if TRUE/FALSE/T/F/numeric string)
  *   factor    -> fct_to_lgl via level string (valid if level is lgl-ish)
+ *   complex   -> cpx_to_lgl (valid if Im == 0 or NA)
  *   nested list (VECSXP length 1) -> unwrap and apply above rules
  *   other / multi-element in a non-singleton list: NA, valid = FALSE
  */
@@ -74,6 +75,10 @@ static void lst_to_lgl_fill_vec(SEXP elem, R_xlen_t m, int* p_r, int* p_v) {
       chr_to_lgl_core(elem, m, p_r, p_v);
       break;
     }
+    case CPLXSXP: {
+      cpx_to_lgl_core(elem, m, p_r, p_v);
+      break;
+    }
     /* default: caller already checked is_convertible; unreachable. */
   }
 }
@@ -89,7 +94,8 @@ SEXP stbl_lst_to_lgl(SEXP x) {
     if (m != 1) {
       SEXPTYPE t = TYPEOF(elem);
       int convertible = (t == LGLSXP || t == INTSXP ||
-                       t == REALSXP || t == STRSXP);
+                       t == REALSXP || t == STRSXP ||
+                       t == CPLXSXP);
       if (convertible) {
         SEXP result = PROTECT(Rf_allocVector(LGLSXP, m));
         SEXP valid  = PROTECT(Rf_allocVector(LGLSXP, m));
@@ -154,6 +160,10 @@ SEXP stbl_lst_to_lgl(SEXP x) {
         chr_to_lgl_core(elem, 1, &p_r[i], &p_v[i]);
         break;
       }
+      case CPLXSXP: {
+        cpx_to_lgl_core(elem, 1, &p_r[i], &p_v[i]);
+        break;
+      }
       default:
         p_r[i] = NA_LOGICAL;
         p_v[i] = 0;
@@ -164,4 +174,18 @@ SEXP stbl_lst_to_lgl(SEXP x) {
   SEXP out = lst_build_out(x, result, valid);
   UNPROTECT(2);
   return out;
+}
+
+/*
+ * stbl_lst_are_lglish: public API entry point.
+ *
+ * Returns the `valid` element of stbl_lst_to_lgl(x), so its length is that of
+ * the converted result (which differs from length(x) when a single vector is
+ * unpacked).
+ */
+SEXP stbl_lst_are_lglish(SEXP x) {
+  SEXP res = PROTECT(stbl_lst_to_lgl(x));
+  SEXP valid = VECTOR_ELT(res, 1);
+  UNPROTECT(1);
+  return valid;
 }

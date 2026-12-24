@@ -88,6 +88,7 @@ static SEXP to_with_args(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SE
     case INTSXP:
     case REALSXP:
     case LGLSXP:
+    case CPLXSXP:
     case VECSXP:
       return to_character(x, to, x_arg, to_arg, call);
   }

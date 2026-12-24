@@ -5,6 +5,7 @@
 #include <Rinternals.h>
 #include <R_ext/Arith.h>
 #include <R_ext/Utils.h>
+#include <R_ext/Complex.h>
 #include <ctype.h>
 #include <math.h>
 #include "stbl_names.h"
@@ -188,6 +189,62 @@ static inline void chr_to_lgl_core(SEXP x, R_xlen_t n,
       p_valid[i]  = 0;
     }
   }
+}
+
+/*
+ * Core single-pass complex-to-logical checker/converter.
+ *
+ * NA (either part NaN) passes through as NA_LOGICAL (valid). A non-zero
+ * imaginary part is invalid.
+ */
+static inline void cpx_to_lgl_core(SEXP x, R_xlen_t n,
+                                   int* p_result, int* p_valid) {
+  Rcomplex* px = COMPLEX(x);
+  for (R_xlen_t i = 0; i < n; i++) {
+    if (ISNAN(px[i].r) || ISNAN(px[i].i)) {
+      p_result[i] = NA_LOGICAL;
+      p_valid[i]  = 1;
+    } else if (px[i].i != 0.0) {
+      p_result[i] = NA_LOGICAL;
+      p_valid[i]  = 0;
+    } else {
+      p_result[i] = (px[i].r != 0.0) ? 1 : 0;
+      p_valid[i]  = 1;
+    }
+  }
+}
+
+/* Routines that other routines build on. */
+/* chr -> * */
+SEXP stbl_chr_to_fct(SEXP value, SEXP levels, SEXP ordered);
+SEXP stbl_chr_are_fctish(SEXP x, SEXP levels, SEXP to_na);
+
+/* cpx -> * */
+SEXP stbl_cpx_to_lgl(SEXP x);
+
+/* dbl -> * */
+SEXP stbl_dbl_to_lgl(SEXP x);
+SEXP stbl_dbl_are_lglish(SEXP x);
+
+/* fct -> * */
+SEXP stbl_fct_to_chr(SEXP x);
+
+/* lst -> * */
+SEXP stbl_lst_to_chr(SEXP x);
+SEXP stbl_lst_to_dbl(SEXP x);
+SEXP stbl_lst_to_fct(SEXP x);
+SEXP stbl_lst_to_int(SEXP x);
+SEXP stbl_lst_to_lgl(SEXP x);
+
+/* Shared by the double and complex factor routines (defined in dbl_to_fct.c). */
+SEXP num_to_fct(SEXP x, SEXP levels, SEXP ordered);
+
+/* stbl_chr_are_fctish() for any atomic vector, compared as strings. */
+static inline SEXP atomic_are_fctish(SEXP x, SEXP levels, SEXP to_na) {
+  SEXP chr = PROTECT(Rf_coerceVector(x, STRSXP));
+  SEXP out = stbl_chr_are_fctish(chr, levels, to_na);
+  UNPROTECT(1);
+  return out;
 }
 
 /*

@@ -192,3 +192,17 @@ SEXP stbl_lst_to_dbl(SEXP x) {
   UNPROTECT(2);
   return out;
 }
+
+/*
+ * stbl_lst_are_dblish: public API entry point.
+ *
+ * Returns the `valid` element of stbl_lst_to_dbl(x), so its length is that of
+ * the converted result (which differs from length(x) when a single vector is
+ * unpacked).
+ */
+SEXP stbl_lst_are_dblish(SEXP x) {
+  SEXP res = PROTECT(stbl_lst_to_dbl(x));
+  SEXP valid = VECTOR_ELT(res, 1);
+  UNPROTECT(1);
+  return valid;
+}

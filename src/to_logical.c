@@ -1,7 +1,7 @@
 #include "to.h"
 
 SEXP stbl_chr_to_lgl(SEXP x);
-SEXP stbl_dbl_to_lgl(SEXP x);
+SEXP stbl_int_to_lgl(SEXP x);
 SEXP stbl_fct_to_lgl(SEXP x);
 SEXP stbl_lst_to_lgl(SEXP x);
 
@@ -16,6 +16,8 @@ SEXP stbl_lst_to_lgl(SEXP x);
  *               Fails (via to_fail()) for any unparseable level.
  *   - double:   0.0/NaN/NA_real_ -> FALSE/NA/NA, non-zero -> TRUE. Always
  *               succeeds.
+ *   - complex:  converted like double when the imaginary part is zero.
+ *               Fails (via to_fail()) otherwise.
  *   - character: "TRUE"/"T"/"1" -> TRUE, "FALSE"/"F"/"0" -> FALSE
  *               (case-insensitive). Fails (via to_fail()) for anything else.
  *   - list:     each element is unwrapped to a scalar and converted by the
@@ -39,8 +41,7 @@ SEXP to_logical(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
       UNPROTECT(1);
       return out;
     }
-    /* plain integer: stbl_dbl_to_lgl handles INTSXP inputs */
-    res = PROTECT(stbl_dbl_to_lgl(x));
+    res = PROTECT(stbl_int_to_lgl(x));
     SEXP out = result_of(res);
     UNPROTECT(1);
     return out;
@@ -48,6 +49,12 @@ SEXP to_logical(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
   if (x_type == REALSXP) {
     res = PROTECT(stbl_dbl_to_lgl(x));
     SEXP out = result_of(res);
+    UNPROTECT(1);
+    return out;
+  }
+  if (x_type == CPLXSXP) {
+    res = PROTECT(stbl_cpx_to_lgl(x));
+    SEXP out = check_valid(res, x, to, x_arg, to_arg, call);
     UNPROTECT(1);
     return out;
   }

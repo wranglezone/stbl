@@ -25,14 +25,22 @@ extern SEXP (*stbl_chr_to_time)(SEXP);
 extern SEXP (*stbl_chr_are_timeish)(SEXP);
 
 /* cpx -> * */
+extern SEXP (*stbl_cpx_to_chr)(SEXP);
+extern SEXP (*stbl_cpx_are_chrish)(SEXP);
 extern SEXP (*stbl_cpx_to_dbl)(SEXP);
 extern SEXP (*stbl_cpx_are_dblish)(SEXP);
+extern SEXP (*stbl_cpx_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_cpx_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_cpx_to_int)(SEXP);
 extern SEXP (*stbl_cpx_are_intish)(SEXP);
+extern SEXP (*stbl_cpx_to_lgl)(SEXP);
+extern SEXP (*stbl_cpx_are_lglish)(SEXP);
 
 /* dbl -> * */
 extern SEXP (*stbl_dbl_to_chr)(SEXP);
 extern SEXP (*stbl_dbl_are_chrish)(SEXP);
+extern SEXP (*stbl_dbl_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_dbl_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_dbl_to_int)(SEXP);
 extern SEXP (*stbl_dbl_are_intish)(SEXP);
 extern SEXP (*stbl_dbl_to_lgl)(SEXP);
@@ -43,6 +51,7 @@ extern SEXP (*stbl_fct_to_chr)(SEXP);
 extern SEXP (*stbl_fct_are_chrish)(SEXP);
 extern SEXP (*stbl_fct_to_dbl)(SEXP);
 extern SEXP (*stbl_fct_are_dblish)(SEXP);
+extern SEXP (*stbl_fct_to_fct)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_fct_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_fct_to_int)(SEXP);
 extern SEXP (*stbl_fct_are_intish)(SEXP);
@@ -55,28 +64,37 @@ extern SEXP (*stbl_int_are_chrish)(SEXP);
 extern SEXP (*stbl_int_to_dbl)(SEXP);
 extern SEXP (*stbl_int_are_dblish)(SEXP);
 extern SEXP (*stbl_int_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_int_are_fctish)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_int_to_lgl)(SEXP);
+extern SEXP (*stbl_int_are_lglish)(SEXP);
 
 /* lgl -> * */
 extern SEXP (*stbl_lgl_to_chr)(SEXP);
 extern SEXP (*stbl_lgl_are_chrish)(SEXP);
 extern SEXP (*stbl_lgl_to_dbl)(SEXP);
 extern SEXP (*stbl_lgl_are_dblish)(SEXP);
+extern SEXP (*stbl_lgl_to_fct)(SEXP, SEXP, SEXP);
+extern SEXP (*stbl_lgl_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_lgl_to_int)(SEXP);
 extern SEXP (*stbl_lgl_are_intish)(SEXP);
 
 /* lst -> * */
 extern SEXP (*stbl_lst_to_chr)(SEXP);
+extern SEXP (*stbl_lst_are_chrish)(SEXP);
 extern SEXP (*stbl_lst_to_dbl)(SEXP);
+extern SEXP (*stbl_lst_are_dblish)(SEXP);
 extern SEXP (*stbl_lst_to_fct)(SEXP);
+extern SEXP (*stbl_lst_are_fctish)(SEXP, SEXP, SEXP);
 extern SEXP (*stbl_lst_to_int)(SEXP);
+extern SEXP (*stbl_lst_are_intish)(SEXP);
 extern SEXP (*stbl_lst_to_lgl)(SEXP);
+extern SEXP (*stbl_lst_are_lglish)(SEXP);
 
 /* range checks */
 extern SEXP (*stbl_check_min_dbl)(SEXP, SEXP);
 extern SEXP (*stbl_check_max_dbl)(SEXP, SEXP);
 extern SEXP (*stbl_check_min_dbl_exclusive)(SEXP, SEXP);
 extern SEXP (*stbl_check_max_dbl_exclusive)(SEXP, SEXP);
-
 /* stbl_check_range_dbl(x, bound, direction, exclusive) is the same check with
  * the variant chosen by arguments: `direction` is "low" or "high" and
  * `exclusive` is a logical(1). `bound` must be a length-1 double. */
