@@ -1,6 +1,6 @@
-# Coerce a function or quosure element in a list
+# Coerce one element of a list
 
-Coerce a function or quosure element in a list
+Singly nested lists are searched too, since they can be flattened.
 
 ## Usage
 
@@ -19,11 +19,11 @@ Coerce a function or quosure element in a list
 
 - elem:
 
-  The list element.
+  (`any`) The list element.
 
 - elem_expr:
 
-  The expression used to create `elem`, or `NULL` if unknown.
+  (`any`) The expression used to create `elem`, or `NULL` if unknown.
 
 - coerce_function:
 

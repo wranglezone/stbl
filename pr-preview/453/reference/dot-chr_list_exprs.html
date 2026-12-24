@@ -51,16 +51,18 @@
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>(<code>list</code>) The evaluated list.</p></dd>
+<dd><p>(<code>list</code>) The list to convert.</p></dd>
 
 
 <dt id="arg-x-expr">x_expr<a class="anchor" aria-label="anchor" href="#arg-x-expr"></a></dt>
-<dd><p>The expression used to create <code>x</code>.</p></dd>
+<dd><p>(<code>any</code>) The expression used to create <code>x</code>, or <code>NULL</code> if
+unknown.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of element expressions, or <code>NULL</code>.</p>
+    <p>(<code>list</code> or <code>NULL</code>) One expression per element of <code>x</code>, or <code>NULL</code> if
+<code>x_expr</code> isn't a matching call to <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

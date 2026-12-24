@@ -1,9 +1,6 @@
 # Find the names bound to a function where it was defined
 
-Only the function's own environment is searched, and active bindings are
-never called. Lazy bindings are only forced in package namespaces, where
-they are how installed functions are loaded. Elsewhere, forcing them
-could run arbitrary user code.
+Only the function's own environment is searched.
 
 ## Usage
 

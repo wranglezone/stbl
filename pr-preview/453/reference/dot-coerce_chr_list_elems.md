@@ -7,7 +7,7 @@ Coerce function and quosure elements in a list
 ``` r
 .coerce_chr_list_elems(
   x,
-  x_quo,
+  x_expr,
   coerce_function,
   x_arg,
   to_arg = NULL,
@@ -21,9 +21,9 @@ Coerce function and quosure elements in a list
 
   (`list`) The list to convert.
 
-- x_quo:
+- x_expr:
 
-  (`quosure` or `NULL`) The quosure captured from the original call.
+  (`any`) The expression used to create `x`, or `NULL` if unknown.
 
 - coerce_function:
 
@@ -50,4 +50,4 @@ Coerce function and quosure elements in a list
 
 ## Value
 
-The list with function and quosure elements converted when possible.
+(`list`) `x` with function and quosure elements converted when possible.

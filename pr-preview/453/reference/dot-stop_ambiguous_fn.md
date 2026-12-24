@@ -36,3 +36,7 @@ Error because a function has more than one name
 
   `(environment)` The execution environment to mention as the source of
   error messages.
+
+## Value
+
+`NULL` invisibly (called for side effects).

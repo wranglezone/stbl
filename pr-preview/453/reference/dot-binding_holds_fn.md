@@ -24,5 +24,5 @@ Check whether a binding holds a specific function
 
 ## Value
 
-`TRUE` if the binding refers to `fn`. Bindings that can't be read return
-`FALSE`.
+(`logical(1)`) `TRUE` if the binding refers to `fn`. Bindings that can't
+be read return `FALSE`.

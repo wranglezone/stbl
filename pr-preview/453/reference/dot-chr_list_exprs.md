@@ -12,12 +12,14 @@ Get element expressions from a list call
 
 - x:
 
-  (`list`) The evaluated list.
+  (`list`) The list to convert.
 
 - x_expr:
 
-  The expression used to create `x`.
+  (`any`) The expression used to create `x`, or `NULL` if unknown.
 
 ## Value
 
-A list of element expressions, or `NULL`.
+(`list` or `NULL`) One expression per element of `x`, or `NULL` if
+`x_expr` isn't a matching call to
+[`list()`](https://rdrr.io/r/base/list.html).

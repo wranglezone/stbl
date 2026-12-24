@@ -45,7 +45,7 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.coerce_chr_list_elems</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
-<span>  <span class="va">x_quo</span>,</span>
+<span>  <span class="va">x_expr</span>,</span>
 <span>  <span class="va">coerce_function</span>,</span>
 <span>  <span class="va">x_arg</span>,</span>
 <span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -61,9 +61,9 @@
 <dd><p>(<code>list</code>) The list to convert.</p></dd>
 
 
-<dt id="arg-x-quo">x_quo<a class="anchor" aria-label="anchor" href="#arg-x-quo"></a></dt>
-<dd><p>(<code>quosure</code> or <code>NULL</code>) The quosure captured from the original
-call.</p></dd>
+<dt id="arg-x-expr">x_expr<a class="anchor" aria-label="anchor" href="#arg-x-expr"></a></dt>
+<dd><p>(<code>any</code>) The expression used to create <code>x</code>, or <code>NULL</code> if
+unknown.</p></dd>
 
 
 <dt id="arg-coerce-function">coerce_function<a class="anchor" aria-label="anchor" href="#arg-coerce-function"></a></dt>
@@ -91,7 +91,8 @@ source of error messages.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The list with function and quosure elements converted when possible.</p>
+    <p>(<code>list</code>) <code>x</code> with function and quosure elements converted when
+possible.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

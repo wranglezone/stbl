@@ -17,7 +17,7 @@ value is only used when that expression doesn't name it.
 
 - fn_expr:
 
-  The expression used to create `fn`, or `NULL` if unknown.
+  (`any`) The expression used to create `fn`, or `NULL` if unknown.
 
 - x_arg:
 
