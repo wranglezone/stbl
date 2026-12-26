@@ -306,6 +306,7 @@ test_that("stabilise_data_frame() exists (#142)", {
 
 # LIFECYCLE-REMOVE(.col_names)
 test_that("stabilize_df() deprecates .col_names (#291)", {
+  skip_on_covr()
   lifecycle::expect_deprecated(
     stabilize_df(data.frame(a = 1L), .col_names = "a", .extra_cols = TRUE),
     ".col_names"
