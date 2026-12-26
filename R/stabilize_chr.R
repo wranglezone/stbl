@@ -1,3 +1,4 @@
+# target class: character
 #' Convert to character with additional checks
 #'
 #' Compared to [to_chr()], `stabilize_chr()` checks more details, but is slower.
@@ -60,6 +61,7 @@ stabilize_chr <- function(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -71,6 +73,7 @@ stabilize_chr <- function(
     x,
     x_quo,
     coerce_function = coerce_function,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call
   )
@@ -91,6 +94,7 @@ stabilize_chr <- function(
     min_size = min_size,
     max_size = max_size,
     unique = unique,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,
@@ -166,6 +170,7 @@ stabilize_chr_scalar <- function(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -177,6 +182,7 @@ stabilize_chr_scalar <- function(
     x,
     x_quo,
     coerce_function = coerce_function,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call
   )
@@ -195,6 +201,7 @@ stabilize_chr_scalar <- function(
     allow_zero_length = allow_zero_length,
     allow_na = allow_na,
     named = named,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,

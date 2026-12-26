@@ -25,6 +25,7 @@ stabilize_dbl(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -47,6 +48,7 @@ stabilize_double(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -69,6 +71,7 @@ stabilise_dbl(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -91,6 +94,7 @@ stabilise_double(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -155,6 +159,11 @@ in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
 
+\item{to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{x} is
+being converted to match, for use in error messages. When \code{NULL}, error
+messages describe only \code{x}. When supplied, conversion failure messages name
+both \code{x_arg} and \code{to_arg}.}
+
 \item{call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
 
@@ -212,6 +221,7 @@ try(stabilize_dbl(c(0.1, 0.25), multiple_of = 0.05))
 Other double functions:
 \code{\link[=are_dbl_ish]{are_dbl_ish()}},
 \code{\link[=specify_dbl]{specify_dbl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dbl_scalar]{stabilize_dbl_scalar()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_dbl]{to_dbl()}},
@@ -221,6 +231,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

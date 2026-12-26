@@ -317,6 +317,7 @@ SEXP signal_classed_error(const char* cls0);
  * fn(x, .to, x_arg, to_arg, call, <args>...) (defined in utils.c).
  * See that file for full documentation.
  */
+SEXP stbl_stabilize(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
 SEXP eval_r_fn(const char* fn, SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call, SEXP args);
 
 #endif /* STBL_H */

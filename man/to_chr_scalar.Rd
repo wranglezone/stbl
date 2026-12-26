@@ -84,6 +84,7 @@ try(to_chr_scalar(letters))
 Other character functions:
 \code{\link[=are_chr_ish]{are_chr_ish()}},
 \code{\link[=specify_chr]{specify_chr()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_chr]{stabilize_chr()}},
 \code{\link[=stabilize_chr_scalar]{stabilize_chr_scalar()}},
 \code{\link[=to]{to()}},
@@ -93,6 +94,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

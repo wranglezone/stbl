@@ -311,17 +311,14 @@ to_dttm.default <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  try_fetch(
+  .replace_non_stbl_error(
     vctrs::vec_cast(x, .datetime_type_obj(), x_arg = x_arg, call = call),
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = "datetime",
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = "datetime",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
 }
 

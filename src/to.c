@@ -15,11 +15,11 @@ SEXP to_fail(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call) {
 
 /*
  * The only validation done in C: `args` must be iterable by name, and can't
- * use a name that stbl_to() supplies itself (x_arg, call, and x_class aren't
+ * use a name that stbl_to() or stbl_stabilize() supplies itself (x_arg, call, and x_class aren't
  * always in the call, so R couldn't tell them apart from a caller's own).
  * Unknown or duplicated names are left to the R-level to().
  */
-static void check_args(SEXP args) {
+void check_args(SEXP args) {
   if (Rf_isNull(args)) return;
   if (TYPEOF(args) != VECSXP) Rf_error("`args` must be NULL or a fully named list.");
   R_xlen_t n = XLENGTH(args);

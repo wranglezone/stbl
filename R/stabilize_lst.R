@@ -1,3 +1,4 @@
+# target class: list
 #' Ensure a list meets expectations
 #'
 #' `stabilize_lst()` validates the structure and contents of a list. It can
@@ -49,6 +50,8 @@
 #'   or not it has a spec in `...` (see `.named`). A zero-length `.x` (such as
 #'   `list()`) skips this check when `.allow_zero_length = TRUE`. See `required`
 #'   in [stabilize_names)()] for details on expressing conditional requirements.
+#' @param .to_arg (`character(1)` or `NULL`) The name of the object that `.x`
+#'   is being converted to match, for use in conversion error messages.
 #' @inheritParams .shared-params
 #'
 #' @returns The validated list (or an atomic vector when `.simplify = TRUE` and
@@ -177,6 +180,7 @@ stabilize_lst <- function(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 ) {
@@ -207,6 +211,7 @@ stabilize_lst <- function(
     .x,
     coerce_function = .coerce_function,
     x_arg = .x_arg,
+    to_arg = .to_arg,
     call = .call
   )
   .check_size(

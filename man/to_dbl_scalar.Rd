@@ -79,6 +79,7 @@ try(to_dbl_scalar(1:10))
 Other double functions:
 \code{\link[=are_dbl_ish]{are_dbl_ish()}},
 \code{\link[=specify_dbl]{specify_dbl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dbl]{stabilize_dbl()}},
 \code{\link[=stabilize_dbl_scalar]{stabilize_dbl_scalar()}},
 \code{\link[=to]{to()}},
@@ -88,6 +89,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

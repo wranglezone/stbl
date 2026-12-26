@@ -113,6 +113,7 @@ try(stabilize_recent("1999-12-31"))
 Other date functions:
 \code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_date]{stabilize_date()}},
 \code{\link[=stabilize_date_scalar]{stabilize_date_scalar()}},
 \code{\link[=to]{to()}},

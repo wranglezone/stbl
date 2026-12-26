@@ -23,6 +23,7 @@ stabilize_lst(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -43,6 +44,7 @@ stabilize_list(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -63,6 +65,7 @@ stabilise_lst(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -83,6 +86,7 @@ stabilise_list(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -168,6 +172,9 @@ common type)? If \code{FALSE}, a list is always returned.}
 in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
+
+\item{.to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{.x}
+is being converted to match, for use in conversion error messages.}
 
 \item{.call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
@@ -296,6 +303,7 @@ Other list functions:
 \code{\link[=assert_present]{assert_present()}},
 \code{\link[=specify_lst]{specify_lst()}},
 \code{\link[=specify_lst_positional]{specify_lst_positional()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lst_positional]{stabilize_lst_positional()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_lst]{to_lst()}}
@@ -304,6 +312,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

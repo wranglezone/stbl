@@ -179,19 +179,14 @@ to_fct.default <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  try_fetch(
-    {
-      x <- as.factor(x)
-    },
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = "factor",
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+  x <- .replace_non_stbl_error(
+    as.factor(x),
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = "factor",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
   return(.convert_fct_levels(
     x,

@@ -1,3 +1,4 @@
+# target class: Date
 #' Convert to date with additional checks
 #'
 #' Compared to [to_date()], `stabilize_date()` checks more details, but is
@@ -63,6 +64,7 @@ stabilize_date <- function(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -86,6 +88,7 @@ stabilize_date <- function(
     min_size = min_size,
     max_size = max_size,
     unique = unique,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,
@@ -152,6 +155,7 @@ stabilize_date_scalar <- function(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -173,6 +177,7 @@ stabilize_date_scalar <- function(
     allow_zero_length = allow_zero_length,
     allow_na = allow_na,
     named = named,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,

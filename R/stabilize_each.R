@@ -1,3 +1,4 @@
+# target class: NA
 #' Ensure every element of x satisfies a single spec
 #'
 #' `stabilize_each()` applies `spec` (a `to_*` function, `stabilize_*` function,

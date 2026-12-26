@@ -158,3 +158,24 @@ test_that(".stop_incompatible() attaches failure values (#332)", {
   expect_identical(cnd$locations, c(2L, 4L))
   expect_identical(cnd$values, c("b", "d"))
 })
+
+test_that(".replace_non_stbl_error() rethrows only non-stbl errors (#448)", {
+  replace <- function(expr) {
+    .replace_non_stbl_error(
+      expr,
+      .stbl_abort,
+      message = "New message.",
+      subclass = "replaced",
+      call = rlang::current_env()
+    )
+  }
+  expect_identical(replace(1), 1)
+  err <- rlang::catch_cnd(replace(stop("Original.")), "error")
+  expect_s3_class(err, "stbl-error-replaced")
+  expect_identical(conditionMessage(err$parent), "Original.")
+  expect_pkg_error_classes(
+    replace(.stbl_abort("Kept.", "original")),
+    "stbl",
+    "original"
+  )
+})

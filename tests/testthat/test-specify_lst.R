@@ -130,7 +130,7 @@ test_that("specify_lst() passes .allow_duplicate_names (#400)", {
 })
 
 test_that("specify_lst() args match stabilize_lst() args (#400)", {
-  supplied <- c(".x", ".x_arg", ".call", ".x_class")
+  supplied <- c(".x", ".x_arg", ".to_arg", ".call", ".x_class")
   expected <- formals(stabilize_lst)
   expected <- expected[!names(expected) %in% supplied]
   expect_identical(as.list(formals(specify_lst)), as.list(expected))

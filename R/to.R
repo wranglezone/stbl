@@ -399,7 +399,7 @@ to.default <- function(
   x_class = object_type(x)
 ) {
   check_dots_empty0(..., call = call)
-  rlang::try_fetch(
+  .replace_non_stbl_error(
     vctrs::vec_cast(
       x,
       .to,
@@ -407,14 +407,11 @@ to.default <- function(
       to_arg = to_arg %||% "",
       call = call
     ),
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = object_type(.to),
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = object_type(.to),
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
 }

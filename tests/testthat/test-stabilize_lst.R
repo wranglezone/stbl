@@ -777,3 +777,12 @@ test_that(".call_specified_fn() forwards .to_arg and .x_class only to specs that
     1L
   )
 })
+
+test_that("stabilize_lst() accepts .to_arg (#459)", {
+  expect_pkg_error_snapshot(
+    stabilize_lst(sum, .coerce_function = TRUE, .to_arg = "target"),
+    "stbl",
+    "coerce",
+    "list"
+  )
+})

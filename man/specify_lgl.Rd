@@ -95,6 +95,7 @@ try(stabilize_few_lgl(rep(TRUE, 10)))
 \seealso{
 Other logical functions:
 \code{\link[=are_lgl_ish]{are_lgl_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lgl]{stabilize_lgl()}},
 \code{\link[=stabilize_lgl_scalar]{stabilize_lgl_scalar()}},
 \code{\link[=to]{to()}},

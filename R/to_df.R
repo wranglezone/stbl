@@ -6,6 +6,10 @@
 #' returning it silently if so. Otherwise an informative error message is
 #' signaled. `to_data_frame()` is a synonym of `to_df()`.
 #'
+#' Vectors are converted to a one-column data frame named `x_arg` when `x_arg`
+#' is a syntactic name, as it is when `x` is a variable. Other vectors, such as
+#' literal values, are an error.
+#'
 #' @param ... Arguments passed to [base::as.data.frame()] or other methods.
 #' @inheritParams .shared-params
 #'
@@ -113,13 +117,15 @@ to_df.default <- function(
 
 #' Convert a vector to a one-column data frame
 #'
-#' @param x_expr `(language)` The unevaluated expression for `x`, captured via
-#'   `substitute(x)` in the calling method.
+#' The column is named `x_arg`, which only works when `x_arg` is a plain name.
+#' Using `x_arg` rather than the expression for `x` lets wrappers pass along
+#' the name of the original variable.
+#'
 #' @inheritParams .shared-params
 #' @returns A one-column data frame.
 #' @keywords internal
-.to_df_vector <- function(x, x_expr, x_arg, to_arg, call, x_class, ...) {
-  if (!is.symbol(x_expr)) {
+.to_df_vector <- function(x, x_arg, to_arg, call, x_class, ...) {
+  if (!identical(make.names(x_arg), x_arg)) {
     .stop_cant_convert(
       from_class = x_class,
       to_class = "data.frame",
@@ -128,7 +134,7 @@ to_df.default <- function(
       call = call
     )
   }
-  as.data.frame(x, ..., nm = deparse(x_expr))
+  as.data.frame(x, ..., nm = x_arg)
 }
 
 #' @export
@@ -140,10 +146,8 @@ to_df.character <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -161,10 +165,8 @@ to_df.numeric <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -182,10 +184,8 @@ to_df.logical <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -203,10 +203,8 @@ to_df.complex <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -224,10 +222,8 @@ to_df.raw <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,
@@ -245,10 +241,8 @@ to_df.factor <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  x_expr <- substitute(x)
   .to_df_vector(
     x,
-    x_expr = x_expr,
     x_arg = x_arg,
     to_arg = to_arg,
     call = call,

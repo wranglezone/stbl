@@ -25,10 +25,10 @@
 ---
 
     Code
-      wrapped_stabilize_df("not a data frame")
+      wrapped_stabilize_df(mean)
     Condition <stbl-error-coerce-data.frame>
       Error in `wrapped_stabilize_df()`:
-      ! Can't convert `val` <character> to <data.frame>.
+      ! Can't convert `val` <function> to <data.frame>.
 
 # stabilize_df() errors when required column is missing (#142)
 
@@ -120,4 +120,21 @@
     Condition <stbl-error-missing_element>
       Error:
       ! `given` must contain column "address" when "card" is present.
+
+# stabilize_df() accepts .to_arg (#459)
+
+    Code
+      stabilize_df(sum, .to_arg = "target")
+    Condition <stbl-error-coerce-data.frame>
+      Error:
+      ! Can't convert `sum` <builtin> to match `target` <data.frame>.
+
+# stabilize_df() checks for distinct rows with .unique (#448)
+
+    Code
+      stabilize_df(data.frame(a = c("1", "01")), a = stabilize_int, .unique = TRUE)
+    Condition <stbl-error-duplicate_elements>
+      Error:
+      ! `data.frame(a = c("1", "01"))` must contain unique elements.
+      x Duplicate location: 2
 

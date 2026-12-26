@@ -1,3 +1,4 @@
+# target class: NA
 #' Ensure a list meets positional (tuple) expectations
 #'
 #' Validate a list as a tuple: the *i*th spec in `...` is applied to the *i*th

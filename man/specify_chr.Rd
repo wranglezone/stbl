@@ -134,6 +134,7 @@ try(stabilize_email("not-an-email-address"))
 \seealso{
 Other character functions:
 \code{\link[=are_chr_ish]{are_chr_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_chr]{stabilize_chr()}},
 \code{\link[=stabilize_chr_scalar]{stabilize_chr_scalar()}},
 \code{\link[=to]{to()}},

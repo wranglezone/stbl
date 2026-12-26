@@ -75,6 +75,7 @@ is_fct_ish(factor(c("a", "b", "c")), levels = c("a", "b"))
 \seealso{
 Other factor functions:
 \code{\link[=specify_fct]{specify_fct()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_fct]{stabilize_fct()}},
 \code{\link[=stabilize_fct_scalar]{stabilize_fct_scalar()}},
 \code{\link[=to]{to()}},

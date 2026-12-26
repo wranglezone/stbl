@@ -4,13 +4,10 @@
 \alias{.to_df_vector}
 \title{Convert a vector to a one-column data frame}
 \usage{
-.to_df_vector(x, x_expr, x_arg, to_arg, call, x_class, ...)
+.to_df_vector(x, x_arg, to_arg, call, x_class, ...)
 }
 \arguments{
 \item{x}{The object to stabilize.}
-
-\item{x_expr}{\code{(language)} The unevaluated expression for \code{x}, captured via
-\code{substitute(x)} in the calling method.}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it
@@ -36,6 +33,8 @@ the original class.}
 A one-column data frame.
 }
 \description{
-Convert a vector to a one-column data frame
+The column is named \code{x_arg}, which only works when \code{x_arg} is a plain name.
+Using \code{x_arg} rather than the expression for \code{x} lets wrappers pass along
+the name of the original variable.
 }
 \keyword{internal}

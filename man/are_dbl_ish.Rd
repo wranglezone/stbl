@@ -82,6 +82,7 @@ is_dbl_ish(c(1 + 1i, 1 + 0i, NA))
 \seealso{
 Other double functions:
 \code{\link[=specify_dbl]{specify_dbl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dbl]{stabilize_dbl()}},
 \code{\link[=stabilize_dbl_scalar]{stabilize_dbl_scalar()}},
 \code{\link[=to]{to()}},

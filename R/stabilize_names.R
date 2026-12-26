@@ -1,3 +1,4 @@
+# target class: NA
 #' Ensure the names of an object meet expectations
 #'
 #' Validate and optionally convert only the *names* of an object. The class and

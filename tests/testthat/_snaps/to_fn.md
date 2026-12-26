@@ -114,6 +114,8 @@
     Condition <stbl-error-coerce-function>
       Error:
       ! Can't convert `1L` <integer> to <function>.
+      Caused by error:
+      ! Can't convert `1L`, an integer vector, to a function.
 
 # to_fn() errors with a stbl class for empty and NA strings (#424)
 

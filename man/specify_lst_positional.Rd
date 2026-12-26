@@ -108,6 +108,7 @@ try(stabilize_point(list(-122.4, "north")))
 Other list functions:
 \code{\link[=assert_present]{assert_present()}},
 \code{\link[=specify_lst]{specify_lst()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lst]{stabilize_lst()}},
 \code{\link[=stabilize_lst_positional]{stabilize_lst_positional()}},
 \code{\link[=to]{to()}},

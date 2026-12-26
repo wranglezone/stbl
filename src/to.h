@@ -71,6 +71,7 @@ SEXP to_factor(SEXP x, SEXP to, SEXP x_arg, SEXP to_arg, SEXP call);
 
 /* ── stbl_to() helpers ───────────────────────────────────────────────── */
 
+void check_args(SEXP args);
 int chr_args_fast_ok(SEXP args);
 int chr_null_allowed(SEXP args);
 int may_coerce_function(SEXP args);

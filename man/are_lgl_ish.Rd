@@ -62,6 +62,7 @@ is_lgl_ish(list(TRUE, 0, "F", "a"))
 \seealso{
 Other logical functions:
 \code{\link[=specify_lgl]{specify_lgl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lgl]{stabilize_lgl()}},
 \code{\link[=stabilize_lgl_scalar]{stabilize_lgl_scalar()}},
 \code{\link[=to]{to()}},

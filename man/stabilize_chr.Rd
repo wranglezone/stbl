@@ -22,6 +22,7 @@ stabilize_chr(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -41,6 +42,7 @@ stabilize_character(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -60,6 +62,7 @@ stabilise_chr(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -79,6 +82,7 @@ stabilise_character(
   allowed_values = NULL,
   coerce_function = FALSE,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -136,6 +140,11 @@ in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
 
+\item{to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{x} is
+being converted to match, for use in error messages. When \code{NULL}, error
+messages describe only \code{x}. When supplied, conversion failure messages name
+both \code{x_arg} and \code{to_arg}.}
+
 \item{call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
 
@@ -190,6 +199,7 @@ try(stabilize_chr(c("a", "b", "z"), allowed_values = c("a", "b", "c")))
 Other character functions:
 \code{\link[=are_chr_ish]{are_chr_ish()}},
 \code{\link[=specify_chr]{specify_chr()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_chr_scalar]{stabilize_chr_scalar()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_chr]{to_chr()}},
@@ -199,6 +209,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

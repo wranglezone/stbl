@@ -181,6 +181,8 @@
     Condition <stbl-error-coerce-character>
       Error:
       ! Can't convert `given` <environment> to <character>.
+      Caused by error in `as.character()`:
+      ! cannot coerce type 'environment' to vector of type 'character'
 
 # to_chr() can't name a bare function passed from C (#451)
 

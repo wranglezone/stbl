@@ -230,3 +230,11 @@
       ! `list(S_a = 1L, b = 1L)` must not contain extra named elements.
       x Extra element: "b"
 
+# stabilize_lst() accepts .to_arg (#459)
+
+    Code
+      stabilize_lst(sum, .coerce_function = TRUE, .to_arg = "target")
+    Condition <stbl-error-coerce-list>
+      Error:
+      ! Can't convert `sum` <primitive function> to match `target` <list>.
+

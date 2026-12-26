@@ -87,7 +87,7 @@ test_that("specify_df() accepts columns named 'x_arg', 'call', 'x_class' (#204)"
 })
 
 test_that("specify_df() args match stabilize_df() args (#400)", {
-  supplied <- c(".x", ".x_arg", ".call", ".x_class")
+  supplied <- c(".x", ".x_arg", ".to_arg", ".call", ".x_class")
   expected <- formals(stabilize_df)
   expected <- expected[!names(expected) %in% supplied]
   expect_identical(as.list(formals(specify_df)), as.list(expected))
@@ -101,5 +101,18 @@ test_that("specify_df() applies and validates .patterns (#292)", {
     "stbl",
     "bad_patterns",
     "invalid_regex"
+  )
+})
+
+test_that("specify_df() forwards .named and .unique (#448)", {
+  expect_pkg_error_classes(
+    specify_df(.named = "b", .extra_cols = TRUE)(data.frame(a = 1)),
+    "stbl",
+    "allowed_names"
+  )
+  expect_pkg_error_classes(
+    specify_df(.unique = TRUE, .extra_cols = TRUE)(data.frame(a = c(1, 1))),
+    "stbl",
+    "duplicate_elements"
   )
 })

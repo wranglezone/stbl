@@ -23,8 +23,10 @@ navbar:
       - text: The Design of Everyday R Functions
         href: slides/everyday.html
 reference:
-- title: to
-- contents: to
+- title: .to
+- contents:
+  - to
+  - stabilize
 - title: character vectors
 - contents:
   - matches("chr")

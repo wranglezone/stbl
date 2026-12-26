@@ -80,6 +80,7 @@
 \alias{.check_max_dbl_exclusive}
 \alias{.check_range_dbl}
 \alias{.stbl_to}
+\alias{.stbl_stabilize}
 \title{Call the C routine to convert a vector to another type}
 \usage{
 .chr_to_date(x, formats = "\%Y-\%m-\%d")
@@ -237,6 +238,8 @@
 .check_range_dbl(x, bound, direction, exclusive = FALSE)
 
 .stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
+
+.stbl_stabilize(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 }
 \arguments{
 \item{x}{The object to stabilize.}
@@ -251,7 +254,8 @@ types: they restrict \code{x} to a fixed set of permitted values.}
 
 \item{to}{The target object for the conversion.}
 
-\item{args}{(\code{list} or \code{NULL}) Extra named arguments forwarded to \code{\link[=to]{to()}}.}
+\item{args}{(\code{list} or \code{NULL}) Extra named arguments forwarded to \code{\link[=to]{to()}} or
+\code{\link[=stabilize]{stabilize()}}.}
 
 \item{x_arg}{(\code{character(1)}) The name of the object being stabilized to use
 in error messages. The automatic value will work in most cases, or pass it

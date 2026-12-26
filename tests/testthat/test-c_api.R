@@ -1530,9 +1530,9 @@ test_that(".stbl_to() agrees with to() across inputs, targets, and args (#366, #
     x <- inputs[[x_name]]
     target <- targets[[to_name]]
     expect_identical(
-      outcome(.stbl_to(x, target, args, x_arg = "x", to_arg = NULL)),
+      outcome(.stbl_to(x, target, args, x_arg = "x", call = quote(f()))),
       outcome(rlang::inject(
-        to(x, target, x_arg = "x", to_arg = NULL, !!!args)
+        to(x, target, x_arg = "x", to_arg = NULL, call = quote(f()), !!!args)
       )),
       info = paste("x:", x_name, "to:", to_name, "args:", deparse1(args))
     )
@@ -1673,5 +1673,65 @@ test_that(".stbl_to() rejects numeric truthy function coercion (#447)", {
     .stbl_to(mean, "", args = list(coerce_function = 0L)),
     "stbl",
     "bad_function"
+  )
+})
+
+# stbl_stabilize ---------------------------------------------------------------
+
+test_that(".stbl_stabilize() agrees with stabilize() (#458)", {
+  outcome <- function(expr) {
+    tryCatch(
+      list(value = expr),
+      error = function(cnd) {
+        list(class = class(cnd), message = conditionMessage(cnd))
+      }
+    )
+  }
+  cases <- list(
+    list("1", integer(), list()),
+    list("a", integer(), list()),
+    list(1L, character(), list(regex = "a")),
+    list(c(1, NA), double(), list(allow_na = FALSE)),
+    list(NULL, logical(), list(allow_null = FALSE)),
+    list("a", factor(levels = "a"), list()),
+    list(list(a = "1"), list(), list(a = specify_int())),
+    list("a", integer(), list(bogus = 1))
+  )
+  for (case in cases) {
+    x <- case[[1]]
+    target <- case[[2]]
+    args <- case[[3]]
+    expect_identical(
+      outcome(.stbl_stabilize(x, target, args, x_arg = "x")),
+      outcome(rlang::inject(
+        stabilize(x, target, !!!args, x_arg = "x", to_arg = NULL)
+      ))
+    )
+  }
+  expect_identical(.stbl_stabilize("1", integer()), 1L)
+})
+
+test_that(".stbl_stabilize() uses x_arg, to_arg, and call when supplied (#458)", {
+  .stbl_stabilize(
+    "a",
+    integer(),
+    x_arg = "my_arg",
+    to_arg = "my_to",
+    call = quote(my_fn())
+  ) |>
+    expect_pkg_error_snapshot("stbl", "incompatible_values", "integer")
+})
+
+test_that(".stbl_stabilize() validates args (#458)", {
+  expect_error(.stbl_stabilize("a", "", args = 1), "fully named list")
+  expect_error(.stbl_stabilize("a", "", args = list(x_class = "a")), "x_class")
+})
+
+test_that(".stbl_stabilize() rejects a bare function with coerce_function = TRUE (#458)", {
+  expect_pkg_error_classes(
+    .stbl_stabilize(mean, "", args = list(coerce_function = TRUE)),
+    "stbl",
+    "coerce",
+    "character"
   )
 })

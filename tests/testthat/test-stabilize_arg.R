@@ -201,3 +201,29 @@ test_that("stabilize_*() applies a spec to names (#8)", {
     "regex_mismatch"
   )
 })
+
+test_that("stabilize_arg() rethrows errors from is.na() (#448)", {
+  .S3method("is.na", "stbl_test_bad_na", function(x) stop("No NAs here."))
+  x <- structure(1L, class = "stbl_test_bad_na")
+  expect_pkg_error_snapshot(
+    stabilize_arg(x, allow_na = FALSE),
+    "stbl",
+    "cant_check_na"
+  )
+})
+
+test_that("stabilize_arg() rethrows errors from vec_size() (#448)", {
+  expect_pkg_error_snapshot(
+    stabilize_arg(mean, max_size = 1),
+    "stbl",
+    "cant_check_size"
+  )
+})
+
+test_that("stabilize_arg() rethrows errors from vec_duplicate_id() (#448)", {
+  expect_pkg_error_snapshot(
+    stabilize_arg(mean, unique = TRUE),
+    "stbl",
+    "cant_check_unique"
+  )
+})

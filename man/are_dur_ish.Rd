@@ -91,6 +91,7 @@ is_dur_ish(list("P1D", 60, "a"))
 \seealso{
 Other duration functions:
 \code{\link[=specify_dur]{specify_dur()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},
 \code{\link[=to]{to()}},

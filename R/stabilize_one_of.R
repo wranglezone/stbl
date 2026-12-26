@@ -1,3 +1,4 @@
+# target class: NA
 #' Try to convert or validate x as exactly one of several specifications
 #'
 #' @description `stabilize_one_of()` evaluates every function in `...` against

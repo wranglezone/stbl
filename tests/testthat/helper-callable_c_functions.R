@@ -83,5 +83,7 @@ expected_c_symbols <- c(
   "stbl_check_max_dbl_exclusive",
   "stbl_check_range_dbl",
   # reconcile
-  "stbl_reconcile"
+  "stbl_reconcile",
+  # stabilize
+  "stbl_stabilize"
 )

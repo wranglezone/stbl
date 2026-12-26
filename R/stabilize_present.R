@@ -1,3 +1,4 @@
+# target class: NA
 #' Deprecated: use `assert_present()` instead
 #'
 #' `stabilize_present()` was renamed to [assert_present()] because it doesn't

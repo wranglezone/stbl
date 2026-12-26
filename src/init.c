@@ -100,6 +100,8 @@ SEXP stbl_reconcile(SEXP values);
 
 /* to */
 SEXP stbl_to(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
+/* stabilize */
+SEXP stbl_stabilize(SEXP x, SEXP to, SEXP args, SEXP x_arg, SEXP to_arg, SEXP call);
 
 static const R_CallMethodDef callMethods[] = {
   /* chr -> * */
@@ -191,6 +193,8 @@ static const R_CallMethodDef callMethods[] = {
   {"stbl_reconcile",      (DL_FUNC) &stbl_reconcile,      1},
   /* to */
   {"stbl_to",              (DL_FUNC) &stbl_to,              6},
+  /* stabilize */
+  {"stbl_stabilize",       (DL_FUNC) &stbl_stabilize,       6},
   {NULL, NULL, 0}
 };
 
@@ -288,4 +292,6 @@ void R_init_stbl(DllInfo* dll) {
   R_RegisterCCallable("stbl", "stbl_reconcile",      (DL_FUNC) &stbl_reconcile);
   /* to */
   R_RegisterCCallable("stbl", "stbl_to",              (DL_FUNC) &stbl_to);
+  /* stabilize */
+  R_RegisterCCallable("stbl", "stbl_stabilize",       (DL_FUNC) &stbl_stabilize);
 }

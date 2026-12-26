@@ -16,6 +16,7 @@ stabilize_lgl_scalar(
   named = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -29,6 +30,7 @@ stabilize_logical_scalar(
   named = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -42,6 +44,7 @@ stabilise_lgl_scalar(
   named = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -55,6 +58,7 @@ stabilise_logical_scalar(
   named = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -86,6 +90,11 @@ independently of \code{allowed_values}, subject to \code{allow_na}.}
 in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
+
+\item{to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{x} is
+being converted to match, for use in error messages. When \code{NULL}, error
+messages describe only \code{x}. When supplied, conversion failure messages name
+both \code{x_arg} and \code{to_arg}.}
 
 \item{call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
@@ -131,6 +140,7 @@ stabilize_lgl_scalar(NULL, allow_null = TRUE)
 Other logical functions:
 \code{\link[=are_lgl_ish]{are_lgl_ish()}},
 \code{\link[=specify_lgl]{specify_lgl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lgl]{stabilize_lgl()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_lgl]{to_lgl()}},
@@ -140,6 +150,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

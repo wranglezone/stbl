@@ -15,7 +15,19 @@
     return(invisible(NULL))
   }
 
-  failures <- is.na(x)
+  # A function can't be NA, and is.na() warns on one.
+  if (is.function(x)) {
+    return(invisible(NULL))
+  }
+
+  failures <- .replace_non_stbl_error(
+    is.na(x),
+    .stop_must,
+    msg = "must support checking for {.code NA} values.",
+    x_arg = x_arg,
+    call = call,
+    subclass = "cant_check_na"
+  )
   if (any(failures)) {
     locations <- which(failures)
     .stop_must(
@@ -52,7 +64,14 @@
   max_size <- to_int_scalar(max_size, allow_null = TRUE, call = call)
   .check_x_no_more_than_y(min_size, max_size, call = call)
 
-  x_size <- vctrs::vec_size(x)
+  x_size <- .replace_non_stbl_error(
+    vctrs::vec_size(x),
+    .stop_must,
+    msg = "must have a size to check against {.arg min_size} or {.arg max_size}.",
+    x_arg = x_arg,
+    call = call,
+    subclass = "cant_check_size"
+  )
 
   min_ok <- is.null(min_size) || x_size >= min_size
   max_ok <- is.null(max_size) || x_size <= max_size
@@ -107,7 +126,15 @@
   # (only later occurrences are flagged) but works for every vector type. In
   # contrast, vctrs::vec_duplicate_detect() reports all duplicated values, not
   # just the second and subsequent repetitions.
-  locations <- which(vctrs::vec_duplicate_id(x) != seq_along(x))
+  duplicate_ids <- .replace_non_stbl_error(
+    vctrs::vec_duplicate_id(x),
+    .stop_must,
+    msg = "must support checking for duplicate elements.",
+    x_arg = x_arg,
+    call = call,
+    subclass = "cant_check_unique"
+  )
+  locations <- which(duplicate_ids != seq_along(duplicate_ids))
   if (!length(locations)) {
     return(invisible(NULL))
   }

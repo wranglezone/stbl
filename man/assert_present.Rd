@@ -56,6 +56,7 @@ stabilize_lst(list(data = mtcars), data = assert_present)
 Other list functions:
 \code{\link[=specify_lst]{specify_lst()}},
 \code{\link[=specify_lst_positional]{specify_lst_positional()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lst]{stabilize_lst()}},
 \code{\link[=stabilize_lst_positional]{stabilize_lst_positional()}},
 \code{\link[=to]{to()}},
@@ -64,6 +65,7 @@ Other list functions:
 Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

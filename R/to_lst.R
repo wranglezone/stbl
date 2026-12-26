@@ -77,17 +77,14 @@ to_lst.default <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  try_fetch(
+  .replace_non_stbl_error(
     as.list(x, ...),
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = "list",
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = "list",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
 }
 

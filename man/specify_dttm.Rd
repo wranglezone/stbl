@@ -148,6 +148,7 @@ Other datetime functions:
 \code{\link[=are_dttm_ish]{are_dttm_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dttm]{stabilize_dttm()}},
 \code{\link[=stabilize_dttm_scalar]{stabilize_dttm_scalar()}},
 \code{\link[=to]{to()}},

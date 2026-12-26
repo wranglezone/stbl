@@ -41,3 +41,15 @@
       i The C API can't determine the name of a function.
       i Pass a quosure wrapping the function instead.
 
+# .stbl_stabilize() uses x_arg, to_arg, and call when supplied (#458)
+
+    Code
+      .stbl_stabilize("a", integer(), x_arg = "my_arg", to_arg = "my_to", call = quote(
+        my_fn()))
+    Condition <stbl-error-incompatible_values-integer>
+      Error in `my_fn()`:
+      ! Can't convert `my_arg` <character> to match `my_to` <integer>.
+      x Can't convert some values due to non-numeric strings.
+      * Locations: 1
+      * Values: "a"
+

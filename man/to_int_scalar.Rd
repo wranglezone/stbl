@@ -79,6 +79,7 @@ try(to_int_scalar(1:10))
 Other integer functions:
 \code{\link[=are_int_ish]{are_int_ish()}},
 \code{\link[=specify_int]{specify_int()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_int]{stabilize_int()}},
 \code{\link[=stabilize_int_scalar]{stabilize_int_scalar()}},
 \code{\link[=to]{to()}},
@@ -88,6 +89,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

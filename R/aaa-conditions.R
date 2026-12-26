@@ -36,6 +36,30 @@ rlang::caller_env
   )
 }
 
+#' Replace errors from outside stbl with a stbl error
+#'
+#' Errors that are already stbl errors are left as they are.
+#'
+#' @param expr An expression to evaluate.
+#' @param .abort (`function`) The function that signals the replacement error,
+#'   such as `.stbl_abort()` or a wrapper around it. It must accept `parent`.
+#' @param ... Arguments passed to `.abort`. These are only evaluated if `expr`
+#'   fails.
+#' @returns The value of `expr`, or an error with the original error as its
+#'   parent.
+#' @keywords internal
+.replace_non_stbl_error <- function(expr, .abort, ...) {
+  rlang::try_fetch(
+    expr,
+    error = function(cnd) {
+      if (inherits(cnd, "stbl-error")) {
+        return(rlang::zap())
+      }
+      .abort(..., parent = cnd)
+    }
+  )
+}
+
 #' Signal a warning with standards applied
 #'
 #' @param message (`character`) The message for the new warning. Messages will
