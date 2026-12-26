@@ -179,3 +179,42 @@ test_that(".replace_non_stbl_error() rethrows only non-stbl errors (#448)", {
     "original"
   )
 })
+
+test_that(".stop_cant_convert() names the target when to_arg is supplied (#377)", {
+  expect_pkg_error_snapshot(
+    .stop_cant_convert(
+      "character",
+      "integer",
+      "my_arg",
+      rlang::current_env(),
+      to_arg = "my_to"
+    ),
+    "stbl",
+    "coerce",
+    "integer"
+  )
+})
+
+test_that(".stop_incompatible() names the target when to_arg is supplied (#377)", {
+  expect_pkg_error_snapshot(
+    .stop_incompatible(
+      c("a", "b"),
+      "character",
+      integer(),
+      c(FALSE, TRUE),
+      "some reason",
+      "my_arg",
+      rlang::current_env(),
+      to_arg = "my_to"
+    ),
+    "stbl",
+    "incompatible_values",
+    "integer"
+  )
+})
+
+test_that(".check_to_arg() returns NULL or a string, and errors otherwise (#377)", {
+  expect_null(.check_to_arg(NULL))
+  expect_identical(.check_to_arg("my_to"), "my_to")
+  expect_pkg_error_classes(.check_to_arg(1:2), "stbl", "non_scalar")
+})

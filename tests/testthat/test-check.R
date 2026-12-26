@@ -331,3 +331,7 @@ test_that(".check_unique() compares data frame rows (#448)", {
     "duplicate_elements"
   )
 })
+
+test_that(".check_na() skips functions (#noissue)", {
+  expect_null(.check_na(mean, allow_na = FALSE))
+})

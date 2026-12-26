@@ -99,3 +99,24 @@
       i This is an internal error that was detected in the stbl package.
         Please report it at <https://github.com/wranglezone/stbl/issues> with a reprex (<https://tidyverse.org/help/>) and the full backtrace.
 
+# .stop_cant_convert() names the target when to_arg is supplied (#377)
+
+    Code
+      .stop_cant_convert("character", "integer", "my_arg", rlang::current_env(),
+      to_arg = "my_to")
+    Condition <stbl-error-coerce-integer>
+      Error:
+      ! Can't convert `my_arg` <character> to match `my_to` <integer>.
+
+# .stop_incompatible() names the target when to_arg is supplied (#377)
+
+    Code
+      .stop_incompatible(c("a", "b"), "character", integer(), c(FALSE, TRUE),
+      "some reason", "my_arg", rlang::current_env(), to_arg = "my_to")
+    Condition <stbl-error-incompatible_values-integer>
+      Error:
+      ! Can't convert `my_arg` <character> to match `my_to` <integer>.
+      x Can't convert some values due to some reason.
+      * Locations: 2
+      * Values: "b"
+
