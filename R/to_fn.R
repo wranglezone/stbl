@@ -138,16 +138,13 @@ to_fn.default <- function(
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  try_fetch(
+  .replace_non_stbl_error(
     rlang::as_function(x, env = definition_env, arg = x_arg, call = call),
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = "function",
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = "function",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
 }

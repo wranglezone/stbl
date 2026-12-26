@@ -13,12 +13,15 @@ stabilize_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -29,12 +32,15 @@ stabilise_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -45,12 +51,15 @@ stabilize_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -61,12 +70,15 @@ stabilise_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -101,6 +113,13 @@ must have a spec in \code{...}.
 \item{.col_names}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{.required}
 instead.}
 
+\item{.named}{Controls the column names of \code{.x}. See \code{named} in
+\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values. This differs from \code{.named} in
+\code{\link[=stabilize_lst]{stabilize_lst()}}, whose role is filled here by \code{.extra_cols}.}
+
+\item{.unique}{(\code{logical(1)}) Should all rows in \code{.x} be distinct? Rows are
+compared after the columns are validated.}
+
 \item{.min_rows}{(\code{integer(1)}) The minimum number of rows allowed in \code{.x}.
 If \code{NULL} (default), the row count is not checked.}
 
@@ -130,6 +149,9 @@ in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
 
+\item{.to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{.x}
+is being converted to match, for use in conversion error messages.}
+
 \item{.call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
 
@@ -143,7 +165,8 @@ The validated data frame, or an error condition with classes
 
 \verb{<stbl-error>}, \verb{<stbl-condition>}, \verb{<rlang_error>}, \verb{<error>}, \verb{<condition>}, and a specific class by failure mode:
 \itemize{
-\item \verb{<stbl-error-bad_named>} when list input has unnamed elements, or when extra columns are present but \code{.extra_cols} is \code{NULL} or \code{FALSE}.
+\item \verb{<stbl-error-allowed_names>} when names are not in \code{named}.
+\item \verb{<stbl-error-bad_named>} when list input has unnamed elements, when extra columns are present but \code{.extra_cols} is \code{NULL} or \code{FALSE}, or when the column names don't satisfy \code{.named}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-bad_patterns-invalid_regex>} when a name of \code{.patterns} is not a valid regular expression.
 \item \verb{<stbl-error-bad_patterns-invalid_spec>} when an element of \code{.patterns} is not a function.
@@ -151,8 +174,10 @@ The validated data frame, or an error condition with classes
 \item \verb{<stbl-error-bad_patterns-not_list>} when \code{.patterns} is not a list.
 \item \verb{<stbl-error-bad_required>} when \code{.required} is invalid, or when \code{.extra_cols = FALSE} and a name in \code{.required} has no spec in \code{...}.
 \item \verb{<stbl-error-bad_unnamed>} when the data frame has unnamed columns.
+\item \verb{<stbl-error-cant_check_unique>} when \code{.unique = TRUE} and \code{.x} can't be checked for duplicate rows.
 \item \verb{<stbl-error-cant_stabilize_patterns>} when columns matching \code{.patterns} fail their specs.
 \item \verb{<stbl-error-coerce-data.frame>} when \code{.x} cannot be converted to a data frame.
+\item \verb{<stbl-error-duplicate_elements>} when \code{.unique = TRUE} and duplicate rows are present.
 \item \verb{<stbl-error-duplicate_names>} when the data frame has duplicate column names.
 \item \verb{<stbl-error-jagged>} when list input has incompatible element lengths for conversion to a data frame.
 \item \verb{<stbl-error-missing_cols>} when required names in \code{.col_names} are absent.
@@ -161,6 +186,7 @@ The validated data frame, or an error condition with classes
 \item \verb{<stbl-error-too_few_rows>} when the data frame has fewer than \code{.min_rows} rows.
 \item \verb{<stbl-error-too_many_rows>} when the data frame has more than \code{.max_rows} rows.
 \item \verb{<stbl-error-unnamed_spec>} when any element passed through \code{...} is unnamed.
+\item Errors from \code{named} when it is a function and a name does not satisfy it.
 \item Errors from the specs in \code{...} or \code{.extra_cols} when a column does not satisfy its spec.
 }
 }
@@ -244,6 +270,7 @@ try(
 \seealso{
 Other data frame functions:
 \code{\link[=specify_df]{specify_df()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_df]{to_df()}}
 
@@ -251,6 +278,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

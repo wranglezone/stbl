@@ -153,6 +153,7 @@ try(stabilize_3_to_5(c(1:6)))
 \seealso{
 Other double functions:
 \code{\link[=are_dbl_ish]{are_dbl_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dbl]{stabilize_dbl()}},
 \code{\link[=stabilize_dbl_scalar]{stabilize_dbl_scalar()}},
 \code{\link[=to]{to()}},

@@ -82,6 +82,7 @@ is_time_ish(list("13:20:00Z", 0, "a"))
 \seealso{
 Other time functions:
 \code{\link[=specify_time]{specify_time()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_time]{stabilize_time()}},
 \code{\link[=stabilize_time_scalar]{stabilize_time_scalar()}},
 \code{\link[=to]{to()}},

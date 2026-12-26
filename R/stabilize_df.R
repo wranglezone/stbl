@@ -1,3 +1,4 @@
+# target class: data.frame
 #' Ensure a data frame meets expectations
 #'
 #' `stabilize_df()` validates the structure and contents of a data frame. It can
@@ -26,6 +27,13 @@
 #'   - A single stabilizer function, such as a `stabilize_*` function
 #'   ([stabilize_chr()], etc) or a function produced by a `specify_*()` function
 #'   ([specify_chr()], etc), used to validate every extra column.
+#' @param .named Controls the column names of `.x`. See `named` in
+#'   [stabilize_arg()] for the accepted values. This differs from `.named` in
+#'   [stabilize_lst()], whose role is filled here by `.extra_cols`.
+#' @param .unique (`logical(1)`) Should all rows in `.x` be distinct? Rows are
+#'   compared after the columns are validated.
+#' @param .to_arg (`character(1)` or `NULL`) The name of the object that `.x`
+#'   is being converted to match, for use in conversion error messages.
 #' @param .col_names `r lifecycle::badge("deprecated")` Use `.required`
 #'   instead.
 #' @param .min_rows (`integer(1)`) The minimum number of rows allowed in `.x`.
@@ -52,7 +60,11 @@
 #'
 #' ```{r, results = "asis", echo = FALSE}
 #' .doc_errors(
-#'   .doc_err("bad_named", "when list input has unnamed elements, or when extra columns are present but `.extra_cols` is `NULL` or `FALSE`."),
+#'   .doc_err_allowed_names(),
+#'   .doc_err("bad_named", "when list input has unnamed elements, when extra columns are present but `.extra_cols` is `NULL` or `FALSE`, or when the column names don't satisfy `.named`."),
+#'   .doc_err("cant_check_unique", "when `.unique = TRUE` and `.x` can't be checked for duplicate rows."),
+#'   .doc_err("duplicate_elements", "when `.unique = TRUE` and duplicate rows are present."),
+#'   .doc_err_named_fn(),
 #'   .doc_err_null(".allow_null"),
 #'   .doc_err(c("bad_patterns", "invalid_regex"), "when a name of `.patterns` is not a valid regular expression."),
 #'   .doc_err(c("bad_patterns", "invalid_spec"), "when an element of `.patterns` is not a function."),
@@ -151,12 +163,15 @@ stabilize_df <- function(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(), # LIFECYCLE-REMOVE(.col_names)
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 ) {
@@ -191,7 +206,7 @@ stabilize_df <- function(
     return(.to_null(.x, allow_null = .allow_null, x_arg = .x_arg, call = .call))
   }
 
-  .x <- rlang::inject(to_df(!!.x, x_arg = .x_arg, call = .call))
+  .x <- to_df(.x, x_arg = .x_arg, to_arg = .to_arg, call = .call)
 
   .check_df_rows(
     .x,
@@ -233,6 +248,10 @@ stabilize_df <- function(
   for (nm in names(x_lst)) {
     .x[[nm]] <- x_lst[[nm]]
   }
+
+  .check_named(.x, named = .named, x_arg = .x_arg, call = .call)
+  # After validation, so that converted values are compared.
+  .check_unique(.x, unique = .unique, x_arg = .x_arg, call = .call)
 
   return(.x)
 }

@@ -322,3 +322,16 @@ test_that(".stabilize_names_spec() converts names (#26)", {
     "bad_named"
   )
 })
+
+test_that(".check_unique() compares data frame rows (#448)", {
+  expect_null(.check_unique(data.frame(a = 1:3), unique = TRUE))
+  expect_pkg_error_classes(
+    .check_unique(data.frame(a = c(1, 1), b = c(2, 2)), unique = TRUE),
+    "stbl",
+    "duplicate_elements"
+  )
+})
+
+test_that(".check_na() skips functions (#noissue)", {
+  expect_null(.check_na(mean, allow_na = FALSE))
+})

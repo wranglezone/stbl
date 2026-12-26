@@ -54,6 +54,8 @@
     Condition <stbl-error-coerce-factor>
       Error:
       ! Can't convert `given` <function> to <factor>.
+      Caused by error in `unique.default()`:
+      ! unique() applies only to vectors
 
 ---
 
@@ -62,6 +64,8 @@
     Condition <stbl-error-coerce-factor>
       Error in `wrapped_to_fct()`:
       ! Can't convert `val` <function> to <factor>.
+      Caused by error in `unique.default()`:
+      ! unique() applies only to vectors
 
 ---
 
@@ -70,6 +74,8 @@
     Condition <stbl-error-coerce-factor>
       Error:
       ! Can't convert `given` <data.frame> to <factor>.
+      Caused by error in `xtfrm.data.frame()`:
+      ! cannot xtfrm data frames
 
 ---
 
@@ -78,6 +84,8 @@
     Condition <stbl-error-coerce-factor>
       Error in `wrapped_to_fct()`:
       ! Can't convert `val` <data.frame> to <factor>.
+      Caused by error in `xtfrm.data.frame()`:
+      ! cannot xtfrm data frames
 
 ---
 

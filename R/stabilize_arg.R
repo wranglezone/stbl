@@ -1,3 +1,4 @@
+# target class: NA
 #' Ensure an object meets expectations
 #'
 #' @description `stabilize_arg()` is used by other functions such as
@@ -18,6 +19,9 @@
 #' ```{r, results = "asis", echo = FALSE}
 #' .doc_errors(
 #'   .doc_err_allowed_names(),
+#'   .doc_err("cant_check_na", "when `allow_na = FALSE` and `x` can't be checked for `NA` values."),
+#'   .doc_err("cant_check_size", "when `min_size` or `max_size` is supplied to [stabilize_arg()] and `x` has no size (for example, a function)."),
+#'   .doc_err("cant_check_unique", "when `unique = TRUE` and `x` can't be checked for duplicates in [stabilize_arg()] (for example, a function)."),
 #'   .doc_err_empty("stabilize_arg_scalar"),
 #'   .doc_err_na(),
 #'   .doc_err_named(),

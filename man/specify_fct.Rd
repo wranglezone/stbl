@@ -106,6 +106,7 @@ try(stabilize_lowercase_letter("A"))
 \seealso{
 Other factor functions:
 \code{\link[=are_fct_ish]{are_fct_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_fct]{stabilize_fct()}},
 \code{\link[=stabilize_fct_scalar]{stabilize_fct_scalar()}},
 \code{\link[=to]{to()}},

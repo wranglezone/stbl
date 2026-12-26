@@ -142,3 +142,18 @@ test_that("to_df() passes used dots to as.data.frame() (#444)", {
   )
   expect_identical(to_df(list(), stringsAsFactors = TRUE), data.frame())
 })
+
+test_that("to() names a data frame column after the variable (#462)", {
+  chr <- c("a", "b")
+  expect_identical(to(chr, data.frame()), data.frame(chr = chr))
+  expect_pkg_error_classes(
+    to(c("a", "b"), data.frame()),
+    "stbl",
+    "coerce",
+    "data.frame"
+  )
+  expect_identical(
+    to_df(c("a", "b"), x_arg = "given"),
+    data.frame(given = c("a", "b"))
+  )
+})

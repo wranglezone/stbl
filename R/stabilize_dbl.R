@@ -1,3 +1,4 @@
+# target class: double
 #' Convert to double with additional checks
 #'
 #' Compared to [to_dbl()], `stabilize_dbl()` checks more details, but is slower.
@@ -67,6 +68,7 @@ stabilize_dbl <- function(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -92,6 +94,7 @@ stabilize_dbl <- function(
     min_size = min_size,
     max_size = max_size,
     unique = unique,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,
@@ -170,6 +173,7 @@ stabilize_dbl_scalar <- function(
   allowed_values = NULL,
   multiple_of = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -193,6 +197,7 @@ stabilize_dbl_scalar <- function(
     allow_zero_length = allow_zero_length,
     allow_na = allow_na,
     named = named,
+    to_arg = to_arg,
     x_arg = x_arg,
     call = call,
     x_class = x_class,

@@ -72,6 +72,7 @@ try(to_time_scalar(c("13:20:00Z", "14:20:00Z")))
 Other time functions:
 \code{\link[=are_time_ish]{are_time_ish()}},
 \code{\link[=specify_time]{specify_time()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_time]{stabilize_time()}},
 \code{\link[=stabilize_time_scalar]{stabilize_time_scalar()}},
 \code{\link[=to]{to()}},
@@ -81,6 +82,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

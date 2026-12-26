@@ -56,6 +56,7 @@ is_chr_ish(list("a", 1, list(1, 2)))
 \seealso{
 Other character functions:
 \code{\link[=specify_chr]{specify_chr()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_chr]{stabilize_chr()}},
 \code{\link[=stabilize_chr_scalar]{stabilize_chr_scalar()}},
 \code{\link[=to]{to()}},

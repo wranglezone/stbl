@@ -166,6 +166,7 @@ try(to_dur(c("P1D", "not-a-duration")))
 Other duration functions:
 \code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},
 \code{\link[=to]{to()}},
@@ -175,6 +176,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

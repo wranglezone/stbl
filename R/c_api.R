@@ -6,7 +6,8 @@
 
 #' Call the C routine to convert a vector to another type
 #'
-#' @param args (`list` or `NULL`) Extra named arguments forwarded to [to()].
+#' @param args (`list` or `NULL`) Extra named arguments forwarded to [to()] or
+#'   [stabilize()].
 #' @inheritParams .shared-params
 #'
 #' @returns `.x_to_y()`: A list with two elements: `result`, the converted
@@ -459,4 +460,18 @@
   call = NULL
 ) {
   .Call(stbl_to, x, to, args, x_arg, to_arg, call)
+}
+
+# stbl_stabilize ----
+
+#' @rdname c_x_to_y
+.stbl_stabilize <- function(
+  x,
+  to,
+  args = NULL,
+  x_arg = NULL,
+  to_arg = NULL,
+  call = NULL
+) {
+  .Call(stbl_stabilize, x, to, args, x_arg, to_arg, call)
 }

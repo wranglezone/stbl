@@ -161,6 +161,20 @@ extern SEXP (*stbl_reconcile)(SEXP);
  */
 extern SEXP (*stbl_to)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
 
+/* stabilize
+ *
+ * stbl_stabilize(x, to, args, x_arg, to_arg, call) converts `x` to the type of
+ * `to` and checks the result, like the R-level stbl::stabilize(). The arguments
+ * are those of stbl_to(), except that `args` holds the extra arguments of
+ * stabilize(), including `allow_null` and `allow_na` (for example,
+ * list(max_characters = 10L, allow_na = FALSE)).
+ *
+ * Conversion and checks happen in the R-level stabilize(), so results and
+ * errors match it. As with stbl_to(), a bare function `x` with
+ * `coerce_function = TRUE` raises <stbl-error-coerce-character>.
+ */
+extern SEXP (*stbl_stabilize)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
+
 void stbl_init_api(void);
 
 #endif /* STBL_API_H */

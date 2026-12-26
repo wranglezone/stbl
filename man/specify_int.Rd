@@ -153,6 +153,7 @@ try(stabilize_3_to_5(c(1:6)))
 \seealso{
 Other integer functions:
 \code{\link[=are_int_ish]{are_int_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_int]{stabilize_int()}},
 \code{\link[=stabilize_int_scalar]{stabilize_int_scalar()}},
 \code{\link[=to]{to()}},

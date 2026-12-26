@@ -151,3 +151,35 @@
       ! `allow_null` must be a single <logical>.
       x `allow_null` has 2 values.
 
+# stabilize_arg() rethrows errors from is.na() (#448)
+
+    Code
+      stabilize_arg(x, allow_na = FALSE)
+    Condition <stbl-error-cant_check_na>
+      Error:
+      ! `x` must support checking for `NA` values.
+      Caused by error in `is.na.stbl_test_bad_na()`:
+      ! No NAs here.
+
+# stabilize_arg() rethrows errors from vec_size() (#448)
+
+    Code
+      stabilize_arg(mean, max_size = 1)
+    Condition <stbl-error-cant_check_size>
+      Error:
+      ! `mean` must have a size to check against `min_size` or `max_size`.
+      Caused by error in `vctrs::vec_size()`:
+      ! `x` must be a vector, not a function.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+
+# stabilize_arg() rethrows errors from vec_duplicate_id() (#448)
+
+    Code
+      stabilize_arg(mean, unique = TRUE)
+    Condition <stbl-error-cant_check_unique>
+      Error:
+      ! `mean` must support checking for duplicate elements.
+      Caused by error in `vec_size()`:
+      ! `x` must be a vector, not a function.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+

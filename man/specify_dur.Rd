@@ -121,6 +121,7 @@ try(stabilize_short("P2D"))
 \seealso{
 Other duration functions:
 \code{\link[=are_dur_ish]{are_dur_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},
 \code{\link[=to]{to()}},

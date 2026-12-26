@@ -262,6 +262,7 @@ to("2024-01-01T12:00:00Z", as.POSIXct("2024-01-01", tz = "UTC"))
 Other character functions:
 \code{\link[=are_chr_ish]{are_chr_ish()}},
 \code{\link[=specify_chr]{specify_chr()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_chr]{stabilize_chr()}},
 \code{\link[=stabilize_chr_scalar]{stabilize_chr_scalar()}},
 \code{\link[=to_chr]{to_chr()}},
@@ -270,6 +271,7 @@ Other character functions:
 Other double functions:
 \code{\link[=are_dbl_ish]{are_dbl_ish()}},
 \code{\link[=specify_dbl]{specify_dbl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dbl]{stabilize_dbl()}},
 \code{\link[=stabilize_dbl_scalar]{stabilize_dbl_scalar()}},
 \code{\link[=to_dbl]{to_dbl()}},
@@ -278,6 +280,7 @@ Other double functions:
 Other integer functions:
 \code{\link[=are_int_ish]{are_int_ish()}},
 \code{\link[=specify_int]{specify_int()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_int]{stabilize_int()}},
 \code{\link[=stabilize_int_scalar]{stabilize_int_scalar()}},
 \code{\link[=to_int]{to_int()}},
@@ -286,6 +289,7 @@ Other integer functions:
 Other logical functions:
 \code{\link[=are_lgl_ish]{are_lgl_ish()}},
 \code{\link[=specify_lgl]{specify_lgl()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lgl]{stabilize_lgl()}},
 \code{\link[=stabilize_lgl_scalar]{stabilize_lgl_scalar()}},
 \code{\link[=to_lgl]{to_lgl()}},
@@ -294,6 +298,7 @@ Other logical functions:
 Other factor functions:
 \code{\link[=are_fct_ish]{are_fct_ish()}},
 \code{\link[=specify_fct]{specify_fct()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_fct]{stabilize_fct()}},
 \code{\link[=stabilize_fct_scalar]{stabilize_fct_scalar()}},
 \code{\link[=to_fct]{to_fct()}},
@@ -301,18 +306,21 @@ Other factor functions:
 
 Other function functions:
 \code{\link[=are_fn_ish]{are_fn_ish()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=to_fn]{to_fn()}}
 
 Other list functions:
 \code{\link[=assert_present]{assert_present()}},
 \code{\link[=specify_lst]{specify_lst()}},
 \code{\link[=specify_lst_positional]{specify_lst_positional()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_lst]{stabilize_lst()}},
 \code{\link[=stabilize_lst_positional]{stabilize_lst_positional()}},
 \code{\link[=to_lst]{to_lst()}}
 
 Other data frame functions:
 \code{\link[=specify_df]{specify_df()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_df]{stabilize_df()}},
 \code{\link[=to_df]{to_df()}}
 
@@ -320,6 +328,7 @@ Other date functions:
 \code{\link[=are_date_ish]{are_date_ish()}},
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=specify_date]{specify_date()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_date]{stabilize_date()}},
 \code{\link[=stabilize_date_scalar]{stabilize_date_scalar()}},
 \code{\link[=to_date]{to_date()}},
@@ -330,6 +339,7 @@ Other datetime functions:
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
 \code{\link[=specify_dttm]{specify_dttm()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dttm]{stabilize_dttm()}},
 \code{\link[=stabilize_dttm_scalar]{stabilize_dttm_scalar()}},
 \code{\link[=to_dttm]{to_dttm()}},
@@ -338,6 +348,7 @@ Other datetime functions:
 Other time functions:
 \code{\link[=are_time_ish]{are_time_ish()}},
 \code{\link[=specify_time]{specify_time()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_time]{stabilize_time()}},
 \code{\link[=stabilize_time_scalar]{stabilize_time_scalar()}},
 \code{\link[=to_time]{to_time()}},
@@ -346,6 +357,7 @@ Other time functions:
 Other duration functions:
 \code{\link[=are_dur_ish]{are_dur_ish()}},
 \code{\link[=specify_dur]{specify_dur()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dur]{stabilize_dur()}},
 \code{\link[=stabilize_dur_scalar]{stabilize_dur_scalar()}},
 \code{\link[=to_dur]{to_dur()}},

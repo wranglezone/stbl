@@ -384,17 +384,14 @@ to_character <- to_chr
   call = caller_env(),
   x_class = object_type(x)
 ) {
-  try_fetch(
+  .replace_non_stbl_error(
     .copy_names(as.character(x), x),
-    error = function(cnd) {
-      .stop_cant_convert(
-        from_class = x_class,
-        to_class = "character",
-        x_arg = x_arg,
-        to_arg = to_arg,
-        call = call
-      )
-    }
+    .stop_cant_convert,
+    from_class = x_class,
+    to_class = "character",
+    x_arg = x_arg,
+    to_arg = to_arg,
+    call = call
   )
 }
 

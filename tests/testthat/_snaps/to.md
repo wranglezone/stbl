@@ -5,6 +5,8 @@
     Condition
       Error:
       ! Can't convert `1L` <integer> to match `mean` <function>.
+      Caused by error:
+      ! Can't convert `1L`, an integer vector, to a function.
 
 # to() names both sides of a stbl-handled conversion (#371, #377)
 
@@ -46,6 +48,8 @@
     Condition <stbl-error-coerce-raw>
       Error:
       ! Can't convert `x` <integer> to match `proto` <raw>.
+      Caused by error:
+      ! Can't convert `x` <integer> to match type of `proto` <raw>.
 
 ---
 
@@ -54,6 +58,8 @@
     Condition <stbl-error-coerce-raw>
       Error:
       ! Can't convert `x` <integer> to match `y` <raw>.
+      Caused by error:
+      ! Can't convert `x` <integer> to match type of `y` <raw>.
 
 # to() rejects a non-scalar to_arg (#371)
 

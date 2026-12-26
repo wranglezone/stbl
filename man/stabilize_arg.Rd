@@ -81,6 +81,9 @@ the original class.}
 \item \verb{<stbl-error-bad_na>} for \code{NA} values when \code{allow_na = FALSE}.
 \item \verb{<stbl-error-bad_named>} when the presence of names doesn't match \code{named}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{allow_null = FALSE}.
+\item \verb{<stbl-error-cant_check_na>} when \code{allow_na = FALSE} and \code{x} can't be checked for \code{NA} values.
+\item \verb{<stbl-error-cant_check_size>} when \code{min_size} or \code{max_size} is supplied to \code{\link[=stabilize_arg]{stabilize_arg()}} and \code{x} has no size (for example, a function).
+\item \verb{<stbl-error-cant_check_unique>} when \code{unique = TRUE} and \code{x} can't be checked for duplicates in \code{\link[=stabilize_arg]{stabilize_arg()}} (for example, a function).
 \item \verb{<stbl-error-duplicate_elements>} when \code{unique = TRUE} and duplicates are present in \code{\link[=stabilize_arg]{stabilize_arg()}}.
 \item \verb{<stbl-error-non_scalar>} for non-scalar vectors in \code{\link[=stabilize_arg_scalar]{stabilize_arg_scalar()}}.
 \item \verb{<stbl-error-size_too_large>} when the vector is longer than \code{max_size} in \code{\link[=stabilize_arg]{stabilize_arg()}}.
@@ -117,6 +120,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_chr]{stabilize_chr()}},

@@ -23,6 +23,7 @@ stabilize_dttm(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -43,6 +44,7 @@ stabilise_dttm(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -63,6 +65,7 @@ stabilize_datetime(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -83,6 +86,7 @@ stabilise_datetime(
   allowed_values = NULL,
   accepted_datetime_formats = locale_datetime_formats(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -148,6 +152,11 @@ in error messages. The automatic value will work in most cases, or pass it
 through from higher-level functions to make error messages clearer in
 unexported functions.}
 
+\item{to_arg}{(\code{character(1)} or \code{NULL}) The name of the object that \code{x} is
+being converted to match, for use in error messages. When \code{NULL}, error
+messages describe only \code{x}. When supplied, conversion failure messages name
+both \code{x_arg} and \code{to_arg}.}
+
 \item{call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}
 
@@ -209,6 +218,7 @@ Other datetime functions:
 \code{\link[=locale_datetime_formats]{locale_datetime_formats()}},
 \code{\link[=resolve_tz]{resolve_tz()}},
 \code{\link[=specify_dttm]{specify_dttm()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_dttm_scalar]{stabilize_dttm_scalar()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_dttm]{to_dttm()}},
@@ -218,6 +228,7 @@ Other stabilization functions:
 \code{\link[=assert_contains]{assert_contains()}},
 \code{\link[=assert_not]{assert_not()}},
 \code{\link[=assert_present]{assert_present()}},
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_all_of]{stabilize_all_of()}},
 \code{\link[=stabilize_any_of]{stabilize_any_of()}},
 \code{\link[=stabilize_arg]{stabilize_arg()}},

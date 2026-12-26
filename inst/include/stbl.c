@@ -89,6 +89,8 @@ SEXP (*stbl_check_range_dbl)(SEXP, SEXP, SEXP, SEXP) = NULL;
 SEXP (*stbl_reconcile)(SEXP)                         = NULL;
 /* to */
 SEXP (*stbl_to)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP) = NULL;
+/* stabilize */
+SEXP (*stbl_stabilize)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP) = NULL;
 
 void stbl_init_api(void) {
   /* chr -> * */
@@ -180,4 +182,6 @@ void stbl_init_api(void) {
   stbl_reconcile       = (SEXP (*)(SEXP))             R_GetCCallable("stbl", "stbl_reconcile");
   /* to */
   stbl_to              = (SEXP (*)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_to");
+  /* stabilize */
+  stbl_stabilize       = (SEXP (*)(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP)) R_GetCCallable("stbl", "stbl_stabilize");
 }

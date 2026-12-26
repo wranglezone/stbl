@@ -1,3 +1,4 @@
+# target class: NA
 #' Try to convert or validate x as all of several specs
 #'
 #' `stabilize_all_of()` validates and converts `x` by applying every function in

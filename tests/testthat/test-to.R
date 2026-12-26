@@ -317,7 +317,7 @@ test_that("to() converts list to data frame (#182)", {
 test_that("to() converts vector to data frame (#182)", {
   given <- c("a", "b", "c")
   result <- to(given, data.frame())
-  expected <- data.frame(x = c("a", "b", "c"), stringsAsFactors = FALSE)
+  expected <- data.frame(given = c("a", "b", "c"))
   expect_identical(result, expected)
 })
 

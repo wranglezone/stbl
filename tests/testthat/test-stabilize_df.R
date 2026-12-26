@@ -23,7 +23,7 @@ test_that("stabilize_df() errors for non-convertible input (#142, #377)", {
     "data.frame"
   )
   expect_pkg_error_snapshot(
-    wrapped_stabilize_df("not a data frame"),
+    wrapped_stabilize_df(mean),
     "stbl",
     "coerce",
     "data.frame"
@@ -306,6 +306,7 @@ test_that("stabilise_data_frame() exists (#142)", {
 
 # LIFECYCLE-REMOVE(.col_names)
 test_that("stabilize_df() deprecates .col_names (#291)", {
+  skip_on_covr()
   lifecycle::expect_deprecated(
     stabilize_df(data.frame(a = 1L), .col_names = "a", .extra_cols = TRUE),
     ".col_names"
@@ -387,5 +388,61 @@ test_that("stabilize_df() applies .patterns to columns (#292)", {
     "stbl",
     "bad_patterns",
     "not_list"
+  )
+})
+
+test_that("stabilize_df() accepts .to_arg (#459)", {
+  expect_pkg_error_snapshot(
+    stabilize_df(sum, .to_arg = "target"),
+    "stbl",
+    "coerce",
+    "data.frame"
+  )
+})
+
+test_that("stabilize_df() checks column names with .named (#448)", {
+  df <- data.frame(a = 1)
+  expect_identical(stabilize_df(df, .named = "a", .extra_cols = TRUE), df)
+  expect_pkg_error_classes(
+    stabilize_df(df, .named = "b", .extra_cols = TRUE),
+    "stbl",
+    "allowed_names"
+  )
+})
+
+test_that("stabilize_df() checks for distinct rows with .unique (#448)", {
+  df <- data.frame(a = c(1, 2), b = c(1, 2), c = c(1, 2))
+  expect_identical(stabilize_df(df, .unique = TRUE, .extra_cols = TRUE), df)
+  same_cols <- data.frame(a = 1:2, b = 1:2)
+  expect_identical(
+    stabilize_df(same_cols, .unique = TRUE, .extra_cols = TRUE),
+    same_cols
+  )
+  expect_pkg_error_snapshot(
+    stabilize_df(
+      data.frame(a = c("1", "01")),
+      a = stabilize_int,
+      .unique = TRUE
+    ),
+    "stbl",
+    "duplicate_elements"
+  )
+})
+
+test_that("stabilize_df() converts named vectors, like to_df() (#462)", {
+  chr <- c("a", "b")
+  expect_identical(
+    stabilize_df(chr, chr = stabilize_chr),
+    data.frame(chr = chr)
+  )
+  expect_identical(
+    specify_df(.extra_cols = TRUE)(chr),
+    data.frame(chr = chr)
+  )
+  expect_pkg_error_classes(
+    stabilize_df(c("a", "b"), .extra_cols = TRUE),
+    "stbl",
+    "coerce",
+    "data.frame"
   )
 })

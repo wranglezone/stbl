@@ -44,6 +44,8 @@ specify_df <- function(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(), # LIFECYCLE-REMOVE(.col_names)
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
@@ -87,6 +89,8 @@ specify_df <- function(
           } else {
             lifecycle::deprecated()
           },
+          .named = .named,
+          .unique = .unique,
           .min_rows = .min_rows,
           .max_rows = .max_rows,
           .allow_null = .allow_null,

@@ -10,6 +10,8 @@ specify_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
@@ -22,6 +24,8 @@ specify_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
@@ -56,6 +60,13 @@ must have a spec in \code{...}.
 
 \item{.col_names}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{.required}
 instead.}
+
+\item{.named}{Controls the column names of \code{.x}. See \code{named} in
+\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values. This differs from \code{.named} in
+\code{\link[=stabilize_lst]{stabilize_lst()}}, whose role is filled here by \code{.extra_cols}.}
+
+\item{.unique}{(\code{logical(1)}) Should all rows in \code{.x} be distinct? Rows are
+compared after the columns are validated.}
 
 \item{.min_rows}{(\code{integer(1)}) The minimum number of rows allowed in \code{.x}.
 If \code{NULL} (default), the row count is not checked.}
@@ -120,6 +131,7 @@ try(stabilize_person_df3(data.frame(name = "Alice", card = 1L)))
 }
 \seealso{
 Other data frame functions:
+\code{\link[=stabilize]{stabilize()}},
 \code{\link[=stabilize_df]{stabilize_df()}},
 \code{\link[=to]{to()}},
 \code{\link[=to_df]{to_df()}}

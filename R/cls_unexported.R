@@ -63,6 +63,7 @@
   unique = FALSE,
   named = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -74,6 +75,7 @@
       x,
       allow_null = allow_null,
       !!!to_cls_args,
+      to_arg = to_arg,
       x_arg = x_arg,
       call = call,
       x_class = x_class
@@ -124,6 +126,7 @@
   allow_na = TRUE,
   named = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 ) {
@@ -138,6 +141,7 @@
       allow_null = allow_null,
       allow_zero_length = allow_zero_length,
       !!!to_cls_scalar_args,
+      to_arg = to_arg,
       x_arg = x_arg,
       call = call,
       x_class = x_class

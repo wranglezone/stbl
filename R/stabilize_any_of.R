@@ -1,3 +1,4 @@
+# target class: NA
 #' Try to convert or validate x as one of several types
 #'
 #' @description `stabilize_any_of()` attempts to validate and convert `x` using
