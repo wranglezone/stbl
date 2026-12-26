@@ -17,7 +17,7 @@ stabilize_df()."><meta property="og:image" content="https://stbl.wrangle.zone/lo
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,12 +64,15 @@ the row count is within specified bounds. <code>stabilise_df()</code>,
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span>,</span>
+<span>  .to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -80,12 +83,15 @@ the row count is within specified bounds. <code>stabilise_df()</code>,
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span>,</span>
+<span>  .to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -96,12 +102,15 @@ the row count is within specified bounds. <code>stabilise_df()</code>,
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span>,</span>
+<span>  .to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -112,12 +121,15 @@ the row count is within specified bounds. <code>stabilise_df()</code>,
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span>,</span>
+<span>  .to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -164,6 +176,17 @@ must have a spec in <code>...</code>.</p></li>
 instead.</p></dd>
 
 
+<dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
+<dd><p>Controls the column names of <code>.x</code>. See <code>named</code> in
+<code><a href="stabilize_arg.html">stabilize_arg()</a></code> for the accepted values. This differs from <code>.named</code> in
+<code><a href="stabilize_lst.html">stabilize_lst()</a></code>, whose role is filled here by <code>.extra_cols</code>.</p></dd>
+
+
+<dt id="arg--unique">.unique<a class="anchor" aria-label="anchor" href="#arg--unique"></a></dt>
+<dd><p>(<code>logical(1)</code>) Should all rows in <code>.x</code> be distinct? Rows are
+compared after the columns are validated.</p></dd>
+
+
 <dt id="arg--min-rows">.min_rows<a class="anchor" aria-label="anchor" href="#arg--min-rows"></a></dt>
 <dd><p>(<code>integer(1)</code>) The minimum number of rows allowed in <code>.x</code>.
 If <code>NULL</code> (default), the row count is not checked.</p></dd>
@@ -204,6 +227,11 @@ through from higher-level functions to make error messages clearer in
 unexported functions.</p></dd>
 
 
+<dt id="arg--to-arg">.to_arg<a class="anchor" aria-label="anchor" href="#arg--to-arg"></a></dt>
+<dd><p>(<code>character(1)</code> or <code>NULL</code>) The name of the object that <code>.x</code>
+is being converted to match, for use in conversion error messages.</p></dd>
+
+
 <dt id="arg--call">.call<a class="anchor" aria-label="anchor" href="#arg--call"></a></dt>
 <dd><p><code>(environment)</code> The execution environment to mention as the
 source of error messages.</p></dd>
@@ -219,7 +247,8 @@ the original class.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The validated data frame, or an error condition with classes</p>
-<p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-bad_named&gt;</code> when list input has unnamed elements, or when extra columns are present but <code>.extra_cols</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
+<p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-allowed_names&gt;</code> when names are not in <code>named</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_named&gt;</code> when list input has unnamed elements, when extra columns are present but <code>.extra_cols</code> is <code>NULL</code> or <code>FALSE</code>, or when the column names don't satisfy <code>.named</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_null&gt;</code> for <code>NULL</code> values when <code>.allow_null = FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_regex&gt;</code> when a name of <code>.patterns</code> is not a valid regular expression.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_spec&gt;</code> when an element of <code>.patterns</code> is not a function.</p></li>
@@ -227,8 +256,10 @@ the original class.</p></dd>
 <li><p><code>&lt;stbl-error-bad_patterns-not_list&gt;</code> when <code>.patterns</code> is not a list.</p></li>
 <li><p><code>&lt;stbl-error-bad_required&gt;</code> when <code>.required</code> is invalid, or when <code>.extra_cols = FALSE</code> and a name in <code>.required</code> has no spec in <code>...</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_unnamed&gt;</code> when the data frame has unnamed columns.</p></li>
+<li><p><code>&lt;stbl-error-cant_check_unique&gt;</code> when <code>.unique = TRUE</code> and <code>.x</code> can't be checked for duplicate rows.</p></li>
 <li><p><code>&lt;stbl-error-cant_stabilize_patterns&gt;</code> when columns matching <code>.patterns</code> fail their specs.</p></li>
 <li><p><code>&lt;stbl-error-coerce-data.frame&gt;</code> when <code>.x</code> cannot be converted to a data frame.</p></li>
+<li><p><code>&lt;stbl-error-duplicate_elements&gt;</code> when <code>.unique = TRUE</code> and duplicate rows are present.</p></li>
 <li><p><code>&lt;stbl-error-duplicate_names&gt;</code> when the data frame has duplicate column names.</p></li>
 <li><p><code>&lt;stbl-error-jagged&gt;</code> when list input has incompatible element lengths for conversion to a data frame.</p></li>
 <li><p><code>&lt;stbl-error-missing_cols&gt;</code> when required names in <code>.col_names</code> are absent.</p></li>
@@ -237,18 +268,21 @@ the original class.</p></dd>
 <li><p><code>&lt;stbl-error-too_few_rows&gt;</code> when the data frame has fewer than <code>.min_rows</code> rows.</p></li>
 <li><p><code>&lt;stbl-error-too_many_rows&gt;</code> when the data frame has more than <code>.max_rows</code> rows.</p></li>
 <li><p><code>&lt;stbl-error-unnamed_spec&gt;</code> when any element passed through <code>...</code> is unnamed.</p></li>
+<li><p>Errors from <code>named</code> when it is a function and a name does not satisfy it.</p></li>
 <li><p>Errors from the specs in <code>...</code> or <code>.extra_cols</code> when a column does not satisfy its spec.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other data frame functions:
 <code><a href="specify_df.html">specify_df()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="to.html">to()</a></code>,
 <code><a href="to_df.html">to_df()</a></code></p>
 <p>Other stabilization functions:
 <code><a href="assert_contains.html">assert_contains()</a></code>,
 <code><a href="assert_not.html">assert_not()</a></code>,
 <code><a href="assert_present.html">assert_present()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_all_of.html">stabilize_all_of()</a></code>,
 <code><a href="stabilize_any_of.html">stabilize_any_of()</a></code>,
 <code><a href="stabilize_arg.html">stabilize_arg()</a></code>,

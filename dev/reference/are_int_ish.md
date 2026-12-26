@@ -74,6 +74,7 @@ for the entire vector.
 
 Other integer functions:
 [`specify_int()`](https://stbl.wrangle.zone/dev/reference/specify_int.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_int()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md),
 [`stabilize_int_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_int_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

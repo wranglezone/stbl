@@ -57,6 +57,7 @@ an error condition with classes
 Other date functions:
 [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`specify_date()`](https://stbl.wrangle.zone/dev/reference/specify_date.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
 [`stabilize_date_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_date_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
@@ -67,6 +68,7 @@ Other datetime functions:
 [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
 [`resolve_tz()`](https://stbl.wrangle.zone/dev/reference/resolve_tz.md),
 [`specify_dttm()`](https://stbl.wrangle.zone/dev/reference/specify_dttm.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
 [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

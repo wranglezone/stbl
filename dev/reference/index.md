@@ -1,9 +1,12 @@
 # Package index
 
-## to
+## .to
 
 - [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) : Convert a
   value to a target type
+- [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  [`stabilise()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  : Convert a value to a target type with additional checks
 
 ## character vectors
 
@@ -107,6 +110,9 @@
   [`specify_integer()`](https://stbl.wrangle.zone/dev/reference/specify_int.md)
   [`specify_integer_scalar()`](https://stbl.wrangle.zone/dev/reference/specify_int.md)
   : Create a specified integer stabilizer function
+- [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  [`stabilise()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  : Convert a value to a target type with additional checks
 - [`stabilize_int()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md)
   [`stabilize_integer()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md)
   [`stabilise_int()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md)

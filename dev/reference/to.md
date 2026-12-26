@@ -300,6 +300,7 @@ fallback.
 Other character functions:
 [`are_chr_ish()`](https://stbl.wrangle.zone/dev/reference/are_chr_ish.md),
 [`specify_chr()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
 [`stabilize_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr_scalar.md),
 [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md),
@@ -308,6 +309,7 @@ Other character functions:
 Other double functions:
 [`are_dbl_ish()`](https://stbl.wrangle.zone/dev/reference/are_dbl_ish.md),
 [`specify_dbl()`](https://stbl.wrangle.zone/dev/reference/specify_dbl.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
 [`stabilize_dbl_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl_scalar.md),
 [`to_dbl()`](https://stbl.wrangle.zone/dev/reference/to_dbl.md),
@@ -316,6 +318,7 @@ Other double functions:
 Other integer functions:
 [`are_int_ish()`](https://stbl.wrangle.zone/dev/reference/are_int_ish.md),
 [`specify_int()`](https://stbl.wrangle.zone/dev/reference/specify_int.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_int()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md),
 [`stabilize_int_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_int_scalar.md),
 [`to_int()`](https://stbl.wrangle.zone/dev/reference/to_int.md),
@@ -324,6 +327,7 @@ Other integer functions:
 Other logical functions:
 [`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md),
 [`specify_lgl()`](https://stbl.wrangle.zone/dev/reference/specify_lgl.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lgl()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl.md),
 [`stabilize_lgl_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl_scalar.md),
 [`to_lgl()`](https://stbl.wrangle.zone/dev/reference/to_lgl.md),
@@ -332,6 +336,7 @@ Other logical functions:
 Other factor functions:
 [`are_fct_ish()`](https://stbl.wrangle.zone/dev/reference/are_fct_ish.md),
 [`specify_fct()`](https://stbl.wrangle.zone/dev/reference/specify_fct.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_fct()`](https://stbl.wrangle.zone/dev/reference/stabilize_fct.md),
 [`stabilize_fct_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_fct_scalar.md),
 [`to_fct()`](https://stbl.wrangle.zone/dev/reference/to_fct.md),
@@ -339,18 +344,21 @@ Other factor functions:
 
 Other function functions:
 [`are_fn_ish()`](https://stbl.wrangle.zone/dev/reference/are_fn_ish.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`to_fn()`](https://stbl.wrangle.zone/dev/reference/to_fn.md)
 
 Other list functions:
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
 [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md),
 [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
 [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
 [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md)
 
 Other data frame functions:
 [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
 [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
 
@@ -358,6 +366,7 @@ Other date functions:
 [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`specify_date()`](https://stbl.wrangle.zone/dev/reference/specify_date.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
 [`stabilize_date_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_date_scalar.md),
 [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
@@ -368,6 +377,7 @@ Other datetime functions:
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`resolve_tz()`](https://stbl.wrangle.zone/dev/reference/resolve_tz.md),
 [`specify_dttm()`](https://stbl.wrangle.zone/dev/reference/specify_dttm.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
 [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
 [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
@@ -376,6 +386,7 @@ Other datetime functions:
 Other time functions:
 [`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
 [`specify_time()`](https://stbl.wrangle.zone/dev/reference/specify_time.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md),
 [`stabilize_time_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_time_scalar.md),
 [`to_time()`](https://stbl.wrangle.zone/dev/reference/to_time.md),
@@ -384,6 +395,7 @@ Other time functions:
 Other duration functions:
 [`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md),
 [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dur()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur.md),
 [`stabilize_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur_scalar.md),
 [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md),
@@ -406,7 +418,7 @@ to(c("a", "b"), factor(levels = c("a", "b", "c")))
 to("mean", mean)
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x5600b6ba8e20>
+#> <bytecode: 0x55c29637c7a0>
 #> <environment: namespace:base>
 to("2024-01-01", as.Date("2024-01-01"))
 #> [1] "2024-01-01"

@@ -118,6 +118,7 @@ provide additional context or functionality.
 
 Other logical functions:
 [`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lgl()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl.md),
 [`stabilize_lgl_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

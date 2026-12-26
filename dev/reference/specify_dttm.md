@@ -190,6 +190,7 @@ Other datetime functions:
 [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
 [`locale_datetime_formats()`](https://stbl.wrangle.zone/dev/reference/locale_datetime_formats.md),
 [`resolve_tz()`](https://stbl.wrangle.zone/dev/reference/resolve_tz.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
 [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

@@ -127,6 +127,16 @@ stabilize_arg_scalar(
 
 - `<stbl-error-bad_null>` for `NULL` values when `allow_null = FALSE`.
 
+- `<stbl-error-cant_check_na>` when `allow_na = FALSE` and `x` can't be
+  checked for `NA` values.
+
+- `<stbl-error-cant_check_size>` when `min_size` or `max_size` is
+  supplied to `stabilize_arg()` and `x` has no size (for example, a
+  function).
+
+- `<stbl-error-cant_check_unique>` when `unique = TRUE` and `x` can't be
+  checked for duplicates in `stabilize_arg()` (for example, a function).
+
 - `<stbl-error-duplicate_elements>` when `unique = TRUE` and duplicates
   are present in `stabilize_arg()`.
 
@@ -151,6 +161,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),

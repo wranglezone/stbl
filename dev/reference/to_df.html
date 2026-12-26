@@ -11,7 +11,7 @@ signaled. to_data_frame() is a synonym of to_df()."><meta property="og:image" co
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -132,15 +132,23 @@ the original class.</p></dd>
 <li><p><code>&lt;stbl-error-jagged&gt;</code> when a list has incompatible element lengths.</p></li>
 </ul></div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Vectors are converted to a one-column data frame named <code>x_arg</code> when <code>x_arg</code>
+is a syntactic name, as it is when <code>x</code> is a variable. Other vectors, such as
+literal values, are an error.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other data frame functions:
 <code><a href="specify_df.html">specify_df()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_df.html">stabilize_df()</a></code>,
 <code><a href="to.html">to()</a></code></p>
 <p>Other stabilization functions:
 <code><a href="assert_contains.html">assert_contains()</a></code>,
 <code><a href="assert_not.html">assert_not()</a></code>,
 <code><a href="assert_present.html">assert_present()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_all_of.html">stabilize_all_of()</a></code>,
 <code><a href="stabilize_any_of.html">stabilize_any_of()</a></code>,
 <code><a href="stabilize_arg.html">stabilize_arg()</a></code>,

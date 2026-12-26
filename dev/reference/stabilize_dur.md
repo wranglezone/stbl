@@ -23,6 +23,7 @@ stabilize_dur(
   max_value = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -41,6 +42,7 @@ stabilise_dur(
   max_value = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -59,6 +61,7 @@ stabilize_duration(
   max_value = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -77,6 +80,7 @@ stabilise_duration(
   max_value = NULL,
   allowed_values = NULL,
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -158,6 +162,13 @@ stabilise_duration(
   it through from higher-level functions to make error messages clearer
   in unexported functions.
 
+- to_arg:
+
+  (`character(1)` or `NULL`) The name of the object that `x` is being
+  converted to match, for use in error messages. When `NULL`, error
+  messages describe only `x`. When supplied, conversion failure messages
+  name both `x_arg` and `to_arg`.
+
 - call:
 
   `(environment)` The execution environment to mention as the source of
@@ -225,6 +236,7 @@ range checks on calendar-aware durations as approximate.
 Other duration functions:
 [`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md),
 [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
 [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md),
@@ -234,6 +246,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),

@@ -13,7 +13,7 @@ stabilise_dttm_scalar are synonyms of stabilize_dttm_scalar()."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,6 +66,7 @@ date-time vectors (compared to <code><a href="stabilize_dttm.html">stabilize_dtt
 <span>  allowed_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  accepted_datetime_formats <span class="op">=</span> <span class="fu"><a href="locale_datetime_formats.html">locale_datetime_formats</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -84,6 +85,7 @@ date-time vectors (compared to <code><a href="stabilize_dttm.html">stabilize_dtt
 <span>  allowed_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  accepted_datetime_formats <span class="op">=</span> <span class="fu"><a href="locale_datetime_formats.html">locale_datetime_formats</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -102,6 +104,7 @@ date-time vectors (compared to <code><a href="stabilize_dttm.html">stabilize_dtt
 <span>  allowed_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  accepted_datetime_formats <span class="op">=</span> <span class="fu"><a href="locale_datetime_formats.html">locale_datetime_formats</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -120,6 +123,7 @@ date-time vectors (compared to <code><a href="stabilize_dttm.html">stabilize_dtt
 <span>  allowed_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  accepted_datetime_formats <span class="op">=</span> <span class="fu"><a href="locale_datetime_formats.html">locale_datetime_formats</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_arg <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/caller_arg.html" class="external-link">caller_arg</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  to_arg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  x_class <span class="op">=</span> <span class="fu"><a href="object_type.html">object_type</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -209,6 +213,13 @@ through from higher-level functions to make error messages clearer in
 unexported functions.</p></dd>
 
 
+<dt id="arg-to-arg">to_arg<a class="anchor" aria-label="anchor" href="#arg-to-arg"></a></dt>
+<dd><p>(<code>character(1)</code> or <code>NULL</code>) The name of the object that <code>x</code> is
+being converted to match, for use in error messages. When <code>NULL</code>, error
+messages describe only <code>x</code>. When supplied, conversion failure messages name
+both <code>x_arg</code> and <code>to_arg</code>.</p></dd>
+
+
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
 <dd><p><code>(environment)</code> The execution environment to mention as the
 source of error messages.</p></dd>
@@ -245,6 +256,7 @@ condition with classes</p>
 <code><a href="locale_datetime_formats.html">locale_datetime_formats()</a></code>,
 <code><a href="resolve_tz.html">resolve_tz()</a></code>,
 <code><a href="specify_dttm.html">specify_dttm()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_dttm.html">stabilize_dttm()</a></code>,
 <code><a href="to.html">to()</a></code>,
 <code><a href="to_dttm.html">to_dttm()</a></code>,
@@ -253,6 +265,7 @@ condition with classes</p>
 <code><a href="assert_contains.html">assert_contains()</a></code>,
 <code><a href="assert_not.html">assert_not()</a></code>,
 <code><a href="assert_present.html">assert_present()</a></code>,
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_all_of.html">stabilize_all_of()</a></code>,
 <code><a href="stabilize_any_of.html">stabilize_any_of()</a></code>,
 <code><a href="stabilize_arg.html">stabilize_arg()</a></code>,

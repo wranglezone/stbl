@@ -25,6 +25,7 @@ stabilize_lst(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -45,6 +46,7 @@ stabilize_list(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -65,6 +67,7 @@ stabilise_lst(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -85,6 +88,7 @@ stabilise_list(
   .coerce_function = FALSE,
   .simplify = FALSE,
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -217,6 +221,11 @@ stabilise_list(
   it through from higher-level functions to make error messages clearer
   in unexported functions.
 
+- .to_arg:
+
+  (`character(1)` or `NULL`) The name of the object that `.x` is being
+  converted to match, for use in conversion error messages.
+
 - .call:
 
   `(environment)` The execution environment to mention as the source of
@@ -297,6 +306,7 @@ Other list functions:
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
 [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md),
 [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
 [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md)
@@ -305,6 +315,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),

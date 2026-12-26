@@ -87,6 +87,7 @@ for the entire vector.
 
 Other duration functions:
 [`specify_dur()`](https://stbl.wrangle.zone/dev/reference/specify_dur.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_dur()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur.md),
 [`stabilize_dur_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

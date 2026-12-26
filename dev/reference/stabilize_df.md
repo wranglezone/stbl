@@ -16,12 +16,15 @@ stabilize_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -32,12 +35,15 @@ stabilise_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -48,12 +54,15 @@ stabilize_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -64,12 +73,15 @@ stabilise_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
+  .to_arg = NULL,
   .call = caller_env(),
   .x_class = object_type(.x)
 )
@@ -122,6 +134,19 @@ stabilise_data_frame(
 
   **\[deprecated\]** Use `.required` instead.
 
+- .named:
+
+  Controls the column names of `.x`. See `named` in
+  [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
+  for the accepted values. This differs from `.named` in
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
+  whose role is filled here by `.extra_cols`.
+
+- .unique:
+
+  (`logical(1)`) Should all rows in `.x` be distinct? Rows are compared
+  after the columns are validated.
+
 - .min_rows:
 
   (`integer(1)`) The minimum number of rows allowed in `.x`. If `NULL`
@@ -165,6 +190,11 @@ stabilise_data_frame(
   it through from higher-level functions to make error messages clearer
   in unexported functions.
 
+- .to_arg:
+
+  (`character(1)` or `NULL`) The name of the object that `.x` is being
+  converted to match, for use in conversion error messages.
+
 - .call:
 
   `(environment)` The execution environment to mention as the source of
@@ -184,8 +214,11 @@ The validated data frame, or an error condition with classes
 `<stbl-error>`, `<stbl-condition>`, `<rlang_error>`, `<error>`,
 `<condition>`, and a specific class by failure mode:
 
-- `<stbl-error-bad_named>` when list input has unnamed elements, or when
-  extra columns are present but `.extra_cols` is `NULL` or `FALSE`.
+- `<stbl-error-allowed_names>` when names are not in `named`.
+
+- `<stbl-error-bad_named>` when list input has unnamed elements, when
+  extra columns are present but `.extra_cols` is `NULL` or `FALSE`, or
+  when the column names don't satisfy `.named`.
 
 - `<stbl-error-bad_null>` for `NULL` values when `.allow_null = FALSE`.
 
@@ -205,11 +238,17 @@ The validated data frame, or an error condition with classes
 
 - `<stbl-error-bad_unnamed>` when the data frame has unnamed columns.
 
+- `<stbl-error-cant_check_unique>` when `.unique = TRUE` and `.x` can't
+  be checked for duplicate rows.
+
 - `<stbl-error-cant_stabilize_patterns>` when columns matching
   `.patterns` fail their specs.
 
 - `<stbl-error-coerce-data.frame>` when `.x` cannot be converted to a
   data frame.
+
+- `<stbl-error-duplicate_elements>` when `.unique = TRUE` and duplicate
+  rows are present.
 
 - `<stbl-error-duplicate_names>` when the data frame has duplicate
   column names.
@@ -235,6 +274,9 @@ The validated data frame, or an error condition with classes
 - `<stbl-error-unnamed_spec>` when any element passed through `...` is
   unnamed.
 
+- Errors from `named` when it is a function and a name does not satisfy
+  it.
+
 - Errors from the specs in `...` or `.extra_cols` when a column does not
   satisfy its spec.
 
@@ -242,6 +284,7 @@ The validated data frame, or an error condition with classes
 
 Other data frame functions:
 [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
 [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
 
@@ -249,6 +292,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),

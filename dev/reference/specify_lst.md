@@ -172,6 +172,7 @@ provide additional context or functionality.
 Other list functions:
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
 [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
 [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

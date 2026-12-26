@@ -40,9 +40,72 @@
   raises a `<stbl-error-coerce-character>` error; pass a quosure
   wrapping the function instead
   ([\#447](https://github.com/wranglezone/stbl/issues/447)).
+- [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) with a data
+  frame target now names the column after the variable (rather than
+  `x`). [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
+  and
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  follow the same rule: a vector is converted to a one-column data frame
+  named `x_arg` if that is a syntactic name, and is otherwise an error.
+  So
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  now accepts a vector passed as a variable
+  ([\#462](https://github.com/wranglezone/stbl/issues/462)).
 
 ### New features
 
+- [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  and
+  [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
+  (and their synonyms) gain `.named` to check column names and `.unique`
+  to require distinct rows
+  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  and
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  (and their synonyms) gain a `.to_arg` argument, so
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  names both `x` and the target when list and data frame conversions
+  fail ([\#459](https://github.com/wranglezone/stbl/issues/459)).
+- New
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  function (and its synonym
+  [`stabilise()`](https://stbl.wrangle.zone/dev/reference/stabilize.md))
+  converts `x` to the type of its `.to` argument and checks the result
+  with the matching `stabilize_*()` function, or with
+  [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
+  if there is none
+  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+- [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
+  [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
+  [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
+  [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
+  [`stabilize_dur()`](https://stbl.wrangle.zone/dev/reference/stabilize_dur.md),
+  [`stabilize_fct()`](https://stbl.wrangle.zone/dev/reference/stabilize_fct.md),
+  [`stabilize_int()`](https://stbl.wrangle.zone/dev/reference/stabilize_int.md),
+  [`stabilize_lgl()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl.md),
+  and
+  [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md)
+  (and their scalar variants and synonyms) gain a `to_arg` argument to
+  name the conversion target in error messages, as in the `to_*()`
+  functions ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+- [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
+  with `unique = TRUE` now compares the rows of a data frame, instead of
+  giving wrong results
+  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+- [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
+  (and so
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md))
+  now throws classed stbl errors when `x` can’t be checked for `NA`
+  values, size, or uniqueness, and no longer warns when checking a
+  function for `NA` values. Conversion errors from
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) and the
+  `to_*()` functions now include the underlying error as their parent,
+  which can explain why the conversion failed
+  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+- New `stbl_stabilize()` C callable is the C API equivalent of
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  ([\#458](https://github.com/wranglezone/stbl/issues/458)).
 - New
   [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
   [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)

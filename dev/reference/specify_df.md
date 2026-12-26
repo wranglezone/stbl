@@ -13,6 +13,8 @@ specify_df(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
@@ -25,6 +27,8 @@ specify_data_frame(
   .patterns = NULL,
   .extra_cols = NULL,
   .col_names = lifecycle::deprecated(),
+  .named = NULL,
+  .unique = FALSE,
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
@@ -76,6 +80,19 @@ specify_data_frame(
 
   **\[deprecated\]** Use `.required` instead.
 
+- .named:
+
+  Controls the column names of `.x`. See `named` in
+  [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
+  for the accepted values. This differs from `.named` in
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
+  whose role is filled here by `.extra_cols`.
+
+- .unique:
+
+  (`logical(1)`) Should all rows in `.x` be distinct? Rows are compared
+  after the columns are validated.
+
 - .min_rows:
 
   (`integer(1)`) The minimum number of rows allowed in `.x`. If `NULL`
@@ -125,6 +142,7 @@ provide additional context or functionality.
 ## See also
 
 Other data frame functions:
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
 [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)

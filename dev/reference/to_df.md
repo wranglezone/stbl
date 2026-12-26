@@ -97,10 +97,17 @@ The object as a data frame, or an error condition with classes
 
 - `<stbl-error-jagged>` when a list has incompatible element lengths.
 
+## Details
+
+Vectors are converted to a one-column data frame named `x_arg` when
+`x_arg` is a syntactic name, as it is when `x` is a variable. Other
+vectors, such as literal values, are an error.
+
 ## See also
 
 Other data frame functions:
 [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md)
 
@@ -108,6 +115,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),

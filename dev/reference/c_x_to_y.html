@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -197,7 +197,9 @@
 <span></span>
 <span><span class="fu">.check_range_dbl</span><span class="op">(</span><span class="va">x</span>, <span class="va">bound</span>, <span class="va">direction</span>, exclusive <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">.stbl_to</span><span class="op">(</span><span class="va">x</span>, <span class="va">to</span>, args <span class="op">=</span> <span class="cn">NULL</span>, x_arg <span class="op">=</span> <span class="cn">NULL</span>, to_arg <span class="op">=</span> <span class="cn">NULL</span>, call <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">.stbl_to</span><span class="op">(</span><span class="va">x</span>, <span class="va">to</span>, args <span class="op">=</span> <span class="cn">NULL</span>, x_arg <span class="op">=</span> <span class="cn">NULL</span>, to_arg <span class="op">=</span> <span class="cn">NULL</span>, call <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">.stbl_stabilize</span><span class="op">(</span><span class="va">x</span>, <span class="va">to</span>, args <span class="op">=</span> <span class="cn">NULL</span>, x_arg <span class="op">=</span> <span class="cn">NULL</span>, to_arg <span class="op">=</span> <span class="cn">NULL</span>, call <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -227,7 +229,8 @@ types: they restrict <code>x</code> to a fixed set of permitted values.</p></dd>
 
 
 <dt id="arg-args">args<a class="anchor" aria-label="anchor" href="#arg-args"></a></dt>
-<dd><p>(<code>list</code> or <code>NULL</code>) Extra named arguments forwarded to <code><a href="to.html">to()</a></code>.</p></dd>
+<dd><p>(<code>list</code> or <code>NULL</code>) Extra named arguments forwarded to <code><a href="to.html">to()</a></code> or
+<code><a href="stabilize.html">stabilize()</a></code>.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>

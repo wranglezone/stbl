@@ -1,11 +1,13 @@
 # Convert a vector to a one-column data frame
 
-Convert a vector to a one-column data frame
+The column is named `x_arg`, which only works when `x_arg` is a plain
+name. Using `x_arg` rather than the expression for `x` lets wrappers
+pass along the name of the original variable.
 
 ## Usage
 
 ``` r
-.to_df_vector(x, x_expr, x_arg, to_arg, call, x_class, ...)
+.to_df_vector(x, x_arg, to_arg, call, x_class, ...)
 ```
 
 ## Arguments
@@ -13,11 +15,6 @@ Convert a vector to a one-column data frame
 - x:
 
   The object to stabilize.
-
-- x_expr:
-
-  `(language)` The unevaluated expression for `x`, captured via
-  `substitute(x)` in the calling method.
 
 - x_arg:
 

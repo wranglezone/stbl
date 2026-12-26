@@ -160,6 +160,8 @@ Call the C routine to convert a vector to another type
 .check_range_dbl(x, bound, direction, exclusive = FALSE)
 
 .stbl_to(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
+
+.stbl_stabilize(x, to, args = NULL, x_arg = NULL, to_arg = NULL, call = NULL)
 ```
 
 ## Arguments
@@ -189,7 +191,8 @@ Call the C routine to convert a vector to another type
 - args:
 
   (`list` or `NULL`) Extra named arguments forwarded to
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md).
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) or
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md).
 
 - x_arg:
 

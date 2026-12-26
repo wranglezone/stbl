@@ -22,6 +22,7 @@ stabilize_fct_scalar(
   ordered = is.ordered(x),
   to_na = character(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -37,6 +38,7 @@ stabilize_factor_scalar(
   ordered = is.ordered(x),
   to_na = character(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -52,6 +54,7 @@ stabilise_fct_scalar(
   ordered = is.ordered(x),
   to_na = character(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -67,6 +70,7 @@ stabilise_factor_scalar(
   ordered = is.ordered(x),
   to_na = character(),
   x_arg = caller_arg(x),
+  to_arg = NULL,
   call = caller_env(),
   x_class = object_type(x)
 )
@@ -127,6 +131,13 @@ stabilise_factor_scalar(
   it through from higher-level functions to make error messages clearer
   in unexported functions.
 
+- to_arg:
+
+  (`character(1)` or `NULL`) The name of the object that `x` is being
+  converted to match, for use in error messages. When `NULL`, error
+  messages describe only `x`. When supplied, conversion failure messages
+  name both `x_arg` and `to_arg`.
+
 - call:
 
   `(environment)` The execution environment to mention as the source of
@@ -175,6 +186,7 @@ The input as a length-1 factor, or an error condition with classes
 Other factor functions:
 [`are_fct_ish()`](https://stbl.wrangle.zone/dev/reference/are_fct_ish.md),
 [`specify_fct()`](https://stbl.wrangle.zone/dev/reference/specify_fct.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_fct()`](https://stbl.wrangle.zone/dev/reference/stabilize_fct.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),
 [`to_fct()`](https://stbl.wrangle.zone/dev/reference/to_fct.md),
@@ -184,6 +196,7 @@ Other stabilization functions:
 [`assert_contains()`](https://stbl.wrangle.zone/dev/reference/assert_contains.md),
 [`assert_not()`](https://stbl.wrangle.zone/dev/reference/assert_not.md),
 [`assert_present()`](https://stbl.wrangle.zone/dev/reference/assert_present.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md),
 [`stabilize_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md),
 [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),

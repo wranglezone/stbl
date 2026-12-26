@@ -142,6 +142,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-format_to_regex.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-glue2.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-has_regex_pattern.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-inject_supplied.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-is_covr_count_call.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-is_empty_list.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-is_mismatch.html</loc></url>
@@ -178,6 +179,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-reconcile_reason.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-reconcile_type.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-reconcile_values.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/dot-replace_non_stbl_error.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-required_names.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-resolve_extra_control.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/dot-round_trips.html</loc></url>
@@ -276,6 +278,7 @@
 <url><loc>https://stbl.wrangle.zone/dev/reference/specify_names.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/specify_one_of.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/specify_time.html</loc></url>
+<url><loc>https://stbl.wrangle.zone/dev/reference/stabilize.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/stabilize_all_of.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/stabilize_any_of.html</loc></url>
 <url><loc>https://stbl.wrangle.zone/dev/reference/stabilize_arg.html</loc></url>

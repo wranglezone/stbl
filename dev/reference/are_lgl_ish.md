@@ -48,6 +48,7 @@ for the entire vector.
 
 Other logical functions:
 [`specify_lgl()`](https://stbl.wrangle.zone/dev/reference/specify_lgl.md),
+[`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md),
 [`stabilize_lgl()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl.md),
 [`stabilize_lgl_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_lgl_scalar.md),
 [`to()`](https://stbl.wrangle.zone/dev/reference/to.md),

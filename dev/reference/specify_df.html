@@ -9,7 +9,7 @@ provided arguments. specify_data_frame() is a synonym of specify_df()."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,8 @@ provided arguments. <code>specify_data_frame()</code> is a synonym of <code>spec
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -63,6 +65,8 @@ provided arguments. <code>specify_data_frame()</code> is a synonym of <code>spec
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .extra_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .col_names <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -106,6 +110,17 @@ must have a spec in <code>...</code>.</p></li>
 <dt id="arg--col-names">.col_names<a class="anchor" aria-label="anchor" href="#arg--col-names"></a></dt>
 <dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Use <code>.required</code>
 instead.</p></dd>
+
+
+<dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
+<dd><p>Controls the column names of <code>.x</code>. See <code>named</code> in
+<code><a href="stabilize_arg.html">stabilize_arg()</a></code> for the accepted values. This differs from <code>.named</code> in
+<code><a href="stabilize_lst.html">stabilize_lst()</a></code>, whose role is filled here by <code>.extra_cols</code>.</p></dd>
+
+
+<dt id="arg--unique">.unique<a class="anchor" aria-label="anchor" href="#arg--unique"></a></dt>
+<dd><p>(<code>logical(1)</code>) Should all rows in <code>.x</code> be distinct? Rows are
+compared after the columns are validated.</p></dd>
 
 
 <dt id="arg--min-rows">.min_rows<a class="anchor" aria-label="anchor" href="#arg--min-rows"></a></dt>
@@ -152,6 +167,7 @@ you want to provide additional context or functionality.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other data frame functions:
+<code><a href="stabilize.html">stabilize()</a></code>,
 <code><a href="stabilize_df.html">stabilize_df()</a></code>,
 <code><a href="to.html">to()</a></code>,
 <code><a href="to_df.html">to_df()</a></code></p>
