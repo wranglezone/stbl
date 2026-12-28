@@ -37,8 +37,8 @@ test_that("specify_lst() respects .allow_null (#110)", {
   expect_pkg_error_classes(spec(NULL), "stbl", "bad_null")
 })
 
-test_that("specify_lst() enforces .unique when configured (#280)", {
-  spec <- specify_lst(.unnamed = stabilize_int, .unique = TRUE)
+test_that("specify_lst() enforces .unique when configured (#280, #461)", {
+  spec <- specify_lst(.extra_unnamed = stabilize_int, .unique = TRUE)
   expect_identical(spec(list(1L, 2L)), list(1L, 2L))
   expect_pkg_error_classes(spec(list(1L, 2L, 1L)), "stbl", "duplicate_elements")
 })
@@ -69,14 +69,14 @@ test_that("specify_lst() requires all element specs by default (#279)", {
   expect_pkg_error_classes(spec(list(a = 1L)), "stbl", "missing_element")
 })
 
-test_that("specify_lst() allows extra named elements unchecked with .named = TRUE (#281)", {
-  spec <- specify_lst(.named = TRUE)
+test_that("specify_lst() allows extra named elements unchecked with .extra_named = TRUE (#281, #461)", {
+  spec <- specify_lst(.extra_named = TRUE)
   given <- list(a = 1L, b = "anything")
   expect_identical(spec(given), given)
 })
 
-test_that("specify_lst() allows unnamed elements unchecked with .unnamed = TRUE (#281)", {
-  spec <- specify_lst(.unnamed = TRUE)
+test_that("specify_lst() allows unnamed elements unchecked with .extra_unnamed = TRUE (#281, #461)", {
+  spec <- specify_lst(.extra_unnamed = TRUE)
   given <- list(1L, "anything")
   expect_identical(spec(given), given)
 })
@@ -106,24 +106,28 @@ test_that("stabilize_lst() with nested specify_lst() propagates errors correctly
   )
 })
 
-test_that("specify_lst() passes .coerce_function (#380, #401)", {
+test_that("specify_lst() passes .coerce_function (#380, #401, #461)", {
   given <- function(x) x
   expect_pkg_error_classes(specify_lst()(given), "stbl", "bad_function")
   expect_identical(
-    specify_lst(.coerce_function = TRUE, .unnamed = TRUE, .named = TRUE)(given),
+    specify_lst(
+      .coerce_function = TRUE,
+      .extra_unnamed = TRUE,
+      .extra_named = TRUE
+    )(given),
     as.list(given)
   )
 })
 
-test_that("specify_lst() passes .allow_duplicate_names (#400)", {
+test_that("specify_lst() passes .allow_duplicate_names (#400, #461)", {
   given <- list(a = 1L, a = 2L)
   expect_pkg_error_classes(
-    specify_lst(.named = stabilize_int)(given),
+    specify_lst(.extra_named = stabilize_int)(given),
     "stbl",
     "duplicate_names"
   )
   spec <- specify_lst(
-    .named = stabilize_int,
+    .extra_named = stabilize_int,
     .allow_duplicate_names = TRUE
   )
   expect_identical(spec(given), given)
@@ -159,8 +163,8 @@ test_that("specify_lst() applies and validates .patterns (#292)", {
   )
 })
 
-test_that("specify_lst() passes .allow_na (#460)", {
-  spec <- specify_lst(.named = TRUE, .allow_na = FALSE)
+test_that("specify_lst() passes .allow_na (#460, #461)", {
+  spec <- specify_lst(.extra_named = TRUE, .allow_na = FALSE)
   expect_pkg_error_classes(spec(list(a = NA)), "stbl", "bad_na")
-  expect_identical(specify_lst(.named = TRUE)(list(a = NA)), list(a = NA))
+  expect_identical(specify_lst(.extra_named = TRUE)(list(a = NA)), list(a = NA))
 })

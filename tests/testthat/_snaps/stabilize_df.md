@@ -57,11 +57,11 @@
       * Locations: 1
       * Values: "not-an-int"
 
-# stabilize_df() errors on extra columns by default (#142)
+# stabilize_df() errors on extra columns by default (#142, #461)
 
     Code
       stabilize_df(data.frame(a = 1L, b = 2L), a = stabilize_int)
-    Condition <stbl-error-bad_named>
+    Condition <stbl-error-bad_extra_named>
       Error:
       ! `data.frame(a = 1L, b = 2L)` must not contain extra named elements.
       x Extra element: "b"

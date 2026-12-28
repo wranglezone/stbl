@@ -235,10 +235,8 @@ See Details.}
 \code{NULL}.}
 
 \item{named}{Controls the names of \code{x}, as in \code{\link[=stabilize_arg]{stabilize_arg()}}. For data
-frame targets, these are the column names. For list targets, it is instead
-passed to the \code{.named} argument of \code{\link[=stabilize_lst]{stabilize_lst()}}, which controls which
-elements without their own specification are allowed (for example, \code{TRUE}
-allows any, rather than requiring names).}
+frame targets, these are the column names. For list targets, the names are
+checked after the list is validated.}
 
 \item{min_size}{(\code{integer(1)}) The minimum size of \code{x}, as measured by
 \code{\link[vctrs:vec_size]{vctrs::vec_size()}}.}

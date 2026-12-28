@@ -12,8 +12,8 @@
 #'   ([specify_chr()], etc). Each name corresponds to an element in `.x`, and
 #'   the function is used to validate that element when present. Whether the
 #'   element is required (its absence is an error) is controlled by `.required`.
-#' @param .named Controls how named elements of `.x` that are *not* explicitly
-#'   listed in `...` are handled. One of:
+#' @param .extra_named Controls how named elements of `.x` that are *not*
+#'   explicitly listed in `...` are handled. One of:
 #'   - `NULL` (default): any extra named elements cause an error. Names in
 #'   `.required` that have no spec in `...` are allowed, unchecked.
 #'   - `FALSE`: any extra named elements cause an error, and every name in
@@ -22,7 +22,8 @@
 #'   - A single stabilizer function, such as a `stabilize_*` function
 #'   ([stabilize_chr()], etc) or a function produced by a `specify_*()` function
 #'   ([specify_chr()], etc), used to validate every extra named element.
-#' @param .unnamed Controls how unnamed elements of `.x` are handled. One of:
+#' @param .extra_unnamed Controls how unnamed elements of `.x` are handled. One
+#'   of:
 #'   - `NULL` or `FALSE` (default): any unnamed elements cause an error.
 #'   - `TRUE`: unnamed elements are allowed, unchecked.
 #'   - A single stabilizer function, such as a `stabilize_*` function
@@ -33,10 +34,10 @@
 #'   regular expression matched against the names of `.x`, and the spec is
 #'   applied to every element whose name matches. Matching uses ICU regular
 #'   expressions when the stringi package is installed (otherwise [grepl()]).
-#'   An element matching any pattern is not an "extra" element, so `.named` does
-#'   not apply to it. An element that matches several patterns, or a pattern and
-#'   an exact spec in `...`, is checked by every matching spec and the results
-#'   are combined with [reconcile()].
+#'   An element matching any pattern is not an "extra" element, so
+#'   `.extra_named` does not apply to it. An element that matches several
+#'   patterns, or a pattern and an exact spec in `...`, is checked by every
+#'   matching spec and the results are combined with [reconcile()].
 #' @param .unique (`logical(1)`) Should all elements in `.x` be distinct? If
 #'   `TRUE`, duplicated elements are rejected.
 #' @param .required `(character or list)` Names of elements that must be
@@ -47,9 +48,10 @@
 #'   names that are not required are optional: if absent, no error is raised; if
 #'   present, they're validated normally. Pass `NULL` or `character()` to make
 #'   every named spec optional. Every name in `.required` is enforced, whether
-#'   or not it has a spec in `...` (see `.named`). A zero-length `.x` (such as
-#'   `list()`) skips this check when `.allow_zero_length = TRUE`. See `required`
-#'   in [stabilize_names)()] for details on expressing conditional requirements.
+#'   or not it has a spec in `...` (see `.extra_named`). A zero-length `.x`
+#'   (such as `list()`) skips this check when `.allow_zero_length = TRUE`. See
+#'   `required` in [stabilize_names)()] for details on expressing conditional
+#'   requirements.
 #' @param .allow_na (`logical(1)`) Are `NA` elements ok? If `FALSE`, any
 #'   top-level element of `.x` that is `NA` is an error. Elements that are
 #'   longer vectors containing `NA` are not checked.
@@ -66,15 +68,15 @@
 #' ```{r, results = "asis", echo = FALSE}
 #' .doc_errors(
 #'   .doc_err("bad_function", "for functions when `.coerce_function = FALSE` (the default)."),
-#'   .doc_err("bad_named", "when extra named elements are present but `.named` is `NULL` or `FALSE`."),
+#'   .doc_err("bad_extra_named", "when extra named elements are present but `.extra_named` is `NULL` or `FALSE`."),
 #'   .doc_err_null(".allow_null"),
 #'   .doc_err("bad_na", "when `.allow_na = FALSE` and an element of `.x` is `NA`."),
 #'   .doc_err(c("bad_patterns", "invalid_regex"), "when a name of `.patterns` is not a valid regular expression."),
 #'   .doc_err(c("bad_patterns", "invalid_spec"), "when an element of `.patterns` is not a function."),
 #'   .doc_err(c("bad_patterns", "missing_name"), "when an element of `.patterns` is unnamed."),
 #'   .doc_err(c("bad_patterns", "not_list"), "when `.patterns` is not a list."),
-#'   .doc_err("bad_required", "when `.required` is invalid, or when `.named = FALSE` and a name in `.required` has no spec in `...`."),
-#'   .doc_err("bad_unnamed", "when unnamed elements are present but `.unnamed` is `NULL` or `FALSE`."),
+#'   .doc_err("bad_required", "when `.required` is invalid, or when `.extra_named = FALSE` and a name in `.required` has no spec in `...`."),
+#'   .doc_err("bad_extra_unnamed", "when unnamed elements are present but `.extra_unnamed` is `NULL` or `FALSE`."),
 #'   .doc_err("cant_stabilize_patterns", "when elements matching `.patterns` fail their specs."),
 #'   .doc_err(c("coerce", "list"), "when `.x` cannot be converted to a list."),
 #'   .doc_err("duplicate_elements", "when `.unique = TRUE` and duplicate elements are present."),
@@ -82,7 +84,7 @@
 #'   .doc_err("missing_element", "when a required named element is absent (including conditionally required elements whose trigger is present)."),
 #'   .doc_err_size("list", ".min_size", ".max_size"),
 #'   .doc_err("unnamed_spec", "when any element passed through `...` is unnamed."),
-#'   .doc_err_other("Errors from the specs in `...`, `.named`, or `.unnamed` when an element does not satisfy its spec.")
+#'   .doc_err_other("Errors from the specs in `...`, `.extra_named`, or `.extra_unnamed` when an element does not satisfy its spec.")
 #' )
 #' ```
 #' @family list functions
@@ -100,20 +102,20 @@
 #' # Allow any non-NULL element with assert_present
 #' stabilize_lst(list(data = mtcars), data = assert_present)
 #'
-#' # Validate extra named elements via .named
+#' # Validate extra named elements via .extra_named
 #' stabilize_lst(
 #'   list(a = 1L, b = 2L, c = 3L),
-#'   .named = specify_int_scalar()
+#'   .extra_named = specify_int_scalar()
 #' )
 #'
-#' # Allow extra named elements unchecked with .named = TRUE
-#' stabilize_lst(list(a = 1L, b = "anything"), .named = TRUE)
+#' # Allow extra named elements unchecked with .extra_named = TRUE
+#' stabilize_lst(list(a = 1L, b = "anything"), .extra_named = TRUE)
 #'
-#' # Validate unnamed elements via .unnamed
-#' stabilize_lst(list(1L, 2L, 3L), .unnamed = specify_int_scalar())
+#' # Validate unnamed elements via .extra_unnamed
+#' stabilize_lst(list(1L, 2L, 3L), .extra_unnamed = specify_int_scalar())
 #'
-#' # Allow unnamed elements unchecked with .unnamed = TRUE
-#' stabilize_lst(list(1L, "anything"), .unnamed = TRUE)
+#' # Allow unnamed elements unchecked with .extra_unnamed = TRUE
+#' stabilize_lst(list(1L, "anything"), .extra_unnamed = TRUE)
 #'
 #' # NULL is allowed by default
 #' stabilize_lst(NULL)
@@ -123,10 +125,10 @@
 #' try(stabilize_lst(list(a = 1L), .min_size = 2))
 #'
 #' # Reject duplicate names by default; opt in to allow them
-#' try(stabilize_lst(list(a = 1L, a = 2L), .named = specify_int_scalar()))
+#' try(stabilize_lst(list(a = 1L, a = 2L), .extra_named = specify_int_scalar()))
 #' stabilize_lst(
 #'   list(a = 1L, a = 2L),
-#'   .named = specify_int_scalar(),
+#'   .extra_named = specify_int_scalar(),
 #'   .allow_duplicate_names = TRUE
 #' )
 #'
@@ -172,8 +174,8 @@ stabilize_lst <- function(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -200,8 +202,8 @@ stabilize_lst <- function(
       ...names(),
       .names_matching_patterns(.required_names(.required), .patterns)
     ),
-    named = .named,
-    named_arg = ".named",
+    extra_named = .extra_named,
+    extra_named_arg = ".extra_named",
     call = .call
   )
   if (is.null(.x)) {
@@ -236,7 +238,7 @@ stabilize_lst <- function(
     .x,
     ...,
     .patterns = .patterns,
-    .named = .named,
+    .extra_named = .extra_named,
     .required = .required,
     .allow_duplicate_names = .allow_duplicate_names,
     .x_arg = .x_arg,
@@ -244,7 +246,7 @@ stabilize_lst <- function(
   )
   .x <- .validate_unnamed_elements(
     .x,
-    .unnamed = .unnamed,
+    .extra_unnamed = .extra_unnamed,
     .x_arg = .x_arg,
     .call = .call
   )
@@ -299,7 +301,7 @@ NULL
 
 ## functions ----
 
-#' Resolve a `.named`/`.unnamed`-style extra-element control argument
+#' Resolve an `.extra_named`/`.extra_unnamed`-style extra-element control arg
 #'
 #' Normalizes the three accepted forms of an extra-element control argument
 #' (`NULL`/`FALSE` to forbid, `TRUE` to allow unchecked, or a stabilizer
@@ -374,7 +376,7 @@ NULL
   .x,
   ...,
   .patterns,
-  .named,
+  .extra_named,
   .required,
   .allow_duplicate_names,
   .x_arg,
@@ -402,7 +404,7 @@ NULL
     nms,
     spec_names = names(element_specs),
     is_matched = is_matched,
-    named = .named,
+    named = .extra_named,
     required = .required
   )
   .x <- .validate_specified_elements(
@@ -426,7 +428,7 @@ NULL
     .x,
     nms,
     is_extra_named,
-    named_spec = .named,
+    named_spec = .extra_named,
     .x_arg = .x_arg,
     .call = .call
   )
@@ -496,7 +498,7 @@ NULL
 #' @param spec_names `(character)` Names of the exact specs.
 #' @param is_matched `(logical)` Element-wise indicator of elements matching
 #'   any pattern.
-#' @param named The `.named` argument.
+#' @param named The `.extra_named` argument.
 #' @param required The normalized `.required` argument.
 #' @inheritParams stabilize_lst
 #' @inheritParams .shared-params-lst
@@ -523,21 +525,25 @@ NULL
 #' @inheritParams stabilize_lst
 #' @returns The updated list.
 #' @keywords internal
-.validate_unnamed_elements <- function(.x, .unnamed, .x_arg, .call) {
+.validate_unnamed_elements <- function(.x, .extra_unnamed, .x_arg, .call) {
   is_unnamed <- !rlang::have_name(.x)
   if (!any(is_unnamed)) {
     return(.x)
   }
-  .unnamed <- .resolve_extra_control(.unnamed, ".unnamed", .call)
-  if (isTRUE(.unnamed)) {
+  .extra_unnamed <- .resolve_extra_control(
+    .extra_unnamed,
+    ".extra_unnamed",
+    .call
+  )
+  if (isTRUE(.extra_unnamed)) {
     return(.x)
   }
-  if (is.null(.unnamed)) {
+  if (is.null(.extra_unnamed)) {
     .abort_unnamed(which(is_unnamed), .x_arg, .call)
   }
   for (i in which(is_unnamed)) {
     .x[[i]] <- .call_specified_fn(
-      .unnamed,
+      .extra_unnamed,
       .x[[i]],
       .x_arg = paste0(.x_arg, "[[", i, "]]"),
       .call = .call
@@ -562,7 +568,7 @@ NULL
       )
     ),
     call = .call,
-    subclass = "bad_unnamed",
+    subclass = "bad_extra_unnamed",
     message_env = rlang::current_env()
   )
 }
@@ -581,7 +587,7 @@ NULL
       x = format_inline("Extra element{?s}: {.val {extra_names}}")
     ),
     call = .call,
-    subclass = "bad_named",
+    subclass = "bad_extra_named",
     message_env = rlang::current_env()
   )
 }
@@ -603,7 +609,7 @@ NULL
   if (!any(is_extra_named)) {
     return(.x)
   }
-  named_spec <- .resolve_extra_control(named_spec, ".named", .call)
+  named_spec <- .resolve_extra_control(named_spec, ".extra_named", .call)
   if (isTRUE(named_spec)) {
     return(.x)
   }

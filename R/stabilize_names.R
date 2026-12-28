@@ -8,7 +8,9 @@
 #'
 #' @param allowed_names `(character)` The permitted names. If supplied, `x` must
 #'   be named (every element must have a non-empty name), and every name must be
-#'   in this set. `NULL` (default), `NA`, or `character(0)` skip the check.
+#'   in this set. `NULL` (default), `NA`, or `character(0)` skip the check. This
+#'   is the same as `named` in [stabilize_arg()], and is named differently to
+#'   fit this function.
 #' @param spec `(function)` A single stabilizer or conversion function, such as
 #'   a `to_*` function ([to_chr()], etc.), a `stabilize_*` function
 #'   ([stabilize_chr()], etc.), or a function produced by a `specify_*()` call

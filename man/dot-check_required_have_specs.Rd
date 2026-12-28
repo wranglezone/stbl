@@ -2,18 +2,24 @@
 % Please edit documentation in R/utils-required.R
 \name{.check_required_have_specs}
 \alias{.check_required_have_specs}
-\title{Check that required names without specs are compatible with \code{.named}}
+\title{Check that required names without specs are compatible with \code{.extra_named}}
 \usage{
-.check_required_have_specs(required, spec_names, named, named_arg, call)
+.check_required_have_specs(
+  required,
+  spec_names,
+  extra_named,
+  extra_named_arg,
+  call
+)
 }
 \arguments{
 \item{required}{A canonical requirements list.}
 
 \item{spec_names}{\code{(character)} Names that have a spec.}
 
-\item{named}{The extra-element control (\code{.named} or \code{.extra_cols}).}
+\item{extra_named}{The extra-element control (\code{.extra_named} or \code{.extra_cols}).}
 
-\item{named_arg}{(\code{character(1)}) Name of the \code{named} argument.}
+\item{extra_named_arg}{(\code{character(1)}) Name of the \code{extra_named} argument.}
 
 \item{call}{\code{(environment)} The execution environment to mention as the
 source of error messages.}

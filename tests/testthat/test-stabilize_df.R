@@ -122,11 +122,11 @@ test_that("stabilize_df() errors informatively when column fails validation (#14
   )
 })
 
-test_that("stabilize_df() errors on extra columns by default (#142)", {
+test_that("stabilize_df() errors on extra columns by default (#142, #461)", {
   expect_pkg_error_snapshot(
     stabilize_df(data.frame(a = 1L, b = 2L), a = stabilize_int),
     "stbl",
-    "bad_named"
+    "bad_extra_named"
   )
 })
 

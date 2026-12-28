@@ -10,10 +10,8 @@
 #' @param allow_na (`logical(1)`) Are NA values ok? Ignored when `.to` is
 #'   `NULL`.
 #' @param named Controls the names of `x`, as in [stabilize_arg()]. For data
-#'   frame targets, these are the column names. For list targets, it is instead
-#'   passed to the `.named` argument of [stabilize_lst()], which controls which
-#'   elements without their own specification are allowed (for example, `TRUE`
-#'   allows any, rather than requiring names).
+#'   frame targets, these are the column names. For list targets, the names are
+#'   checked after the list is validated.
 #' @param min_size (`integer(1)`) The minimum size of `x`, as measured by
 #'   [vctrs::vec_size()].
 #' @param max_size (`integer(1)`) The maximum size of `x`, as measured by
@@ -356,7 +354,7 @@ stabilize.list <- function(
   }
   force(x_arg)
   force(x_class)
-  .inject_supplied(
+  result <- .inject_supplied(
     stabilize_lst,
     .x = x,
     ...,
@@ -367,12 +365,14 @@ stabilize.list <- function(
     .call = call,
     .x_class = x_class,
     .supplied = list(
-      .named = named,
       .min_size = min_size,
       .max_size = max_size,
       .unique = if (!isFALSE(unique)) unique
     )
   )
+  # After validation, so that converted values are checked.
+  .check_named(result, named = named, x_arg = x_arg, call = call)
+  result
 }
 
 #' @export

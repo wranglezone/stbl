@@ -8,7 +8,7 @@
   .x,
   ...,
   .patterns,
-  .named,
+  .extra_named,
   .required,
   .allow_duplicate_names,
   .x_arg,
@@ -29,13 +29,13 @@ results, \verb{stabilize_*()} functions, or \verb{to_*()} functions. Each name i
 regular expression matched against the names of \code{.x}, and the spec is
 applied to every element whose name matches. Matching uses ICU regular
 expressions when the stringi package is installed (otherwise \code{\link[=grepl]{grepl()}}).
-An element matching any pattern is not an "extra" element, so \code{.named} does
-not apply to it. An element that matches several patterns, or a pattern and
-an exact spec in \code{...}, is checked by every matching spec and the results
-are combined with \code{\link[=reconcile]{reconcile()}}.}
+An element matching any pattern is not an "extra" element, so
+\code{.extra_named} does not apply to it. An element that matches several
+patterns, or a pattern and an exact spec in \code{...}, is checked by every
+matching spec and the results are combined with \code{\link[=reconcile]{reconcile()}}.}
 
-\item{.named}{Controls how named elements of \code{.x} that are \emph{not} explicitly
-listed in \code{...} are handled. One of:
+\item{.extra_named}{Controls how named elements of \code{.x} that are \emph{not}
+explicitly listed in \code{...} are handled. One of:
 \itemize{
 \item \code{NULL} (default): any extra named elements cause an error. Names in
 \code{.required} that have no spec in \code{...} are allowed, unchecked.
@@ -55,9 +55,10 @@ other spec optional; list the unconditional names explicitly. Specs for
 names that are not required are optional: if absent, no error is raised; if
 present, they're validated normally. Pass \code{NULL} or \code{character()} to make
 every named spec optional. Every name in \code{.required} is enforced, whether
-or not it has a spec in \code{...} (see \code{.named}). A zero-length \code{.x} (such as
-\code{list()}) skips this check when \code{.allow_zero_length = TRUE}. See \code{required}
-in [stabilize_names)()] for details on expressing conditional requirements.
+or not it has a spec in \code{...} (see \code{.extra_named}). A zero-length \code{.x}
+(such as \code{list()}) skips this check when \code{.allow_zero_length = TRUE}. See
+\code{required} in [stabilize_names)()] for details on expressing conditional
+requirements.
 
 [stabilize_names)()]: R:stabilize_names)()}
 

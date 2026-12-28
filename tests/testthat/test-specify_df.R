@@ -104,6 +104,14 @@ test_that("specify_df() applies and validates .patterns (#292)", {
   )
 })
 
+test_that("specify_df() rejects extra columns with bad_extra_named (#461)", {
+  expect_pkg_error_classes(
+    specify_df(a = stabilize_int)(data.frame(a = 1L, b = 2L)),
+    "stbl",
+    "bad_extra_named"
+  )
+})
+
 test_that("specify_df() forwards .named and .unique (#448)", {
   expect_pkg_error_classes(
     specify_df(.named = "b", .extra_cols = TRUE)(data.frame(a = 1)),

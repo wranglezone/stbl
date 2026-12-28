@@ -34,7 +34,9 @@ stabilise_names(
 
 \item{allowed_names}{\code{(character)} The permitted names. If supplied, \code{x} must
 be named (every element must have a non-empty name), and every name must be
-in this set. \code{NULL} (default), \code{NA}, or \code{character(0)} skip the check.}
+in this set. \code{NULL} (default), \code{NA}, or \code{character(0)} skip the check. This
+is the same as \code{named} in \code{\link[=stabilize_arg]{stabilize_arg()}}, and is named differently to
+fit this function.}
 
 \item{spec}{\verb{(function)} A single stabilizer or conversion function, such as
 a \verb{to_*} function (\code{\link[=to_chr]{to_chr()}}, etc.), a \verb{stabilize_*} function

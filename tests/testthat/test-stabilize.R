@@ -61,7 +61,7 @@ test_that("stabilize() forwards target-specific arguments (#448)", {
   )
 })
 
-test_that("stabilize() applies allow_null and allow_na (#448)", {
+test_that("stabilize() applies allow_null and allow_na (#448, #461)", {
   expect_null(stabilize(NULL, integer()))
   targets <- list(
     integer(),
@@ -87,7 +87,7 @@ test_that("stabilize() applies allow_null and allow_na (#448)", {
     )
   }
   expect_pkg_error_classes(
-    stabilize(list(a = NA), list(), allow_na = FALSE, .named = TRUE),
+    stabilize(list(a = NA), list(), allow_na = FALSE, .extra_named = TRUE),
     "stbl",
     "bad_na"
   )
@@ -123,7 +123,7 @@ test_that("stabilize() reports invalid argument names (#448)", {
   )
 })
 
-test_that("stabilize() validates list and data frame targets (#448)", {
+test_that("stabilize() validates list and data frame targets (#448, #461)", {
   expect_identical(
     stabilize(list(a = "1"), list(), a = specify_int()),
     list(a = 1L)
@@ -133,7 +133,7 @@ test_that("stabilize() validates list and data frame targets (#448)", {
     data.frame(a = 1L)
   )
   expect_pkg_error_classes(
-    stabilize(list(a = 1), list(), .required = "b", .named = TRUE),
+    stabilize(list(a = 1), list(), .required = "b", .extra_named = TRUE),
     "stbl",
     "missing_element"
   )
@@ -191,14 +191,19 @@ test_that("stabilize_*() functions accept to_arg (#448)", {
   )
 })
 
-test_that("stabilize() rejects NA list elements when allow_na = FALSE (#448)", {
+test_that("stabilize() rejects NA list elements when allow_na = FALSE (#448, #461)", {
   expect_pkg_error_classes(
-    stabilize(list("a", NA, "b"), list(), allow_na = FALSE, .unnamed = TRUE),
+    stabilize(
+      list("a", NA, "b"),
+      list(),
+      allow_na = FALSE,
+      .extra_unnamed = TRUE
+    ),
     "stbl",
     "bad_na"
   )
   expect_pkg_error_classes(
-    stabilize(c("a", NA, "b"), list(), allow_na = FALSE, .unnamed = TRUE),
+    stabilize(c("a", NA, "b"), list(), allow_na = FALSE, .extra_unnamed = TRUE),
     "stbl",
     "bad_na"
   )
@@ -329,33 +334,108 @@ test_that("stabilize() respects named, size, and unique arguments (#448)", {
   )
 })
 
-test_that("stabilize() passes named, size, and unique to stabilize_lst() (#448)", {
+test_that("stabilize() checks names, size, and unique to stabilize_lst() (#448, #461)", {
   expect_identical(
-    stabilize(list(a = 1), list(), named = TRUE),
+    stabilize(list(a = 1), list(), named = TRUE, .extra_named = TRUE),
     list(a = 1)
   )
   expect_pkg_error_classes(
-    stabilize(list(a = 1), list(), min_size = 2, named = TRUE),
+    stabilize(
+      list(a = 1),
+      list(),
+      min_size = 2,
+      named = TRUE,
+      .extra_named = TRUE
+    ),
     "stbl",
     "size_too_small"
   )
   expect_pkg_error_classes(
-    stabilize(list(a = 1, b = 2), list(), max_size = 1, named = TRUE),
+    stabilize(
+      list(a = 1, b = 2),
+      list(),
+      max_size = 1,
+      named = TRUE,
+      .extra_named = TRUE
+    ),
     "stbl",
     "size_too_large"
   )
   expect_pkg_error_classes(
-    stabilize(list(a = 1, b = 1), list(), unique = TRUE, named = TRUE),
+    stabilize(
+      list(a = 1, b = 1),
+      list(),
+      unique = TRUE,
+      named = TRUE,
+      .extra_named = TRUE
+    ),
     "stbl",
     "duplicate_elements"
   )
   expect_identical(
-    stabilize(list(a = 1), list(), .named = TRUE, .max_size = 1),
+    stabilize(list(a = 1), list(), .extra_named = TRUE, .max_size = 1),
     list(a = 1)
   )
-  expect_error(
-    stabilize(list(a = 1), list(), named = TRUE, .named = TRUE),
-    "matched by multiple"
+})
+
+test_that("stabilize() checks the names of list targets with named (#461)", {
+  expect_identical(
+    stabilize(list(a = 1), list(), named = TRUE, .extra_named = TRUE),
+    list(a = 1)
+  )
+  expect_pkg_error_classes(
+    stabilize(list(1, 2), list(), named = TRUE, .extra_unnamed = TRUE),
+    "stbl",
+    "bad_named"
+  )
+  expect_pkg_error_classes(
+    stabilize(list(a = 1), list(), named = FALSE, .extra_named = TRUE),
+    "stbl",
+    "bad_named"
+  )
+  expect_pkg_error_classes(
+    stabilize(
+      list(a = 1, z = 2),
+      list(),
+      named = c("a", "b"),
+      .extra_named = TRUE
+    ),
+    "stbl",
+    "allowed_names"
+  )
+  expect_identical(
+    stabilize(
+      list(a = 1, b = 2),
+      list(),
+      named = c("a", "b"),
+      .extra_named = TRUE
+    ),
+    list(a = 1, b = 2)
+  )
+})
+
+test_that("stabilize() passes .extra_named and .extra_unnamed to stabilize_lst() (#461)", {
+  expect_identical(
+    stabilize(
+      list(a = "1", b = 2),
+      list(),
+      .extra_named = stabilize_int_scalar
+    ),
+    list(a = 1L, b = 2L)
+  )
+  expect_identical(
+    stabilize(list("1", 2), list(), .extra_unnamed = stabilize_int_scalar),
+    list(1L, 2L)
+  )
+  expect_pkg_error_classes(
+    stabilize(list(a = 1), list()),
+    "stbl",
+    "bad_extra_named"
+  )
+  expect_pkg_error_classes(
+    stabilize(list(1), list()),
+    "stbl",
+    "bad_extra_unnamed"
   )
 })
 

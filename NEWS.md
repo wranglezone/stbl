@@ -4,6 +4,7 @@
 
 * Names on an atomic `.required` (`stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions) are now significant: a named element is a conditional requirement (see "New features" below). If you generate `.required` programmatically in a way that produces names (e.g., with `sapply()` over a character vector), wrap it in `unname()` (#291).
 * `specify_<vector>()` (and their scalar variants and synonyms), `specify_names()`, and `specify_each()` (other than the `spec` argument) now require named arguments (#402).
+* `stabilize_lst()` and `specify_lst()` (and their synonyms) rename `.named` to `.extra_named` and `.unnamed` to `.extra_unnamed`, to avoid overlap with the `named` argument of other functions. The error classes for extra elements are now `<stbl-error-bad_extra_named>` and `<stbl-error-bad_extra_unnamed>` (#461).
 * `to_chr()`, `to_chr_scalar()`, `stabilize_chr()`, `stabilize_chr_scalar()`, `specify_chr()`, and `specify_chr_scalar()` (and their synonyms, and so `to()` with a character target) gain a `coerce_function` argument, defaulting to `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior (#393).
 * `stbl_to()` (C API) gains an `args` argument for extra arguments such as `coerce_function` that are forwarded to `to()`. Update existing C callers to pass `R_NilValue` for none. A bare function with `coerce_function = TRUE` can't be converted to its name from C and raises a `<stbl-error-coerce-character>` error; pass a quosure wrapping the function instead (#447).
 * `to()` with a data frame target now names the column after the variable (rather than `x`). `to_df()` and `stabilize_df()` follow the same rule: a vector is converted to a one-column data frame named `x_arg` if that is a syntactic name, and is otherwise an error. So `stabilize_df()` now accepts a vector passed as a variable (#462).
@@ -12,7 +13,7 @@
 
 * `stabilize_df()` and `specify_df()` (and their synonyms) gain `.named` to check column names and `.unique` to require distinct rows (#448).
 * `stabilize_lst()` and `stabilize_df()` (and their synonyms) gain a `.to_arg` argument, so `stabilize()` names both `x` and the target when list and data frame conversions fail (#459).
-* New `stabilize()` function (and its synonym `stabilise()`) converts `x` to the type of its `.to` argument and checks the result with the matching `stabilize_*()` function, or with `stabilize_arg()` if there is none (#448).
+* New `stabilize()` function (and its synonym `stabilise()`) converts `x` to the type of its `.to` argument and checks the result with the matching `stabilize_*()` function, or with `stabilize_arg()` if there is none (#448, #461).
 * `stabilize_chr()`, `stabilize_date()`, `stabilize_dbl()`, `stabilize_dttm()`, `stabilize_dur()`, `stabilize_fct()`, `stabilize_int()`, `stabilize_lgl()`, and `stabilize_time()` (and their scalar variants and synonyms) gain a `to_arg` argument to name the conversion target in error messages, as in the `to_*()` functions (#448).
 * `stabilize_arg()` with `unique = TRUE` now compares the rows of a data frame, instead of giving wrong results (#448).
 * `stabilize_arg()` (and so `stabilize()`) now throws classed stbl errors when `x` can't be checked for `NA` values, size, or uniqueness, and no longer warns when checking a function for `NA` values. Conversion errors from `to()` and the `to_*()` functions now include the underlying error as their parent, which can explain why the conversion failed (#448).
@@ -37,7 +38,7 @@
 
 ## Bug fixes
 
-* `stabilize_lst()` and `stabilize_df()` (and their `specify_*()` versions) now require every name in `.required`, not just names that have a spec in `...`. A call with `.named = FALSE` (or `.extra_cols = FALSE`) and a required name that has no spec now errors early with class `<stbl-error-bad_required>` (#291).
+* `stabilize_lst()` and `stabilize_df()` (and their `specify_*()` versions) now require every name in `.required`, not just names that have a spec in `...`. A call with `.extra_named = FALSE` (or `.extra_cols = FALSE`) and a required name that has no spec now errors early with class `<stbl-error-bad_required>` (#291, #461).
 * `specify_lst()` gains the `.allow_duplicate_names` argument of `stabilize_lst()`, so a specified list stabilizer can allow duplicate names (#400).
 * `stbl_to()` (C API) now builds factor levels the same way as `to()`: levels inferred from doubles are in numeric order, and a factor input keeps its levels (#450).
 * `stbl_to()` (C API) now sends classed input other than factors, such as a `Date`, to `to()`, so it gives the same result or error as `to()` instead of converting by base type (#452).

@@ -26,11 +26,11 @@
       ! `x` must contain column "c" when "b" is present.
       x must contain columns "f" and "g" when "d" and "e" are present.
 
-# .check_required_have_specs() errors when FALSE and specs are missing (#291)
+# .check_required_have_specs() errors when FALSE and specs are missing (#291, #461)
 
     Code
-      .check_required_have_specs(required, spec_names = "a", named = FALSE,
-        named_arg = ".extra_cols", call = rlang::current_env())
+      .check_required_have_specs(required, spec_names = "a", extra_named = FALSE,
+        extra_named_arg = ".extra_cols", call = rlang::current_env())
     Condition <stbl-error-bad_required>
       Error:
       ! Every name in the requirements must have a spec in `...` when `.extra_cols` is `FALSE`.

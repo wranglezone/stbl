@@ -212,34 +212,34 @@
   )
 }
 
-#' Check that required names without specs are compatible with `.named`
+#' Check that required names without specs are compatible with `.extra_named`
 #'
 #' A required name that has no spec can only be present if extra named elements
 #' are allowed, so an explicit `FALSE` is an inconsistent call.
 #'
 #' @param required A canonical requirements list.
 #' @param spec_names `(character)` Names that have a spec.
-#' @param named The extra-element control (`.named` or `.extra_cols`).
-#' @param named_arg (`character(1)`) Name of the `named` argument.
+#' @param extra_named The extra-element control (`.extra_named` or `.extra_cols`).
+#' @param extra_named_arg (`character(1)`) Name of the `extra_named` argument.
 #' @inheritParams .shared-params
 #' @returns `NULL`, invisibly, if the check passes.
 #' @keywords internal
 .check_required_have_specs <- function(
   required,
   spec_names,
-  named,
-  named_arg,
+  extra_named,
+  extra_named_arg,
   call
 ) {
   unspecced <- setdiff(.required_names(required), spec_names)
-  if (!length(unspecced) || !isFALSE(named)) {
+  if (!length(unspecced) || !isFALSE(extra_named)) {
     return(invisible(NULL))
   }
   .stbl_abort(
     c(
       paste(
         "Every name in the requirements must have a spec in {.arg ...} when",
-        "{.arg {named_arg}} is {.code FALSE}."
+        "{.arg {extra_named_arg}} is {.code FALSE}."
       ),
       x = "Missing spec{?s} for: {.val {unspecced}}",
       i = "Use {.code NULL} to allow required names without specs."
