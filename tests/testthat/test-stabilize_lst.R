@@ -786,3 +786,40 @@ test_that("stabilize_lst() accepts .to_arg (#459)", {
     "list"
   )
 })
+
+test_that("stabilize_lst() allows NA elements by default (#460)", {
+  x <- list(a = NA, b = 1L)
+  expect_identical(stabilize_lst(x, .named = TRUE), x)
+})
+
+test_that("stabilize_lst() rejects NA elements with .allow_na = FALSE (#460)", {
+  expect_pkg_error_snapshot(
+    stabilize_lst(
+      list(a = NA, b = 1L, c = NA),
+      .named = TRUE,
+      .allow_na = FALSE
+    ),
+    "stbl",
+    "bad_na"
+  )
+})
+
+test_that("stabilize_lst() ignores NA inside longer elements (#460)", {
+  x <- list(a = c(1, NA), b = 1L)
+  expect_identical(
+    stabilize_lst(x, .named = TRUE, .allow_na = FALSE),
+    x
+  )
+})
+
+test_that("stabilize_lst() checks NA after converting elements (#460)", {
+  expect_pkg_error_classes(
+    stabilize_lst(
+      list(a = 1L),
+      a = function(x, ...) NA,
+      .allow_na = FALSE
+    ),
+    "stbl",
+    "bad_na"
+  )
+})

@@ -15,6 +15,7 @@ specify_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names()
 )
@@ -29,6 +30,7 @@ specify_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names()
 )
@@ -75,6 +77,8 @@ If \code{NULL} (default), the row count is not checked.}
 If \code{NULL} (default), the row count is not checked.}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
+\item{.allow_na}{(\code{logical(1)}) Are NA values ok?}
 
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 

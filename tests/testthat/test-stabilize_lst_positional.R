@@ -273,3 +273,13 @@ test_that("stabilize_lst_positional() coerces functions only on request (#284)",
     "bad_function"
   )
 })
+
+test_that("stabilize_lst_positional() supports .allow_na (#460)", {
+  x <- list(NA, 1L)
+  expect_identical(stabilize_lst_positional(x, to_lgl, to_int), x)
+  expect_pkg_error_classes(
+    stabilize_lst_positional(x, to_lgl, to_int, .allow_na = FALSE),
+    "stbl",
+    "bad_na"
+  )
+})

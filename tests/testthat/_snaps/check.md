@@ -205,3 +205,13 @@
       Error:
       ! `given` must contain name "c".
 
+# .check_na() reports data frame NA locations by column and row (#460)
+
+    Code
+      .check_na(df, allow_na = FALSE)
+    Condition <stbl-error-bad_na>
+      Error:
+      ! `df` must not contain NA values.
+      * Column "a": row 2 and 3
+      * Column "b": row 3
+

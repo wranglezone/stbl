@@ -16,6 +16,7 @@ stabilize_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -33,6 +34,7 @@ stabilise_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -50,6 +52,7 @@ stabilize_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -67,6 +70,7 @@ stabilise_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -84,6 +88,7 @@ stabilize_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -101,6 +106,7 @@ stabilise_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -136,6 +142,8 @@ when \code{.allow_zero_length = TRUE}. This is independent of \code{.min_size} a
 \item{.unique}{(\code{logical(1)}) Should all elements in \code{x} be distinct?}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
+\item{.allow_na}{(\code{logical(1)}) Are NA values ok?}
 
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 
@@ -173,6 +181,7 @@ simplification is possible), or an error condition with classes
 \item \verb{<stbl-error-bad_additional>} when extra elements are present but \code{.additional} is \code{NULL} or \code{FALSE}.
 \item \verb{<stbl-error-bad_function>} for functions when \code{.coerce_function = FALSE} (the default).
 \item \verb{<stbl-error-bad_n_required>} when \code{.n_required} is out of range.
+\item \verb{<stbl-error-bad_na>} when \code{.allow_na = FALSE} and an element of \code{.x} is \code{NA}.
 \item \verb{<stbl-error-bad_named>} when \code{.x} has named elements.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-cant_stabilize_positional>} when any element fails its spec; the condition's \code{locations} element gives the positions that failed.

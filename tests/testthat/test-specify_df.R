@@ -116,3 +116,10 @@ test_that("specify_df() forwards .named and .unique (#448)", {
     "duplicate_elements"
   )
 })
+
+test_that("specify_df() passes .allow_na (#460)", {
+  df <- data.frame(a = c(1, NA))
+  spec <- specify_df(.extra_cols = TRUE, .allow_na = FALSE)
+  expect_pkg_error_classes(spec(df), "stbl", "bad_na")
+  expect_identical(specify_df(.extra_cols = TRUE)(df), df)
+})

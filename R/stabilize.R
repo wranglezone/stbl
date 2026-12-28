@@ -356,11 +356,12 @@ stabilize.list <- function(
   }
   force(x_arg)
   force(x_class)
-  result <- .inject_supplied(
+  .inject_supplied(
     stabilize_lst,
     .x = x,
     ...,
     .allow_null = allow_null,
+    .allow_na = allow_na,
     .x_arg = x_arg,
     .to_arg = to_arg,
     .call = call,
@@ -372,9 +373,6 @@ stabilize.list <- function(
       .unique = if (!isFALSE(unique)) unique
     )
   )
-  # stabilize_lst() has no NA check of its own.
-  .check_na(result, allow_na = allow_na, x_arg = x_arg, call = call)
-  result
 }
 
 #' @export
@@ -414,11 +412,12 @@ stabilize.data.frame <- function(
   }
   force(x_arg)
   force(x_class)
-  result <- .inject_supplied(
+  .inject_supplied(
     stabilize_df,
     .x = x,
     ...,
     .allow_null = allow_null,
+    .allow_na = allow_na,
     .x_arg = x_arg,
     .to_arg = to_arg,
     .call = call,
@@ -430,9 +429,6 @@ stabilize.data.frame <- function(
       .unique = if (!isFALSE(unique)) unique
     )
   )
-  # stabilize_df() has no NA check of its own.
-  .check_na(result, allow_na = allow_na, x_arg = x_arg, call = call)
-  result
 }
 
 #' @export

@@ -30,3 +30,8 @@ test_that("specify_lst_positional() appends specs from ... (#284)", {
   spec <- specify_tuple(stabilize_int_scalar)
   expect_identical(spec(list(1, "a"), stabilize_chr_scalar), list(1L, "a"))
 })
+
+test_that("specify_lst_positional() passes .allow_na (#460)", {
+  spec <- specify_lst_positional(to_lgl, .allow_na = FALSE)
+  expect_pkg_error_classes(spec(list(NA)), "stbl", "bad_na")
+})

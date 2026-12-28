@@ -50,6 +50,9 @@
 #'   or not it has a spec in `...` (see `.named`). A zero-length `.x` (such as
 #'   `list()`) skips this check when `.allow_zero_length = TRUE`. See `required`
 #'   in [stabilize_names)()] for details on expressing conditional requirements.
+#' @param .allow_na (`logical(1)`) Are `NA` elements ok? If `FALSE`, any
+#'   top-level element of `.x` that is `NA` is an error. Elements that are
+#'   longer vectors containing `NA` are not checked.
 #' @param .to_arg (`character(1)` or `NULL`) The name of the object that `.x`
 #'   is being converted to match, for use in conversion error messages.
 #' @inheritParams .shared-params
@@ -65,6 +68,7 @@
 #'   .doc_err("bad_function", "for functions when `.coerce_function = FALSE` (the default)."),
 #'   .doc_err("bad_named", "when extra named elements are present but `.named` is `NULL` or `FALSE`."),
 #'   .doc_err_null(".allow_null"),
+#'   .doc_err("bad_na", "when `.allow_na = FALSE` and an element of `.x` is `NA`."),
 #'   .doc_err(c("bad_patterns", "invalid_regex"), "when a name of `.patterns` is not a valid regular expression."),
 #'   .doc_err(c("bad_patterns", "invalid_spec"), "when an element of `.patterns` is not a function."),
 #'   .doc_err(c("bad_patterns", "missing_name"), "when an element of `.patterns` is unnamed."),
@@ -173,6 +177,7 @@ stabilize_lst <- function(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -243,6 +248,8 @@ stabilize_lst <- function(
     .x_arg = .x_arg,
     .call = .call
   )
+  # Run after validation so converted values are checked.
+  .check_na(.x, allow_na = .allow_na, x_arg = .x_arg, call = .call)
   # Run after validation so converted values (e.g. "1" and 1L both becoming
   # 1L) are compared, not the original inputs.
   .check_unique(

@@ -158,3 +158,9 @@ test_that("specify_lst() applies and validates .patterns (#292)", {
     "invalid_regex"
   )
 })
+
+test_that("specify_lst() passes .allow_na (#460)", {
+  spec <- specify_lst(.named = TRUE, .allow_na = FALSE)
+  expect_pkg_error_classes(spec(list(a = NA)), "stbl", "bad_na")
+  expect_identical(specify_lst(.named = TRUE)(list(a = NA)), list(a = NA))
+})

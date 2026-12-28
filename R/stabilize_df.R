@@ -66,6 +66,7 @@
 #'   .doc_err("duplicate_elements", "when `.unique = TRUE` and duplicate rows are present."),
 #'   .doc_err_named_fn(),
 #'   .doc_err_null(".allow_null"),
+#'   .doc_err("bad_na", "when `.allow_na = FALSE` and any column of `.x` contains `NA`. The error reports the columns and rows."),
 #'   .doc_err(c("bad_patterns", "invalid_regex"), "when a name of `.patterns` is not a valid regular expression."),
 #'   .doc_err(c("bad_patterns", "invalid_spec"), "when an element of `.patterns` is not a function."),
 #'   .doc_err(c("bad_patterns", "missing_name"), "when an element of `.patterns` is unnamed."),
@@ -168,6 +169,7 @@ stabilize_df <- function(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -250,6 +252,8 @@ stabilize_df <- function(
   }
 
   .check_named(.x, named = .named, x_arg = .x_arg, call = .call)
+  # After validation, so that converted values are checked.
+  .check_na(.x, allow_na = .allow_na, x_arg = .x_arg, call = .call)
   # After validation, so that converted values are compared.
   .check_unique(.x, unique = .unique, x_arg = .x_arg, call = .call)
 

@@ -29,6 +29,9 @@
     subclass = "cant_check_na"
   )
   if (any(failures)) {
+    if (is.data.frame(x)) {
+      .abort_na_df(failures, x_arg = x_arg, call = call)
+    }
     locations <- which(failures)
     .stop_must(
       msg = "must not contain NA values.",
@@ -41,6 +44,41 @@
     )
   }
   return(invisible(NULL))
+}
+
+#' Abort because a data frame contains NA values
+#'
+#' Matrix indices are confusing for data frames, so locations are reported by
+#' column and row.
+#'
+#' @param failures `(logical matrix)` The result of `is.na()` on a data frame.
+#' @inheritParams .shared-params
+#' @returns Does not return; always signals an error.
+#' @keywords internal
+.abort_na_df <- function(failures, x_arg, call) {
+  cols <- which(colSums(failures) > 0L)
+  col_names <- names(cols)
+  locations <- lapply(cols, function(col) which(failures[, col]))
+  names(locations) <- col_names
+  na_msgs <- vapply(
+    seq_along(cols),
+    function(i) {
+      col_name <- col_names[[i]]
+      rows <- as.character(locations[[i]])
+      format_inline("Column {.val {col_name}}: row{?s} {rows}")
+    },
+    character(1)
+  )
+  names(na_msgs) <- rep("*", length(na_msgs))
+  .stop_must(
+    msg = "must not contain NA values.",
+    x_arg = x_arg,
+    additional_msg = na_msgs,
+    call = call,
+    subclass = "bad_na",
+    message_env = rlang::current_env(),
+    locations = locations
+  )
 }
 
 #' Check the size of an object

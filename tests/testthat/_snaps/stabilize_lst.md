@@ -238,3 +238,12 @@
       Error:
       ! Can't convert `sum` <primitive function> to match `target` <list>.
 
+# stabilize_lst() rejects NA elements with .allow_na = FALSE (#460)
+
+    Code
+      stabilize_lst(list(a = NA, b = 1L, c = NA), .named = TRUE, .allow_na = FALSE)
+    Condition <stbl-error-bad_na>
+      Error:
+      ! `list(a = NA, b = 1L, c = NA)` must not contain NA values.
+      * NA locations: 1 and 3
+
