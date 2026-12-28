@@ -335,3 +335,15 @@ test_that(".check_unique() compares data frame rows (#448)", {
 test_that(".check_na() skips functions (#noissue)", {
   expect_null(.check_na(mean, allow_na = FALSE))
 })
+
+test_that(".check_na() reports data frame NA locations by column and row (#460)", {
+  df <- data.frame(a = c(1, NA, NA), b = c("x", "y", NA))
+  expect_pkg_error_snapshot(
+    .check_na(df, allow_na = FALSE),
+    "stbl",
+    "bad_na"
+  )
+  cnd <- rlang::catch_cnd(.check_na(df, allow_na = FALSE))
+  expect_identical(cnd$locations, list(a = 2:3, b = 3L))
+  expect_null(.check_na(data.frame(a = 1:2), allow_na = FALSE))
+})

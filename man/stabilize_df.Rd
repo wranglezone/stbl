@@ -18,6 +18,7 @@ stabilize_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -37,6 +38,7 @@ stabilise_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -56,6 +58,7 @@ stabilize_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -75,6 +78,7 @@ stabilise_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -128,6 +132,8 @@ If \code{NULL} (default), the row count is not checked.}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
+\item{.allow_na}{(\code{logical(1)}) Are NA values ok?}
+
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 
 \item{.required}{\verb{(character or list)} Names of columns that must be present
@@ -166,6 +172,7 @@ The validated data frame, or an error condition with classes
 \verb{<stbl-error>}, \verb{<stbl-condition>}, \verb{<rlang_error>}, \verb{<error>}, \verb{<condition>}, and a specific class by failure mode:
 \itemize{
 \item \verb{<stbl-error-allowed_names>} when names are not in \code{named}.
+\item \verb{<stbl-error-bad_na>} when \code{.allow_na = FALSE} and any column of \code{.x} contains \code{NA}. The error reports the columns and rows.
 \item \verb{<stbl-error-bad_named>} when list input has unnamed elements, when extra columns are present but \code{.extra_cols} is \code{NULL} or \code{FALSE}, or when the column names don't satisfy \code{.named}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-bad_patterns-invalid_regex>} when a name of \code{.patterns} is not a valid regular expression.

@@ -12,6 +12,7 @@ specify_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -25,6 +26,7 @@ specify_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -38,6 +40,7 @@ specify_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -68,6 +71,8 @@ when \code{.allow_zero_length = TRUE}. This is independent of \code{.min_size} a
 \item{.unique}{(\code{logical(1)}) Should all elements in \code{x} be distinct?}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
+\item{.allow_na}{(\code{logical(1)}) Are NA values ok?}
 
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 

@@ -49,6 +49,7 @@ specify_df <- function(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names()
 ) {
@@ -94,6 +95,7 @@ specify_df <- function(
           .min_rows = .min_rows,
           .max_rows = .max_rows,
           .allow_null = .allow_null,
+          .allow_na = .allow_na,
           .allow_zero_length = .allow_zero_length,
           .required = .required,
           .x_arg = .x_arg,

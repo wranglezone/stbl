@@ -13,6 +13,7 @@ specify_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -29,6 +30,7 @@ specify_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -83,6 +85,10 @@ duplicate names?}
 \code{TRUE}, duplicated elements are rejected.}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
+
+\item{.allow_na}{(\code{logical(1)}) Are \code{NA} elements ok? If \code{FALSE}, any
+top-level element of \code{.x} that is \code{NA} is an error. Elements that are
+longer vectors containing \code{NA} are not checked.}
 
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 

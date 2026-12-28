@@ -446,3 +446,21 @@ test_that("stabilize_df() converts named vectors, like to_df() (#462)", {
     "data.frame"
   )
 })
+
+test_that("stabilize_df() allows NA by default (#460)", {
+  df <- data.frame(a = c(1, NA))
+  expect_identical(stabilize_df(df, .extra_cols = TRUE), df)
+})
+
+test_that("stabilize_df() rejects NA with .allow_na = FALSE (#460)", {
+  df <- data.frame(a = c(1, NA, NA), b = c("x", "y", NA))
+  expect_pkg_error_classes(
+    stabilize_df(df, .extra_cols = TRUE, .allow_na = FALSE),
+    "stbl",
+    "bad_na"
+  )
+  expect_identical(
+    stabilize_df(data.frame(a = 1:2), .extra_cols = TRUE, .allow_na = FALSE),
+    data.frame(a = 1:2)
+  )
+})

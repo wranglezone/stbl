@@ -16,6 +16,7 @@ stabilize_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -37,6 +38,7 @@ stabilize_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -58,6 +60,7 @@ stabilise_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -79,6 +82,7 @@ stabilise_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -140,6 +144,10 @@ duplicate names?}
 
 \item{.allow_null}{(\code{logical(1)}) Is NULL an acceptable value?}
 
+\item{.allow_na}{(\code{logical(1)}) Are \code{NA} elements ok? If \code{FALSE}, any
+top-level element of \code{.x} that is \code{NA} is an error. Elements that are
+longer vectors containing \code{NA} are not checked.}
+
 \item{.allow_zero_length}{(\code{logical(1)}) Are zero-length vectors acceptable?}
 
 \item{.min_size}{(\code{integer(1)}) The minimum size of the object. Object size
@@ -191,6 +199,7 @@ simplification is possible), or an error condition with classes
 \verb{<stbl-error>}, \verb{<stbl-condition>}, \verb{<rlang_error>}, \verb{<error>}, \verb{<condition>}, and a specific class by failure mode:
 \itemize{
 \item \verb{<stbl-error-bad_function>} for functions when \code{.coerce_function = FALSE} (the default).
+\item \verb{<stbl-error-bad_na>} when \code{.allow_na = FALSE} and an element of \code{.x} is \code{NA}.
 \item \verb{<stbl-error-bad_named>} when extra named elements are present but \code{.named} is \code{NULL} or \code{FALSE}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-bad_patterns-invalid_regex>} when a name of \code{.patterns} is not a valid regular expression.

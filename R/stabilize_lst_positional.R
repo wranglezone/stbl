@@ -36,6 +36,7 @@
 #'   .doc_err("bad_n_required", "when `.n_required` is out of range."),
 #'   .doc_err("bad_named", "when `.x` has named elements."),
 #'   .doc_err_null(".allow_null"),
+#'   .doc_err("bad_na", "when `.allow_na = FALSE` and an element of `.x` is `NA`."),
 #'   .doc_err("cant_stabilize_positional", "when any element fails its spec; the condition's `locations` element gives the positions that failed."),
 #'   .doc_err(c("coerce", "list"), "when `.x` cannot be converted to a list."),
 #'   .doc_err("duplicate_elements", "when `.unique = TRUE` and duplicate elements are present."),
@@ -106,6 +107,7 @@ stabilize_lst_positional <- function(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -163,6 +165,7 @@ stabilize_lst_positional <- function(
     x_class = .x_class,
     call = .call
   )
+  .check_na(.x, allow_na = .allow_na, x_arg = .x_arg, call = .call)
   # Run after validation so converted values are compared.
   .check_unique(.x, unique = .unique, x_arg = .x_arg, call = .call)
 
