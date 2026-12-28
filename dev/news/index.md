@@ -164,6 +164,15 @@
   of spec order
   ([\#408](https://github.com/wranglezone/stbl/issues/408)).
 - [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
+  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
+  and their `specify_*()` versions gain `.allow_na` to reject `NA`
+  elements (lists) or values (data frames). `bad_na` errors for data
+  frames now report the column and row of each `NA` instead of matrix
+  indices, including from
+  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
+  ([\#460](https://github.com/wranglezone/stbl/issues/460)).
+- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
   [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md),
   and

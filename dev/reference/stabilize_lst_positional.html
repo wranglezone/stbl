@@ -62,6 +62,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -79,6 +80,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -96,6 +98,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -113,6 +116,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -130,6 +134,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -147,6 +152,7 @@ are synonyms.</p>
 <span>  .n_required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...length</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -195,6 +201,10 @@ when <code>.allow_zero_length = TRUE</code>. This is independent of <code>.min_s
 
 <dt id="arg--allow-null">.allow_null<a class="anchor" aria-label="anchor" href="#arg--allow-null"></a></dt>
 <dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
+<dt id="arg--allow-na">.allow_na<a class="anchor" aria-label="anchor" href="#arg--allow-na"></a></dt>
+<dd><p>(<code>logical(1)</code>) Are NA values ok?</p></dd>
 
 
 <dt id="arg--allow-zero-length">.allow_zero_length<a class="anchor" aria-label="anchor" href="#arg--allow-zero-length"></a></dt>
@@ -247,6 +257,7 @@ simplification is possible), or an error condition with classes</p>
 <p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-bad_additional&gt;</code> when extra elements are present but <code>.additional</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_function&gt;</code> for functions when <code>.coerce_function = FALSE</code> (the default).</p></li>
 <li><p><code>&lt;stbl-error-bad_n_required&gt;</code> when <code>.n_required</code> is out of range.</p></li>
+<li><p><code>&lt;stbl-error-bad_na&gt;</code> when <code>.allow_na = FALSE</code> and an element of <code>.x</code> is <code>NA</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_named&gt;</code> when <code>.x</code> has named elements.</p></li>
 <li><p><code>&lt;stbl-error-bad_null&gt;</code> for <code>NULL</code> values when <code>.allow_null = FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-cant_stabilize_positional&gt;</code> when any element fails its spec; the condition's <code>locations</code> element gives the positions that failed.</p></li>

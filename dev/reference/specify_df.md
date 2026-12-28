@@ -18,6 +18,7 @@ specify_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names()
 )
@@ -32,6 +33,7 @@ specify_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names()
 )
@@ -106,6 +108,10 @@ specify_data_frame(
 - .allow_null:
 
   (`logical(1)`) Is NULL an acceptable value?
+
+- .allow_na:
+
+  (`logical(1)`) Are NA values ok?
 
 - .allow_zero_length:
 

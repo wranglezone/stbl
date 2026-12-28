@@ -14,6 +14,7 @@ specify_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -27,6 +28,7 @@ specify_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -40,6 +42,7 @@ specify_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -87,6 +90,10 @@ specify_tuple(
 - .allow_null:
 
   (`logical(1)`) Is NULL an acceptable value?
+
+- .allow_na:
+
+  (`logical(1)`) Are NA values ok?
 
 - .allow_zero_length:
 

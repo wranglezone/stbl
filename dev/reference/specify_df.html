@@ -56,6 +56,7 @@ provided arguments. <code>specify_data_frame()</code> is a synonym of <code>spec
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -70,6 +71,7 @@ provided arguments. <code>specify_data_frame()</code> is a synonym of <code>spec
 <span>  .min_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .required <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dots.html" class="external-link">...names</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -135,6 +137,10 @@ If <code>NULL</code> (default), the row count is not checked.</p></dd>
 
 <dt id="arg--allow-null">.allow_null<a class="anchor" aria-label="anchor" href="#arg--allow-null"></a></dt>
 <dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
+<dt id="arg--allow-na">.allow_na<a class="anchor" aria-label="anchor" href="#arg--allow-na"></a></dt>
+<dd><p>(<code>logical(1)</code>) Are NA values ok?</p></dd>
 
 
 <dt id="arg--allow-zero-length">.allow_zero_length<a class="anchor" aria-label="anchor" href="#arg--allow-zero-length"></a></dt>

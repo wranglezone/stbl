@@ -54,6 +54,7 @@ provided arguments. <code>specify_list()</code> is a synonym of <code>specify_ls
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -70,6 +71,7 @@ provided arguments. <code>specify_list()</code> is a synonym of <code>specify_ls
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  .allow_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .allow_zero_length <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .min_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .max_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -137,6 +139,12 @@ duplicate names?</p></dd>
 
 <dt id="arg--allow-null">.allow_null<a class="anchor" aria-label="anchor" href="#arg--allow-null"></a></dt>
 <dd><p>(<code>logical(1)</code>) Is NULL an acceptable value?</p></dd>
+
+
+<dt id="arg--allow-na">.allow_na<a class="anchor" aria-label="anchor" href="#arg--allow-na"></a></dt>
+<dd><p>(<code>logical(1)</code>) Are <code>NA</code> elements ok? If <code>FALSE</code>, any
+top-level element of <code>.x</code> that is <code>NA</code> is an error. Elements that are
+longer vectors containing <code>NA</code> are not checked.</p></dd>
 
 
 <dt id="arg--allow-zero-length">.allow_zero_length<a class="anchor" aria-label="anchor" href="#arg--allow-zero-length"></a></dt>

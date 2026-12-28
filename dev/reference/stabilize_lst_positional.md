@@ -16,6 +16,7 @@ stabilize_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -33,6 +34,7 @@ stabilise_lst_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -50,6 +52,7 @@ stabilize_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -67,6 +70,7 @@ stabilise_list_positional(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -84,6 +88,7 @@ stabilize_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -101,6 +106,7 @@ stabilise_tuple(
   .n_required = ...length(),
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -155,6 +161,10 @@ stabilise_tuple(
 - .allow_null:
 
   (`logical(1)`) Is NULL an acceptable value?
+
+- .allow_na:
+
+  (`logical(1)`) Are NA values ok?
 
 - .allow_zero_length:
 
@@ -216,6 +226,9 @@ simplification is possible), or an error condition with classes
   `.coerce_function = FALSE` (the default).
 
 - `<stbl-error-bad_n_required>` when `.n_required` is out of range.
+
+- `<stbl-error-bad_na>` when `.allow_na = FALSE` and an element of `.x`
+  is `NA`.
 
 - `<stbl-error-bad_named>` when `.x` has named elements.
 

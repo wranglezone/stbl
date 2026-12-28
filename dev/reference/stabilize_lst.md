@@ -18,6 +18,7 @@ stabilize_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -39,6 +40,7 @@ stabilize_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -60,6 +62,7 @@ stabilise_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -81,6 +84,7 @@ stabilise_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -170,6 +174,12 @@ stabilise_list(
 
   (`logical(1)`) Is NULL an acceptable value?
 
+- .allow_na:
+
+  (`logical(1)`) Are `NA` elements ok? If `FALSE`, any top-level element
+  of `.x` that is `NA` is an error. Elements that are longer vectors
+  containing `NA` are not checked.
+
 - .allow_zero_length:
 
   (`logical(1)`) Are zero-length vectors acceptable?
@@ -248,6 +258,9 @@ simplification is possible), or an error condition with classes
 
 - `<stbl-error-bad_function>` for functions when
   `.coerce_function = FALSE` (the default).
+
+- `<stbl-error-bad_na>` when `.allow_na = FALSE` and an element of `.x`
+  is `NA`.
 
 - `<stbl-error-bad_named>` when extra named elements are present but
   `.named` is `NULL` or `FALSE`.

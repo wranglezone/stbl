@@ -16,6 +16,7 @@ specify_lst(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -32,6 +33,7 @@ specify_list(
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .min_size = NULL,
   .max_size = NULL,
@@ -112,6 +114,12 @@ specify_list(
 - .allow_null:
 
   (`logical(1)`) Is NULL an acceptable value?
+
+- .allow_na:
+
+  (`logical(1)`) Are `NA` elements ok? If `FALSE`, any top-level element
+  of `.x` that is `NA` is an error. Elements that are longer vectors
+  containing `NA` are not checked.
 
 - .allow_zero_length:
 

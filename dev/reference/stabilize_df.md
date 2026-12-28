@@ -21,6 +21,7 @@ stabilize_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -40,6 +41,7 @@ stabilise_df(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -59,6 +61,7 @@ stabilize_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -78,6 +81,7 @@ stabilise_data_frame(
   .min_rows = NULL,
   .max_rows = NULL,
   .allow_null = TRUE,
+  .allow_na = TRUE,
   .allow_zero_length = TRUE,
   .required = ...names(),
   .x_arg = caller_arg(.x),
@@ -161,6 +165,10 @@ stabilise_data_frame(
 
   (`logical(1)`) Is NULL an acceptable value?
 
+- .allow_na:
+
+  (`logical(1)`) Are NA values ok?
+
 - .allow_zero_length:
 
   (`logical(1)`) Are zero-length vectors acceptable?
@@ -215,6 +223,9 @@ The validated data frame, or an error condition with classes
 `<condition>`, and a specific class by failure mode:
 
 - `<stbl-error-allowed_names>` when names are not in `named`.
+
+- `<stbl-error-bad_na>` when `.allow_na = FALSE` and any column of `.x`
+  contains `NA`. The error reports the columns and rows.
 
 - `<stbl-error-bad_named>` when list input has unnamed elements, when
   extra columns are present but `.extra_cols` is `NULL` or `FALSE`, or
