@@ -2,7 +2,7 @@
 % Please edit documentation in R/stabilize_lst.R
 \name{.resolve_extra_control}
 \alias{.resolve_extra_control}
-\title{Resolve a \code{.named}/\code{.unnamed}-style extra-element control argument}
+\title{Resolve an \code{.extra_named}/\code{.extra_unnamed}-style extra-element control arg}
 \usage{
 .resolve_extra_control(control, control_arg, call)
 }

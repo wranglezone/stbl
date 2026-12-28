@@ -64,8 +64,7 @@ must have a spec in \code{...}.
 instead.}
 
 \item{.named}{Controls the column names of \code{.x}. See \code{named} in
-\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values. This differs from \code{.named} in
-\code{\link[=stabilize_lst]{stabilize_lst()}}, whose role is filled here by \code{.extra_cols}.}
+\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values.}
 
 \item{.unique}{(\code{logical(1)}) Should all rows in \code{.x} be distinct? Rows are
 compared after the columns are validated.}

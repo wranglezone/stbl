@@ -118,8 +118,7 @@ must have a spec in \code{...}.
 instead.}
 
 \item{.named}{Controls the column names of \code{.x}. See \code{named} in
-\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values. This differs from \code{.named} in
-\code{\link[=stabilize_lst]{stabilize_lst()}}, whose role is filled here by \code{.extra_cols}.}
+\code{\link[=stabilize_arg]{stabilize_arg()}} for the accepted values.}
 
 \item{.unique}{(\code{logical(1)}) Should all rows in \code{.x} be distinct? Rows are
 compared after the columns are validated.}
@@ -172,15 +171,16 @@ The validated data frame, or an error condition with classes
 \verb{<stbl-error>}, \verb{<stbl-condition>}, \verb{<rlang_error>}, \verb{<error>}, \verb{<condition>}, and a specific class by failure mode:
 \itemize{
 \item \verb{<stbl-error-allowed_names>} when names are not in \code{named}.
+\item \verb{<stbl-error-bad_extra_named>} when extra columns are present but \code{.extra_cols} is \code{NULL} or \code{FALSE}.
+\item \verb{<stbl-error-bad_extra_unnamed>} when the data frame has unnamed columns.
 \item \verb{<stbl-error-bad_na>} when \code{.allow_na = FALSE} and any column of \code{.x} contains \code{NA}. The error reports the columns and rows.
-\item \verb{<stbl-error-bad_named>} when list input has unnamed elements, when extra columns are present but \code{.extra_cols} is \code{NULL} or \code{FALSE}, or when the column names don't satisfy \code{.named}.
+\item \verb{<stbl-error-bad_named>} when list input has unnamed elements, or when the column names don't satisfy \code{.named}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-bad_patterns-invalid_regex>} when a name of \code{.patterns} is not a valid regular expression.
 \item \verb{<stbl-error-bad_patterns-invalid_spec>} when an element of \code{.patterns} is not a function.
 \item \verb{<stbl-error-bad_patterns-missing_name>} when an element of \code{.patterns} is unnamed.
 \item \verb{<stbl-error-bad_patterns-not_list>} when \code{.patterns} is not a list.
 \item \verb{<stbl-error-bad_required>} when \code{.required} is invalid, or when \code{.extra_cols = FALSE} and a name in \code{.required} has no spec in \code{...}.
-\item \verb{<stbl-error-bad_unnamed>} when the data frame has unnamed columns.
 \item \verb{<stbl-error-cant_check_unique>} when \code{.unique = TRUE} and \code{.x} can't be checked for duplicate rows.
 \item \verb{<stbl-error-cant_stabilize_patterns>} when columns matching \code{.patterns} fail their specs.
 \item \verb{<stbl-error-coerce-data.frame>} when \code{.x} cannot be converted to a data frame.

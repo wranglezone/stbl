@@ -4,12 +4,13 @@
 \alias{.validate_unnamed_elements}
 \title{Validate or reject unnamed elements}
 \usage{
-.validate_unnamed_elements(.x, .unnamed, .x_arg, .call)
+.validate_unnamed_elements(.x, .extra_unnamed, .x_arg, .call)
 }
 \arguments{
 \item{.x}{The object to stabilize.}
 
-\item{.unnamed}{Controls how unnamed elements of \code{.x} are handled. One of:
+\item{.extra_unnamed}{Controls how unnamed elements of \code{.x} are handled. One
+of:
 \itemize{
 \item \code{NULL} or \code{FALSE} (default): any unnamed elements cause an error.
 \item \code{TRUE}: unnamed elements are allowed, unchecked.

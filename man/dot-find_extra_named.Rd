@@ -16,7 +16,7 @@
 \item{is_matched}{\code{(logical)} Element-wise indicator of elements matching
 any pattern.}
 
-\item{named}{The \code{.named} argument.}
+\item{named}{The \code{.extra_named} argument.}
 
 \item{required}{The normalized \code{.required} argument.}
 }

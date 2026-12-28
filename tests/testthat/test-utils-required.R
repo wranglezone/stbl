@@ -190,7 +190,7 @@ test_that(".check_required_present() describes missing names (#291)", {
   )
 })
 
-test_that(".check_required_have_specs() passes when specs are not needed (#291)", {
+test_that(".check_required_have_specs() passes when specs are not needed (#291, #461)", {
   required <- .normalize_required(
     list("a", b = "c"),
     "required",
@@ -200,8 +200,8 @@ test_that(".check_required_have_specs() passes when specs are not needed (#291)"
     .check_required_have_specs(
       required,
       spec_names = c("a", "b", "c"),
-      named = FALSE,
-      named_arg = ".named",
+      extra_named = FALSE,
+      extra_named_arg = ".extra_named",
       call = rlang::current_env()
     )
   )
@@ -210,15 +210,15 @@ test_that(".check_required_have_specs() passes when specs are not needed (#291)"
       .check_required_have_specs(
         required,
         spec_names = "a",
-        named = named,
-        named_arg = ".named",
+        extra_named = named,
+        extra_named_arg = ".extra_named",
         call = rlang::current_env()
       )
     )
   }
 })
 
-test_that(".check_required_have_specs() errors when FALSE and specs are missing (#291)", {
+test_that(".check_required_have_specs() errors when FALSE and specs are missing (#291, #461)", {
   required <- .normalize_required(
     list("a", b = "c"),
     "required",
@@ -228,8 +228,8 @@ test_that(".check_required_have_specs() errors when FALSE and specs are missing 
     .check_required_have_specs(
       required,
       spec_names = "a",
-      named = FALSE,
-      named_arg = ".extra_cols",
+      extra_named = FALSE,
+      extra_named_arg = ".extra_cols",
       call = rlang::current_env()
     ),
     "stbl",

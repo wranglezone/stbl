@@ -19,7 +19,7 @@
 #'   name = specify_chr_scalar(allow_na = FALSE),
 #'   version = stabilize_int_scalar,
 #'   debug = specify_lgl_scalar(allow_na = FALSE),
-#'   .unnamed = stabilize_chr_scalar
+#'   .extra_unnamed = stabilize_chr_scalar
 #' )
 #' stabilize_config(list(name = "myapp", version = 1L, debug = FALSE, "extra"))
 #' try(
@@ -47,8 +47,8 @@
 specify_lst <- function(
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -75,8 +75,8 @@ specify_lst <- function(
           !!!element_specs,
           !!!list(...),
           .patterns = .patterns,
-          .named = .named,
-          .unnamed = .unnamed,
+          .extra_named = .extra_named,
+          .extra_unnamed = .extra_unnamed,
           .allow_duplicate_names = .allow_duplicate_names,
           .unique = .unique,
           .allow_null = .allow_null,

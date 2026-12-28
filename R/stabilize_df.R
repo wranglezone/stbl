@@ -28,8 +28,7 @@
 #'   ([stabilize_chr()], etc) or a function produced by a `specify_*()` function
 #'   ([specify_chr()], etc), used to validate every extra column.
 #' @param .named Controls the column names of `.x`. See `named` in
-#'   [stabilize_arg()] for the accepted values. This differs from `.named` in
-#'   [stabilize_lst()], whose role is filled here by `.extra_cols`.
+#'   [stabilize_arg()] for the accepted values.
 #' @param .unique (`logical(1)`) Should all rows in `.x` be distinct? Rows are
 #'   compared after the columns are validated.
 #' @param .to_arg (`character(1)` or `NULL`) The name of the object that `.x`
@@ -61,7 +60,8 @@
 #' ```{r, results = "asis", echo = FALSE}
 #' .doc_errors(
 #'   .doc_err_allowed_names(),
-#'   .doc_err("bad_named", "when list input has unnamed elements, when extra columns are present but `.extra_cols` is `NULL` or `FALSE`, or when the column names don't satisfy `.named`."),
+#'   .doc_err("bad_extra_named", "when extra columns are present but `.extra_cols` is `NULL` or `FALSE`."),
+#'   .doc_err("bad_named", "when list input has unnamed elements, or when the column names don't satisfy `.named`."),
 #'   .doc_err("cant_check_unique", "when `.unique = TRUE` and `.x` can't be checked for duplicate rows."),
 #'   .doc_err("duplicate_elements", "when `.unique = TRUE` and duplicate rows are present."),
 #'   .doc_err_named_fn(),
@@ -72,7 +72,7 @@
 #'   .doc_err(c("bad_patterns", "missing_name"), "when an element of `.patterns` is unnamed."),
 #'   .doc_err(c("bad_patterns", "not_list"), "when `.patterns` is not a list."),
 #'   .doc_err("bad_required", "when `.required` is invalid, or when `.extra_cols = FALSE` and a name in `.required` has no spec in `...`."),
-#'   .doc_err("bad_unnamed", "when the data frame has unnamed columns."),
+#'   .doc_err("bad_extra_unnamed", "when the data frame has unnamed columns."),
 #'   .doc_err("cant_stabilize_patterns", "when columns matching `.patterns` fail their specs."),
 #'   .doc_err(c("coerce", "data.frame"), "when `.x` cannot be converted to a data frame."),
 #'   .doc_err("duplicate_names", "when the data frame has duplicate column names."),
@@ -199,8 +199,8 @@ stabilize_df <- function(
       ...names(),
       .names_matching_patterns(.required_names(required), .patterns)
     ),
-    named = .extra_cols,
-    named_arg = ".extra_cols",
+    extra_named = .extra_cols,
+    extra_named_arg = ".extra_cols",
     call = .call
   )
 
@@ -237,7 +237,7 @@ stabilize_df <- function(
     .x,
     ...,
     .patterns = .patterns,
-    .named = .extra_cols,
+    .extra_named = .extra_cols,
     .allow_zero_length = .allow_zero_length,
     .required = .required,
     .x_arg = .x_arg,

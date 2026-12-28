@@ -11,8 +11,8 @@ stabilize_lst(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -33,8 +33,8 @@ stabilize_list(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -55,8 +55,8 @@ stabilise_lst(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -77,8 +77,8 @@ stabilise_list(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -109,13 +109,13 @@ results, \verb{stabilize_*()} functions, or \verb{to_*()} functions. Each name i
 regular expression matched against the names of \code{.x}, and the spec is
 applied to every element whose name matches. Matching uses ICU regular
 expressions when the stringi package is installed (otherwise \code{\link[=grepl]{grepl()}}).
-An element matching any pattern is not an "extra" element, so \code{.named} does
-not apply to it. An element that matches several patterns, or a pattern and
-an exact spec in \code{...}, is checked by every matching spec and the results
-are combined with \code{\link[=reconcile]{reconcile()}}.}
+An element matching any pattern is not an "extra" element, so
+\code{.extra_named} does not apply to it. An element that matches several
+patterns, or a pattern and an exact spec in \code{...}, is checked by every
+matching spec and the results are combined with \code{\link[=reconcile]{reconcile()}}.}
 
-\item{.named}{Controls how named elements of \code{.x} that are \emph{not} explicitly
-listed in \code{...} are handled. One of:
+\item{.extra_named}{Controls how named elements of \code{.x} that are \emph{not}
+explicitly listed in \code{...} are handled. One of:
 \itemize{
 \item \code{NULL} (default): any extra named elements cause an error. Names in
 \code{.required} that have no spec in \code{...} are allowed, unchecked.
@@ -127,7 +127,8 @@ listed in \code{...} are handled. One of:
 (\code{\link[=specify_chr]{specify_chr()}}, etc), used to validate every extra named element.
 }}
 
-\item{.unnamed}{Controls how unnamed elements of \code{.x} are handled. One of:
+\item{.extra_unnamed}{Controls how unnamed elements of \code{.x} are handled. One
+of:
 \itemize{
 \item \code{NULL} or \code{FALSE} (default): any unnamed elements cause an error.
 \item \code{TRUE}: unnamed elements are allowed, unchecked.
@@ -164,9 +165,10 @@ other spec optional; list the unconditional names explicitly. Specs for
 names that are not required are optional: if absent, no error is raised; if
 present, they're validated normally. Pass \code{NULL} or \code{character()} to make
 every named spec optional. Every name in \code{.required} is enforced, whether
-or not it has a spec in \code{...} (see \code{.named}). A zero-length \code{.x} (such as
-\code{list()}) skips this check when \code{.allow_zero_length = TRUE}. See \code{required}
-in [stabilize_names)()] for details on expressing conditional requirements.
+or not it has a spec in \code{...} (see \code{.extra_named}). A zero-length \code{.x}
+(such as \code{list()}) skips this check when \code{.allow_zero_length = TRUE}. See
+\code{required} in [stabilize_names)()] for details on expressing conditional
+requirements.
 
 [stabilize_names)()]: R:stabilize_names)()}
 
@@ -198,16 +200,16 @@ simplification is possible), or an error condition with classes
 
 \verb{<stbl-error>}, \verb{<stbl-condition>}, \verb{<rlang_error>}, \verb{<error>}, \verb{<condition>}, and a specific class by failure mode:
 \itemize{
+\item \verb{<stbl-error-bad_extra_named>} when extra named elements are present but \code{.extra_named} is \code{NULL} or \code{FALSE}.
+\item \verb{<stbl-error-bad_extra_unnamed>} when unnamed elements are present but \code{.extra_unnamed} is \code{NULL} or \code{FALSE}.
 \item \verb{<stbl-error-bad_function>} for functions when \code{.coerce_function = FALSE} (the default).
 \item \verb{<stbl-error-bad_na>} when \code{.allow_na = FALSE} and an element of \code{.x} is \code{NA}.
-\item \verb{<stbl-error-bad_named>} when extra named elements are present but \code{.named} is \code{NULL} or \code{FALSE}.
 \item \verb{<stbl-error-bad_null>} for \code{NULL} values when \code{.allow_null = FALSE}.
 \item \verb{<stbl-error-bad_patterns-invalid_regex>} when a name of \code{.patterns} is not a valid regular expression.
 \item \verb{<stbl-error-bad_patterns-invalid_spec>} when an element of \code{.patterns} is not a function.
 \item \verb{<stbl-error-bad_patterns-missing_name>} when an element of \code{.patterns} is unnamed.
 \item \verb{<stbl-error-bad_patterns-not_list>} when \code{.patterns} is not a list.
-\item \verb{<stbl-error-bad_required>} when \code{.required} is invalid, or when \code{.named = FALSE} and a name in \code{.required} has no spec in \code{...}.
-\item \verb{<stbl-error-bad_unnamed>} when unnamed elements are present but \code{.unnamed} is \code{NULL} or \code{FALSE}.
+\item \verb{<stbl-error-bad_required>} when \code{.required} is invalid, or when \code{.extra_named = FALSE} and a name in \code{.required} has no spec in \code{...}.
 \item \verb{<stbl-error-cant_stabilize_patterns>} when elements matching \code{.patterns} fail their specs.
 \item \verb{<stbl-error-coerce-list>} when \code{.x} cannot be converted to a list.
 \item \verb{<stbl-error-duplicate_elements>} when \code{.unique = TRUE} and duplicate elements are present.
@@ -217,7 +219,7 @@ simplification is possible), or an error condition with classes
 \item \verb{<stbl-error-size_too_small>} when the list is shorter than \code{.min_size}.
 \item \verb{<stbl-error-size_x_vs_y>} when \code{.min_size} is larger than \code{.max_size}.
 \item \verb{<stbl-error-unnamed_spec>} when any element passed through \code{...} is unnamed.
-\item Errors from the specs in \code{...}, \code{.named}, or \code{.unnamed} when an element does not satisfy its spec.
+\item Errors from the specs in \code{...}, \code{.extra_named}, or \code{.extra_unnamed} when an element does not satisfy its spec.
 }
 }
 \description{
@@ -238,20 +240,20 @@ stabilize_lst(
 # Allow any non-NULL element with assert_present
 stabilize_lst(list(data = mtcars), data = assert_present)
 
-# Validate extra named elements via .named
+# Validate extra named elements via .extra_named
 stabilize_lst(
   list(a = 1L, b = 2L, c = 3L),
-  .named = specify_int_scalar()
+  .extra_named = specify_int_scalar()
 )
 
-# Allow extra named elements unchecked with .named = TRUE
-stabilize_lst(list(a = 1L, b = "anything"), .named = TRUE)
+# Allow extra named elements unchecked with .extra_named = TRUE
+stabilize_lst(list(a = 1L, b = "anything"), .extra_named = TRUE)
 
-# Validate unnamed elements via .unnamed
-stabilize_lst(list(1L, 2L, 3L), .unnamed = specify_int_scalar())
+# Validate unnamed elements via .extra_unnamed
+stabilize_lst(list(1L, 2L, 3L), .extra_unnamed = specify_int_scalar())
 
-# Allow unnamed elements unchecked with .unnamed = TRUE
-stabilize_lst(list(1L, "anything"), .unnamed = TRUE)
+# Allow unnamed elements unchecked with .extra_unnamed = TRUE
+stabilize_lst(list(1L, "anything"), .extra_unnamed = TRUE)
 
 # NULL is allowed by default
 stabilize_lst(NULL)
@@ -261,10 +263,10 @@ try(stabilize_lst(NULL, .allow_null = FALSE))
 try(stabilize_lst(list(a = 1L), .min_size = 2))
 
 # Reject duplicate names by default; opt in to allow them
-try(stabilize_lst(list(a = 1L, a = 2L), .named = specify_int_scalar()))
+try(stabilize_lst(list(a = 1L, a = 2L), .extra_named = specify_int_scalar()))
 stabilize_lst(
   list(a = 1L, a = 2L),
-  .named = specify_int_scalar(),
+  .extra_named = specify_int_scalar(),
   .allow_duplicate_names = TRUE
 )
 

@@ -41,11 +41,11 @@
       * Locations: 1
       * Values: "not-an-int"
 
-# stabilize_lst() errors on extra named elements by default (#110)
+# stabilize_lst() errors on extra named elements by default (#110, #461)
 
     Code
       stabilize_lst(list(a = 1L, b = 2L))
-    Condition <stbl-error-bad_named>
+    Condition <stbl-error-bad_extra_named>
       Error:
       ! `list(a = 1L, b = 2L)` must not contain extra named elements.
       x Extra elements: "a" and "b"
@@ -54,36 +54,36 @@
 
     Code
       wrapped_stabilize_lst(list(a = 1L, b = 2L))
-    Condition <stbl-error-bad_named>
+    Condition <stbl-error-bad_extra_named>
       Error in `wrapped_stabilize_lst()`:
       ! `val` must not contain extra named elements.
       x Extra elements: "a" and "b"
 
-# stabilize_lst() treats .named = FALSE like the default (forbid) (#281)
+# stabilize_lst() treats .extra_named = FALSE like the default (forbid) (#281, #461)
 
     Code
-      stabilize_lst(list(a = 1L, b = 2L), .named = FALSE)
-    Condition <stbl-error-bad_named>
+      stabilize_lst(list(a = 1L, b = 2L), .extra_named = FALSE)
+    Condition <stbl-error-bad_extra_named>
       Error:
       ! `list(a = 1L, b = 2L)` must not contain extra named elements.
       x Extra elements: "a" and "b"
 
-# stabilize_lst() errors informatively when .named isn't NULL/logical/function (#281, #335, #377)
+# stabilize_lst() errors informatively when .extra_named isn't NULL/logical/function (#281, #335, #377, #461)
 
     Code
-      stabilize_lst(list(a = 1L, b = 2L), .named = "yes")
+      stabilize_lst(list(a = 1L, b = 2L), .extra_named = "yes")
     Condition <stbl-error-incompatible_values-logical>
       Error:
-      ! `.named` <character> must be convertible to <logical>
+      ! `.extra_named` <character> must be convertible to <logical>
       x Can't convert some values due to unexpected strings (should be 'TRUE', 'FALSE', 'T', 'F', or an integer).
       * Locations: 1
       * Values: "yes"
 
-# stabilize_lst() errors on unnamed elements by default (#110)
+# stabilize_lst() errors on unnamed elements by default (#110, #461)
 
     Code
       stabilize_lst(list(1L, 2L))
-    Condition <stbl-error-bad_unnamed>
+    Condition <stbl-error-bad_extra_unnamed>
       Error:
       ! `list(1L, 2L)` must not contain unnamed elements.
       x Unnamed positions: 1 and 2
@@ -92,35 +92,35 @@
 
     Code
       wrapped_stabilize_lst(list(1L, 2L))
-    Condition <stbl-error-bad_unnamed>
+    Condition <stbl-error-bad_extra_unnamed>
       Error in `wrapped_stabilize_lst()`:
       ! `val` must not contain unnamed elements.
       x Unnamed positions: 1 and 2
 
-# stabilize_lst() treats .unnamed = FALSE like the default (forbid) (#281)
+# stabilize_lst() treats .extra_unnamed = FALSE like the default (forbid) (#281, #461)
 
     Code
-      stabilize_lst(list(1L, 2L), .unnamed = FALSE)
-    Condition <stbl-error-bad_unnamed>
+      stabilize_lst(list(1L, 2L), .extra_unnamed = FALSE)
+    Condition <stbl-error-bad_extra_unnamed>
       Error:
       ! `list(1L, 2L)` must not contain unnamed elements.
       x Unnamed positions: 1 and 2
 
-# stabilize_lst() errors informatively when .unnamed isn't NULL/logical/function (#281, #335, #377)
+# stabilize_lst() errors informatively when .extra_unnamed isn't NULL/logical/function (#281, #335, #377)
 
     Code
-      stabilize_lst(list(1L, 2L), .unnamed = "yes")
+      stabilize_lst(list(1L, 2L), .extra_unnamed = "yes")
     Condition <stbl-error-incompatible_values-logical>
       Error:
-      ! `.unnamed` <character> must be convertible to <logical>
+      ! `.extra_unnamed` <character> must be convertible to <logical>
       x Can't convert some values due to unexpected strings (should be 'TRUE', 'FALSE', 'T', 'F', or an integer).
       * Locations: 1
       * Values: "yes"
 
-# stabilize_lst() enforces .min_size (#110)
+# stabilize_lst() enforces .min_size (#110, #461)
 
     Code
-      stabilize_lst(list(a = 1L), .named = stabilize_int_scalar, .min_size = 2)
+      stabilize_lst(list(a = 1L), .extra_named = stabilize_int_scalar, .min_size = 2)
     Condition <stbl-error-size_too_small>
       Error:
       ! `list(a = 1L)` must have size >= 2.
@@ -142,11 +142,11 @@
       Error:
       ! `list(a = 1L)` must contain element "b".
 
-# stabilize_lst() still errors on required elements not in .required (#279)
+# stabilize_lst() still errors on required elements not in .required (#279, #461)
 
     Code
       stabilize_lst(list(z = 1L), a = stabilize_int_scalar, b = stabilize_int_scalar,
-      .named = TRUE, .required = "a")
+      .extra_named = TRUE, .required = "a")
     Condition <stbl-error-missing_element>
       Error:
       ! `list(z = 1L)` must contain element "a".
@@ -176,10 +176,10 @@
       Error:
       ! `list()` must contain element "a".
 
-# .check_duplicate_names(): errors on duplicate names by default (#110)
+# .check_duplicate_names(): errors on duplicate names by default (#110, #461)
 
     Code
-      stabilize_lst(list(a = 1L, a = 2L), .named = stabilize_int_scalar)
+      stabilize_lst(list(a = 1L, a = 2L), .extra_named = stabilize_int_scalar)
     Condition <stbl-error-duplicate_names>
       Error:
       ! `list(a = 1L, a = 2L)` must not contain duplicate names.
@@ -188,16 +188,16 @@
 ---
 
     Code
-      wrapped_stabilize_lst(list(a = 1L, a = 2L), .named = stabilize_int_scalar)
+      wrapped_stabilize_lst(list(a = 1L, a = 2L), .extra_named = stabilize_int_scalar)
     Condition <stbl-error-duplicate_names>
       Error in `wrapped_stabilize_lst()`:
       ! `val` must not contain duplicate names.
       x Duplicate name: "a"
 
-# .check_duplicate_names(): reports all duplicate name groups (#110)
+# .check_duplicate_names(): reports all duplicate name groups (#110, #461)
 
     Code
-      stabilize_lst(list(a = 1L, b = 2L, a = 3L, b = 4L), .named = stabilize_int_scalar)
+      stabilize_lst(list(a = 1L, b = 2L, a = 3L, b = 4L), .extra_named = stabilize_int_scalar)
     Condition
       Error:
       ! `list(a = 1L, b = 2L, a = 3L, b = 4L)` must not contain duplicate names.
@@ -211,21 +211,21 @@
       Error in `spec()`:
       ! `x` must contain element "address" when "card" is present.
 
-# stabilize_lst() errors early for unspecced .required with .named = FALSE (#291)
+# stabilize_lst() errors early for unspecced .required with .extra_named = FALSE (#291, #461)
 
     Code
-      stabilize_lst(list(a = 1L), .required = "a", .named = FALSE)
+      stabilize_lst(list(a = 1L), .required = "a", .extra_named = FALSE)
     Condition <stbl-error-bad_required>
       Error:
-      ! Every name in the requirements must have a spec in `...` when `.named` is `FALSE`.
+      ! Every name in the requirements must have a spec in `...` when `.extra_named` is `FALSE`.
       x Missing spec for: "a"
       i Use `NULL` to allow required names without specs.
 
-# stabilize_lst() treats pattern-matched names as known (#292)
+# stabilize_lst() treats pattern-matched names as known (#292, #461)
 
     Code
       stabilize_lst(list(S_a = 1L, b = 1L), .patterns = patterns)
-    Condition <stbl-error-bad_named>
+    Condition <stbl-error-bad_extra_named>
       Error:
       ! `list(S_a = 1L, b = 1L)` must not contain extra named elements.
       x Extra element: "b"
@@ -238,10 +238,10 @@
       Error:
       ! Can't convert `sum` <primitive function> to match `target` <list>.
 
-# stabilize_lst() rejects NA elements with .allow_na = FALSE (#460)
+# stabilize_lst() rejects NA elements with .allow_na = FALSE (#460, #461)
 
     Code
-      stabilize_lst(list(a = NA, b = 1L, c = NA), .named = TRUE, .allow_na = FALSE)
+      stabilize_lst(list(a = NA, b = 1L, c = NA), .extra_named = TRUE, .allow_na = FALSE)
     Condition <stbl-error-bad_na>
       Error:
       ! `list(a = NA, b = 1L, c = NA)` must not contain NA values.
