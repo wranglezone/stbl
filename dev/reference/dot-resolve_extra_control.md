@@ -1,4 +1,4 @@
-# Resolve a `.named`/`.unnamed`-style extra-element control argument
+# Resolve an `.extra_named`/`.extra_unnamed`-style extra-element control arg
 
 Normalizes the three accepted forms of an extra-element control argument
 (`NULL`/`FALSE` to forbid, `TRUE` to allow unchecked, or a stabilizer

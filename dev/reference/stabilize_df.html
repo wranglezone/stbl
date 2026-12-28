@@ -182,8 +182,7 @@ instead.</p></dd>
 
 <dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
 <dd><p>Controls the column names of <code>.x</code>. See <code>named</code> in
-<code><a href="stabilize_arg.html">stabilize_arg()</a></code> for the accepted values. This differs from <code>.named</code> in
-<code><a href="stabilize_lst.html">stabilize_lst()</a></code>, whose role is filled here by <code>.extra_cols</code>.</p></dd>
+<code><a href="stabilize_arg.html">stabilize_arg()</a></code> for the accepted values.</p></dd>
 
 
 <dt id="arg--unique">.unique<a class="anchor" aria-label="anchor" href="#arg--unique"></a></dt>
@@ -256,15 +255,16 @@ the original class.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The validated data frame, or an error condition with classes</p>
 <p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-allowed_names&gt;</code> when names are not in <code>named</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_extra_named&gt;</code> when extra columns are present but <code>.extra_cols</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_extra_unnamed&gt;</code> when the data frame has unnamed columns.</p></li>
 <li><p><code>&lt;stbl-error-bad_na&gt;</code> when <code>.allow_na = FALSE</code> and any column of <code>.x</code> contains <code>NA</code>. The error reports the columns and rows.</p></li>
-<li><p><code>&lt;stbl-error-bad_named&gt;</code> when list input has unnamed elements, when extra columns are present but <code>.extra_cols</code> is <code>NULL</code> or <code>FALSE</code>, or when the column names don't satisfy <code>.named</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_named&gt;</code> when list input has unnamed elements, or when the column names don't satisfy <code>.named</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_null&gt;</code> for <code>NULL</code> values when <code>.allow_null = FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_regex&gt;</code> when a name of <code>.patterns</code> is not a valid regular expression.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_spec&gt;</code> when an element of <code>.patterns</code> is not a function.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-missing_name&gt;</code> when an element of <code>.patterns</code> is unnamed.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-not_list&gt;</code> when <code>.patterns</code> is not a list.</p></li>
 <li><p><code>&lt;stbl-error-bad_required&gt;</code> when <code>.required</code> is invalid, or when <code>.extra_cols = FALSE</code> and a name in <code>.required</code> has no spec in <code>...</code>.</p></li>
-<li><p><code>&lt;stbl-error-bad_unnamed&gt;</code> when the data frame has unnamed columns.</p></li>
 <li><p><code>&lt;stbl-error-cant_check_unique&gt;</code> when <code>.unique = TRUE</code> and <code>.x</code> can't be checked for duplicate rows.</p></li>
 <li><p><code>&lt;stbl-error-cant_stabilize_patterns&gt;</code> when columns matching <code>.patterns</code> fail their specs.</p></li>
 <li><p><code>&lt;stbl-error-coerce-data.frame&gt;</code> when <code>.x</code> cannot be converted to a data frame.</p></li>

@@ -1,4 +1,4 @@
-# Check that required names without specs are compatible with `.named`
+# Check that required names without specs are compatible with `.extra_named`
 
 A required name that has no spec can only be present if extra named
 elements are allowed, so an explicit `FALSE` is an inconsistent call.
@@ -6,7 +6,13 @@ elements are allowed, so an explicit `FALSE` is an inconsistent call.
 ## Usage
 
 ``` r
-.check_required_have_specs(required, spec_names, named, named_arg, call)
+.check_required_have_specs(
+  required,
+  spec_names,
+  extra_named,
+  extra_named_arg,
+  call
+)
 ```
 
 ## Arguments
@@ -19,13 +25,13 @@ elements are allowed, so an explicit `FALSE` is an inconsistent call.
 
   `(character)` Names that have a spec.
 
-- named:
+- extra_named:
 
-  The extra-element control (`.named` or `.extra_cols`).
+  The extra-element control (`.extra_named` or `.extra_cols`).
 
-- named_arg:
+- extra_named_arg:
 
-  (`character(1)`) Name of the `named` argument.
+  (`character(1)`) Name of the `extra_named` argument.
 
 - call:
 

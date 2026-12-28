@@ -47,7 +47,7 @@
 <span>  <span class="va">.x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  <span class="va">.patterns</span>,</span>
-<span>  <span class="va">.named</span>,</span>
+<span>  <span class="va">.extra_named</span>,</span>
 <span>  <span class="va">.required</span>,</span>
 <span>  <span class="va">.allow_duplicate_names</span>,</span>
 <span>  <span class="va">.x_arg</span>,</span>
@@ -77,15 +77,15 @@ results, <code>stabilize_*()</code> functions, or <code>to_*()</code> functions.
 regular expression matched against the names of <code>.x</code>, and the spec is
 applied to every element whose name matches. Matching uses ICU regular
 expressions when the stringi package is installed (otherwise <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl()</a></code>).
-An element matching any pattern is not an "extra" element, so <code>.named</code> does
-not apply to it. An element that matches several patterns, or a pattern and
-an exact spec in <code>...</code>, is checked by every matching spec and the results
-are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
+An element matching any pattern is not an "extra" element, so
+<code>.extra_named</code> does not apply to it. An element that matches several
+patterns, or a pattern and an exact spec in <code>...</code>, is checked by every
+matching spec and the results are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
 
 
-<dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
-<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em> explicitly
-listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
+<dt id="arg--extra-named">.extra_named<a class="anchor" aria-label="anchor" href="#arg--extra-named"></a></dt>
+<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em>
+explicitly listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
 <code>.required</code> that have no spec in <code>...</code> are allowed, unchecked.</p></li>
 <li><p><code>FALSE</code>: any extra named elements cause an error, and every name in
 <code>.required</code> must have a spec in <code>...</code>.</p></li>
@@ -105,9 +105,10 @@ other spec optional; list the unconditional names explicitly. Specs for
 names that are not required are optional: if absent, no error is raised; if
 present, they're validated normally. Pass <code>NULL</code> or <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code> to make
 every named spec optional. Every name in <code>.required</code> is enforced, whether
-or not it has a spec in <code>...</code> (see <code>.named</code>). A zero-length <code>.x</code> (such as
-<code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See <code>required</code>
-in [stabilize_names)()] for details on expressing conditional requirements.</p>
+or not it has a spec in <code>...</code> (see <code>.extra_named</code>). A zero-length <code>.x</code>
+(such as <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See
+<code>required</code> in [stabilize_names)()] for details on expressing conditional
+requirements.</p>
 <p>[stabilize_names)()]: R:stabilize_names)()</p></dd>
 
 

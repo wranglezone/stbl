@@ -30,7 +30,7 @@ lack a spec are known (but unchecked), so they are not extra.
 
 - named:
 
-  The `.named` argument.
+  The `.extra_named` argument.
 
 - required:
 

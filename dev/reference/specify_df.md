@@ -86,9 +86,7 @@ specify_data_frame(
 
   Controls the column names of `.x`. See `named` in
   [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
-  for the accepted values. This differs from `.named` in
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  whose role is filled here by `.extra_cols`.
+  for the accepted values.
 
 - .unique:
 

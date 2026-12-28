@@ -27,6 +27,9 @@ specify_names(
   `(character)` The permitted names. If supplied, `x` must be named
   (every element must have a non-empty name), and every name must be in
   this set. `NULL` (default), `NA`, or `character(0)` skip the check.
+  This is the same as `named` in
+  [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md),
+  and is named differently to fit this function.
 
 - spec:
 

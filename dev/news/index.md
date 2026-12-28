@@ -20,6 +20,14 @@
   [`specify_each()`](https://stbl.wrangle.zone/dev/reference/specify_each.md)
   (other than the `spec` argument) now require named arguments
   ([\#402](https://github.com/wranglezone/stbl/issues/402)).
+- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  and
+  [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
+  (and their synonyms) rename `.named` to `.extra_named` and `.unnamed`
+  to `.extra_unnamed`, to avoid overlap with the `named` argument of
+  other functions. The error classes for extra elements are now
+  `<stbl-error-bad_extra_named>` and `<stbl-error-bad_extra_unnamed>`
+  ([\#461](https://github.com/wranglezone/stbl/issues/461)).
 - [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md),
   [`to_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/to_chr_scalar.md),
   [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
@@ -75,7 +83,8 @@
   with the matching `stabilize_*()` function, or with
   [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
   if there is none
-  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
+  ([\#448](https://github.com/wranglezone/stbl/issues/448),
+  [\#461](https://github.com/wranglezone/stbl/issues/461)).
 - [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
   [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
   [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
@@ -281,9 +290,11 @@
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   (and their `specify_*()` versions) now require every name in
   `.required`, not just names that have a spec in `...`. A call with
-  `.named = FALSE` (or `.extra_cols = FALSE`) and a required name that
-  has no spec now errors early with class `<stbl-error-bad_required>`
-  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+  `.extra_named = FALSE` (or `.extra_cols = FALSE`) and a required name
+  that has no spec now errors early with class
+  `<stbl-error-bad_required>`
+  ([\#291](https://github.com/wranglezone/stbl/issues/291),
+  [\#461](https://github.com/wranglezone/stbl/issues/461)).
 - [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
   gains the `.allow_duplicate_names` argument of
   [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),

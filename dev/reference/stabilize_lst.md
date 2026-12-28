@@ -13,8 +13,8 @@ stabilize_lst(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -35,8 +35,8 @@ stabilize_list(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -57,8 +57,8 @@ stabilise_lst(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -79,8 +79,8 @@ stabilise_list(
   .x,
   ...,
   .patterns = NULL,
-  .named = NULL,
-  .unnamed = NULL,
+  .extra_named = NULL,
+  .extra_unnamed = NULL,
   .allow_duplicate_names = FALSE,
   .unique = FALSE,
   .allow_null = TRUE,
@@ -122,13 +122,13 @@ stabilise_list(
   applied to every element whose name matches. Matching uses ICU regular
   expressions when the stringi package is installed (otherwise
   [`grepl()`](https://rdrr.io/r/base/grep.html)). An element matching
-  any pattern is not an "extra" element, so `.named` does not apply to
-  it. An element that matches several patterns, or a pattern and an
-  exact spec in `...`, is checked by every matching spec and the results
-  are combined with
+  any pattern is not an "extra" element, so `.extra_named` does not
+  apply to it. An element that matches several patterns, or a pattern
+  and an exact spec in `...`, is checked by every matching spec and the
+  results are combined with
   [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md).
 
-- .named:
+- .extra_named:
 
   Controls how named elements of `.x` that are *not* explicitly listed
   in `...` are handled. One of:
@@ -147,7 +147,7 @@ stabilise_list(
     ([`specify_chr()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md),
     etc), used to validate every extra named element.
 
-- .unnamed:
+- .extra_unnamed:
 
   Controls how unnamed elements of `.x` are handled. One of:
 
@@ -207,10 +207,11 @@ stabilise_list(
   raised; if present, they're validated normally. Pass `NULL` or
   [`character()`](https://rdrr.io/r/base/character.html) to make every
   named spec optional. Every name in `.required` is enforced, whether or
-  not it has a spec in `...` (see `.named`). A zero-length `.x` (such as
-  [`list()`](https://rdrr.io/r/base/list.html)) skips this check when
-  `.allow_zero_length = TRUE`. See `required` in \[stabilize_names)()\]
-  for details on expressing conditional requirements.
+  not it has a spec in `...` (see `.extra_named`). A zero-length `.x`
+  (such as [`list()`](https://rdrr.io/r/base/list.html)) skips this
+  check when `.allow_zero_length = TRUE`. See `required` in
+  \[stabilize_names)()\] for details on expressing conditional
+  requirements.
 
   \[stabilize_names)()\]: R:stabilize_names)()
 
@@ -256,14 +257,17 @@ simplification is possible), or an error condition with classes
 `<stbl-error>`, `<stbl-condition>`, `<rlang_error>`, `<error>`,
 `<condition>`, and a specific class by failure mode:
 
+- `<stbl-error-bad_extra_named>` when extra named elements are present
+  but `.extra_named` is `NULL` or `FALSE`.
+
+- `<stbl-error-bad_extra_unnamed>` when unnamed elements are present but
+  `.extra_unnamed` is `NULL` or `FALSE`.
+
 - `<stbl-error-bad_function>` for functions when
   `.coerce_function = FALSE` (the default).
 
 - `<stbl-error-bad_na>` when `.allow_na = FALSE` and an element of `.x`
   is `NA`.
-
-- `<stbl-error-bad_named>` when extra named elements are present but
-  `.named` is `NULL` or `FALSE`.
 
 - `<stbl-error-bad_null>` for `NULL` values when `.allow_null = FALSE`.
 
@@ -279,10 +283,7 @@ simplification is possible), or an error condition with classes
 - `<stbl-error-bad_patterns-not_list>` when `.patterns` is not a list.
 
 - `<stbl-error-bad_required>` when `.required` is invalid, or when
-  `.named = FALSE` and a name in `.required` has no spec in `...`.
-
-- `<stbl-error-bad_unnamed>` when unnamed elements are present but
-  `.unnamed` is `NULL` or `FALSE`.
+  `.extra_named = FALSE` and a name in `.required` has no spec in `...`.
 
 - `<stbl-error-cant_stabilize_patterns>` when elements matching
   `.patterns` fail their specs.
@@ -310,8 +311,8 @@ simplification is possible), or an error condition with classes
 - `<stbl-error-unnamed_spec>` when any element passed through `...` is
   unnamed.
 
-- Errors from the specs in `...`, `.named`, or `.unnamed` when an
-  element does not satisfy its spec.
+- Errors from the specs in `...`, `.extra_named`, or `.extra_unnamed`
+  when an element does not satisfy its spec.
 
 ## See also
 
@@ -432,10 +433,10 @@ stabilize_lst(list(data = mtcars), data = assert_present)
 #> Volvo 142E          21.4   4 121.0 109 4.11 2.780 18.60  1  1    4    2
 #> 
 
-# Validate extra named elements via .named
+# Validate extra named elements via .extra_named
 stabilize_lst(
   list(a = 1L, b = 2L, c = 3L),
-  .named = specify_int_scalar()
+  .extra_named = specify_int_scalar()
 )
 #> $a
 #> [1] 1
@@ -447,8 +448,8 @@ stabilize_lst(
 #> [1] 3
 #> 
 
-# Allow extra named elements unchecked with .named = TRUE
-stabilize_lst(list(a = 1L, b = "anything"), .named = TRUE)
+# Allow extra named elements unchecked with .extra_named = TRUE
+stabilize_lst(list(a = 1L, b = "anything"), .extra_named = TRUE)
 #> $a
 #> [1] 1
 #> 
@@ -456,8 +457,8 @@ stabilize_lst(list(a = 1L, b = "anything"), .named = TRUE)
 #> [1] "anything"
 #> 
 
-# Validate unnamed elements via .unnamed
-stabilize_lst(list(1L, 2L, 3L), .unnamed = specify_int_scalar())
+# Validate unnamed elements via .extra_unnamed
+stabilize_lst(list(1L, 2L, 3L), .extra_unnamed = specify_int_scalar())
 #> [[1]]
 #> [1] 1
 #> 
@@ -468,8 +469,8 @@ stabilize_lst(list(1L, 2L, 3L), .unnamed = specify_int_scalar())
 #> [1] 3
 #> 
 
-# Allow unnamed elements unchecked with .unnamed = TRUE
-stabilize_lst(list(1L, "anything"), .unnamed = TRUE)
+# Allow unnamed elements unchecked with .extra_unnamed = TRUE
+stabilize_lst(list(1L, "anything"), .extra_unnamed = TRUE)
 #> [[1]]
 #> [1] 1
 #> 
@@ -489,13 +490,13 @@ try(stabilize_lst(list(a = 1L), .min_size = 2))
 #> ✖ 1 is too small.
 
 # Reject duplicate names by default; opt in to allow them
-try(stabilize_lst(list(a = 1L, a = 2L), .named = specify_int_scalar()))
+try(stabilize_lst(list(a = 1L, a = 2L), .extra_named = specify_int_scalar()))
 #> Error in eval(expr, envir) : 
 #>   `list(a = 1L, a = 2L)` must not contain duplicate names.
 #> ✖ Duplicate name: "a"
 stabilize_lst(
   list(a = 1L, a = 2L),
-  .named = specify_int_scalar(),
+  .extra_named = specify_int_scalar(),
   .allow_duplicate_names = TRUE
 )
 #> $a

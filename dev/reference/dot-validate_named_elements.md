@@ -9,7 +9,7 @@ Validate all named elements (required and extra)
   .x,
   ...,
   .patterns,
-  .named,
+  .extra_named,
   .required,
   .allow_duplicate_names,
   .x_arg,
@@ -41,13 +41,13 @@ Validate all named elements (required and extra)
   applied to every element whose name matches. Matching uses ICU regular
   expressions when the stringi package is installed (otherwise
   [`grepl()`](https://rdrr.io/r/base/grep.html)). An element matching
-  any pattern is not an "extra" element, so `.named` does not apply to
-  it. An element that matches several patterns, or a pattern and an
-  exact spec in `...`, is checked by every matching spec and the results
-  are combined with
+  any pattern is not an "extra" element, so `.extra_named` does not
+  apply to it. An element that matches several patterns, or a pattern
+  and an exact spec in `...`, is checked by every matching spec and the
+  results are combined with
   [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md).
 
-- .named:
+- .extra_named:
 
   Controls how named elements of `.x` that are *not* explicitly listed
   in `...` are handled. One of:
@@ -77,10 +77,11 @@ Validate all named elements (required and extra)
   raised; if present, they're validated normally. Pass `NULL` or
   [`character()`](https://rdrr.io/r/base/character.html) to make every
   named spec optional. Every name in `.required` is enforced, whether or
-  not it has a spec in `...` (see `.named`). A zero-length `.x` (such as
-  [`list()`](https://rdrr.io/r/base/list.html)) skips this check when
-  `.allow_zero_length = TRUE`. See `required` in \[stabilize_names)()\]
-  for details on expressing conditional requirements.
+  not it has a spec in `...` (see `.extra_named`). A zero-length `.x`
+  (such as [`list()`](https://rdrr.io/r/base/list.html)) skips this
+  check when `.allow_zero_length = TRUE`. See `required` in
+  \[stabilize_names)()\] for details on expressing conditional
+  requirements.
 
   \[stabilize_names)()\]: R:stabilize_names)()
 

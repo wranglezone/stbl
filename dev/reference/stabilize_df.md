@@ -142,9 +142,7 @@ stabilise_data_frame(
 
   Controls the column names of `.x`. See `named` in
   [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
-  for the accepted values. This differs from `.named` in
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  whose role is filled here by `.extra_cols`.
+  for the accepted values.
 
 - .unique:
 
@@ -224,12 +222,17 @@ The validated data frame, or an error condition with classes
 
 - `<stbl-error-allowed_names>` when names are not in `named`.
 
+- `<stbl-error-bad_extra_named>` when extra columns are present but
+  `.extra_cols` is `NULL` or `FALSE`.
+
+- `<stbl-error-bad_extra_unnamed>` when the data frame has unnamed
+  columns.
+
 - `<stbl-error-bad_na>` when `.allow_na = FALSE` and any column of `.x`
   contains `NA`. The error reports the columns and rows.
 
-- `<stbl-error-bad_named>` when list input has unnamed elements, when
-  extra columns are present but `.extra_cols` is `NULL` or `FALSE`, or
-  when the column names don't satisfy `.named`.
+- `<stbl-error-bad_named>` when list input has unnamed elements, or when
+  the column names don't satisfy `.named`.
 
 - `<stbl-error-bad_null>` for `NULL` values when `.allow_null = FALSE`.
 
@@ -246,8 +249,6 @@ The validated data frame, or an error condition with classes
 
 - `<stbl-error-bad_required>` when `.required` is invalid, or when
   `.extra_cols = FALSE` and a name in `.required` has no spec in `...`.
-
-- `<stbl-error-bad_unnamed>` when the data frame has unnamed columns.
 
 - `<stbl-error-cant_check_unique>` when `.unique = TRUE` and `.x` can't
   be checked for duplicate rows.

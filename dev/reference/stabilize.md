@@ -255,10 +255,7 @@ stabilize(
   Controls the names of `x`, as in
   [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md).
   For data frame targets, these are the column names. For list targets,
-  it is instead passed to the `.named` argument of
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  which controls which elements without their own specification are
-  allowed (for example, `TRUE` allows any, rather than requiring names).
+  the names are checked after the list is validated.
 
 - min_size:
 

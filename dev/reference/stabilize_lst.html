@@ -59,8 +59,8 @@ are synonyms of <code>stabilize_lst()</code>.</p>
 <span>  <span class="va">.x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -81,8 +81,8 @@ are synonyms of <code>stabilize_lst()</code>.</p>
 <span>  <span class="va">.x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -103,8 +103,8 @@ are synonyms of <code>stabilize_lst()</code>.</p>
 <span>  <span class="va">.x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -125,8 +125,8 @@ are synonyms of <code>stabilize_lst()</code>.</p>
 <span>  <span class="va">.x</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -166,15 +166,15 @@ results, <code>stabilize_*()</code> functions, or <code>to_*()</code> functions.
 regular expression matched against the names of <code>.x</code>, and the spec is
 applied to every element whose name matches. Matching uses ICU regular
 expressions when the stringi package is installed (otherwise <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl()</a></code>).
-An element matching any pattern is not an "extra" element, so <code>.named</code> does
-not apply to it. An element that matches several patterns, or a pattern and
-an exact spec in <code>...</code>, is checked by every matching spec and the results
-are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
+An element matching any pattern is not an "extra" element, so
+<code>.extra_named</code> does not apply to it. An element that matches several
+patterns, or a pattern and an exact spec in <code>...</code>, is checked by every
+matching spec and the results are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
 
 
-<dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
-<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em> explicitly
-listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
+<dt id="arg--extra-named">.extra_named<a class="anchor" aria-label="anchor" href="#arg--extra-named"></a></dt>
+<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em>
+explicitly listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
 <code>.required</code> that have no spec in <code>...</code> are allowed, unchecked.</p></li>
 <li><p><code>FALSE</code>: any extra named elements cause an error, and every name in
 <code>.required</code> must have a spec in <code>...</code>.</p></li>
@@ -185,8 +185,9 @@ listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> 
 </ul></dd>
 
 
-<dt id="arg--unnamed">.unnamed<a class="anchor" aria-label="anchor" href="#arg--unnamed"></a></dt>
-<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
+<dt id="arg--extra-unnamed">.extra_unnamed<a class="anchor" aria-label="anchor" href="#arg--extra-unnamed"></a></dt>
+<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One
+of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
 <li><p><code>TRUE</code>: unnamed elements are allowed, unchecked.</p></li>
 <li><p>A single stabilizer function, such as a <code>stabilize_*</code> function
 (<code><a href="stabilize_chr.html">stabilize_chr()</a></code>, etc) or a function produced by a <code>specify_*()</code> function
@@ -237,9 +238,10 @@ other spec optional; list the unconditional names explicitly. Specs for
 names that are not required are optional: if absent, no error is raised; if
 present, they're validated normally. Pass <code>NULL</code> or <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code> to make
 every named spec optional. Every name in <code>.required</code> is enforced, whether
-or not it has a spec in <code>...</code> (see <code>.named</code>). A zero-length <code>.x</code> (such as
-<code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See <code>required</code>
-in [stabilize_names)()] for details on expressing conditional requirements.</p>
+or not it has a spec in <code>...</code> (see <code>.extra_named</code>). A zero-length <code>.x</code>
+(such as <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See
+<code>required</code> in [stabilize_names)()] for details on expressing conditional
+requirements.</p>
 <p>[stabilize_names)()]: R:stabilize_names)()</p></dd>
 
 
@@ -281,16 +283,16 @@ the original class.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The validated list (or an atomic vector when <code>.simplify = TRUE</code> and
 simplification is possible), or an error condition with classes</p>
-<p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-bad_function&gt;</code> for functions when <code>.coerce_function = FALSE</code> (the default).</p></li>
+<p><code>&lt;stbl-error&gt;</code>, <code>&lt;stbl-condition&gt;</code>, <code>&lt;rlang_error&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;condition&gt;</code>, and a specific class by failure mode:</p><ul><li><p><code>&lt;stbl-error-bad_extra_named&gt;</code> when extra named elements are present but <code>.extra_named</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_extra_unnamed&gt;</code> when unnamed elements are present but <code>.extra_unnamed</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_function&gt;</code> for functions when <code>.coerce_function = FALSE</code> (the default).</p></li>
 <li><p><code>&lt;stbl-error-bad_na&gt;</code> when <code>.allow_na = FALSE</code> and an element of <code>.x</code> is <code>NA</code>.</p></li>
-<li><p><code>&lt;stbl-error-bad_named&gt;</code> when extra named elements are present but <code>.named</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_null&gt;</code> for <code>NULL</code> values when <code>.allow_null = FALSE</code>.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_regex&gt;</code> when a name of <code>.patterns</code> is not a valid regular expression.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-invalid_spec&gt;</code> when an element of <code>.patterns</code> is not a function.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-missing_name&gt;</code> when an element of <code>.patterns</code> is unnamed.</p></li>
 <li><p><code>&lt;stbl-error-bad_patterns-not_list&gt;</code> when <code>.patterns</code> is not a list.</p></li>
-<li><p><code>&lt;stbl-error-bad_required&gt;</code> when <code>.required</code> is invalid, or when <code>.named = FALSE</code> and a name in <code>.required</code> has no spec in <code>...</code>.</p></li>
-<li><p><code>&lt;stbl-error-bad_unnamed&gt;</code> when unnamed elements are present but <code>.unnamed</code> is <code>NULL</code> or <code>FALSE</code>.</p></li>
+<li><p><code>&lt;stbl-error-bad_required&gt;</code> when <code>.required</code> is invalid, or when <code>.extra_named = FALSE</code> and a name in <code>.required</code> has no spec in <code>...</code>.</p></li>
 <li><p><code>&lt;stbl-error-cant_stabilize_patterns&gt;</code> when elements matching <code>.patterns</code> fail their specs.</p></li>
 <li><p><code>&lt;stbl-error-coerce-list&gt;</code> when <code>.x</code> cannot be converted to a list.</p></li>
 <li><p><code>&lt;stbl-error-duplicate_elements&gt;</code> when <code>.unique = TRUE</code> and duplicate elements are present.</p></li>
@@ -300,7 +302,7 @@ simplification is possible), or an error condition with classes</p>
 <li><p><code>&lt;stbl-error-size_too_small&gt;</code> when the list is shorter than <code>.min_size</code>.</p></li>
 <li><p><code>&lt;stbl-error-size_x_vs_y&gt;</code> when <code>.min_size</code> is larger than <code>.max_size</code>.</p></li>
 <li><p><code>&lt;stbl-error-unnamed_spec&gt;</code> when any element passed through <code>...</code> is unnamed.</p></li>
-<li><p>Errors from the specs in <code>...</code>, <code>.named</code>, or <code>.unnamed</code> when an element does not satisfy its spec.</p></li>
+<li><p>Errors from the specs in <code>...</code>, <code>.extra_named</code>, or <code>.extra_unnamed</code> when an element does not satisfy its spec.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -420,10 +422,10 @@ simplification is possible), or an error condition with classes</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Volvo 142E          21.4   4 121.0 109 4.11 2.780 18.60  1  1    4    2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Validate extra named elements via .named</span></span></span>
+<span class="r-in"><span><span class="co"># Validate extra named elements via .extra_named</span></span></span>
 <span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, b <span class="op">=</span> <span class="fl">2L</span>, c <span class="op">=</span> <span class="fl">3L</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  .named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  .extra_named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $a</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
@@ -435,8 +437,8 @@ simplification is possible), or an error condition with classes</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Allow extra named elements unchecked with .named = TRUE</span></span></span>
-<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, b <span class="op">=</span> <span class="st">"anything"</span><span class="op">)</span>, .named <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Allow extra named elements unchecked with .extra_named = TRUE</span></span></span>
+<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, b <span class="op">=</span> <span class="st">"anything"</span><span class="op">)</span>, .extra_named <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $a</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -444,8 +446,8 @@ simplification is possible), or an error condition with classes</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "anything"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Validate unnamed elements via .unnamed</span></span></span>
-<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">2L</span>, <span class="fl">3L</span><span class="op">)</span>, .unnamed <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Validate unnamed elements via .extra_unnamed</span></span></span>
+<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">2L</span>, <span class="fl">3L</span><span class="op">)</span>, .extra_unnamed <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -456,8 +458,8 @@ simplification is possible), or an error condition with classes</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Allow unnamed elements unchecked with .unnamed = TRUE</span></span></span>
-<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="st">"anything"</span><span class="op">)</span>, .unnamed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Allow unnamed elements unchecked with .extra_unnamed = TRUE</span></span></span>
+<span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="st">"anything"</span><span class="op">)</span>, .extra_unnamed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -477,13 +479,13 @@ simplification is possible), or an error condition with classes</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 1 is too small.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Reject duplicate names by default; opt in to allow them</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, a <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>, .named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">stabilize_lst</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, a <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>, .extra_named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in eval(expr, envir) : </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   `list(a = 1L, a = 2L)` must not contain duplicate names.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Duplicate name: <span style="color: #0000BB;">"a"</span></span>
 <span class="r-in"><span><span class="fu">stabilize_lst</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1L</span>, a <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  .named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  .extra_named <span class="op">=</span> <span class="fu"><a href="specify_int.html">specify_int_scalar</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $a</span>

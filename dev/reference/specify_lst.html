@@ -49,8 +49,8 @@ provided arguments. <code>specify_list()</code> is a synonym of <code>specify_ls
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">specify_lst</span><span class="op">(</span></span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -66,8 +66,8 @@ provided arguments. <code>specify_list()</code> is a synonym of <code>specify_ls
 <span><span class="fu">specify_list</span><span class="op">(</span></span>
 <span>  <span class="va">...</span>,</span>
 <span>  .patterns <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .named <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  .unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_named <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .extra_unnamed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .allow_duplicate_names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .unique <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  .allow_null <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -99,15 +99,15 @@ results, <code>stabilize_*()</code> functions, or <code>to_*()</code> functions.
 regular expression matched against the names of <code>.x</code>, and the spec is
 applied to every element whose name matches. Matching uses ICU regular
 expressions when the stringi package is installed (otherwise <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl()</a></code>).
-An element matching any pattern is not an "extra" element, so <code>.named</code> does
-not apply to it. An element that matches several patterns, or a pattern and
-an exact spec in <code>...</code>, is checked by every matching spec and the results
-are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
+An element matching any pattern is not an "extra" element, so
+<code>.extra_named</code> does not apply to it. An element that matches several
+patterns, or a pattern and an exact spec in <code>...</code>, is checked by every
+matching spec and the results are combined with <code><a href="reconcile.html">reconcile()</a></code>.</p></dd>
 
 
-<dt id="arg--named">.named<a class="anchor" aria-label="anchor" href="#arg--named"></a></dt>
-<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em> explicitly
-listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
+<dt id="arg--extra-named">.extra_named<a class="anchor" aria-label="anchor" href="#arg--extra-named"></a></dt>
+<dd><p>Controls how named elements of <code>.x</code> that are <em>not</em>
+explicitly listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> (default): any extra named elements cause an error. Names in
 <code>.required</code> that have no spec in <code>...</code> are allowed, unchecked.</p></li>
 <li><p><code>FALSE</code>: any extra named elements cause an error, and every name in
 <code>.required</code> must have a spec in <code>...</code>.</p></li>
@@ -118,8 +118,9 @@ listed in <code>...</code> are handled. One of:</p><ul><li><p><code>NULL</code> 
 </ul></dd>
 
 
-<dt id="arg--unnamed">.unnamed<a class="anchor" aria-label="anchor" href="#arg--unnamed"></a></dt>
-<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
+<dt id="arg--extra-unnamed">.extra_unnamed<a class="anchor" aria-label="anchor" href="#arg--extra-unnamed"></a></dt>
+<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One
+of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
 <li><p><code>TRUE</code>: unnamed elements are allowed, unchecked.</p></li>
 <li><p>A single stabilizer function, such as a <code>stabilize_*</code> function
 (<code><a href="stabilize_chr.html">stabilize_chr()</a></code>, etc) or a function produced by a <code>specify_*()</code> function
@@ -170,9 +171,10 @@ other spec optional; list the unconditional names explicitly. Specs for
 names that are not required are optional: if absent, no error is raised; if
 present, they're validated normally. Pass <code>NULL</code> or <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code> to make
 every named spec optional. Every name in <code>.required</code> is enforced, whether
-or not it has a spec in <code>...</code> (see <code>.named</code>). A zero-length <code>.x</code> (such as
-<code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See <code>required</code>
-in [stabilize_names)()] for details on expressing conditional requirements.</p>
+or not it has a spec in <code>...</code> (see <code>.extra_named</code>). A zero-length <code>.x</code>
+(such as <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>) skips this check when <code>.allow_zero_length = TRUE</code>. See
+<code>required</code> in [stabilize_names)()] for details on expressing conditional
+requirements.</p>
 <p>[stabilize_names)()]: R:stabilize_names)()</p></dd>
 
 
@@ -229,7 +231,7 @@ you want to provide additional context or functionality.</p>
 <span class="r-in"><span>  name <span class="op">=</span> <span class="fu"><a href="specify_chr.html">specify_chr_scalar</a></span><span class="op">(</span>allow_na <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  version <span class="op">=</span> <span class="va">stabilize_int_scalar</span>,</span></span>
 <span class="r-in"><span>  debug <span class="op">=</span> <span class="fu"><a href="specify_lgl.html">specify_lgl_scalar</a></span><span class="op">(</span>allow_na <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  .unnamed <span class="op">=</span> <span class="va">stabilize_chr_scalar</span></span></span>
+<span class="r-in"><span>  .extra_unnamed <span class="op">=</span> <span class="va">stabilize_chr_scalar</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">stabilize_config</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"myapp"</span>, version <span class="op">=</span> <span class="fl">1L</span>, debug <span class="op">=</span> <span class="cn">FALSE</span>, <span class="st">"extra"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $name</span>

@@ -43,7 +43,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.validate_unnamed_elements</span><span class="op">(</span><span class="va">.x</span>, <span class="va">.unnamed</span>, <span class="va">.x_arg</span>, <span class="va">.call</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.validate_unnamed_elements</span><span class="op">(</span><span class="va">.x</span>, <span class="va">.extra_unnamed</span>, <span class="va">.x_arg</span>, <span class="va">.call</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -54,8 +54,9 @@
 <dd><p>The object to stabilize.</p></dd>
 
 
-<dt id="arg--unnamed">.unnamed<a class="anchor" aria-label="anchor" href="#arg--unnamed"></a></dt>
-<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
+<dt id="arg--extra-unnamed">.extra_unnamed<a class="anchor" aria-label="anchor" href="#arg--extra-unnamed"></a></dt>
+<dd><p>Controls how unnamed elements of <code>.x</code> are handled. One
+of:</p><ul><li><p><code>NULL</code> or <code>FALSE</code> (default): any unnamed elements cause an error.</p></li>
 <li><p><code>TRUE</code>: unnamed elements are allowed, unchecked.</p></li>
 <li><p>A single stabilizer function, such as a <code>stabilize_*</code> function
 (<code><a href="stabilize_chr.html">stabilize_chr()</a></code>, etc) or a function produced by a <code>specify_*()</code> function

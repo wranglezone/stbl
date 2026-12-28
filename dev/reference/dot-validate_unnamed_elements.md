@@ -5,7 +5,7 @@ Validate or reject unnamed elements
 ## Usage
 
 ``` r
-.validate_unnamed_elements(.x, .unnamed, .x_arg, .call)
+.validate_unnamed_elements(.x, .extra_unnamed, .x_arg, .call)
 ```
 
 ## Arguments
@@ -14,7 +14,7 @@ Validate or reject unnamed elements
 
   The object to stabilize.
 
-- .unnamed:
+- .extra_unnamed:
 
   Controls how unnamed elements of `.x` are handled. One of:
 
