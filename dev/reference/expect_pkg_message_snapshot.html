@@ -11,7 +11,7 @@ and the user-facing message in a single snapshot."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9009</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,6 +110,7 @@ idempotent.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># The counter shows that the expression runs twice.</span></span></span>
 <span class="r-in"><span><span class="va">calls</span> <span class="op">&lt;-</span> <span class="fl">0</span></span></span>
+<span class="r-in"><span><span class="fu">testthat</span><span class="fu">::</span><span class="fu"><a href="https://testthat.r-lib.org/reference/local_edition.html" class="external-link">local_edition</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">expect_pkg_message_snapshot</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="op">{</span></span></span>
 <span class="r-in"><span>    <span class="va">calls</span> <span class="op">&lt;-</span> <span class="va">calls</span> <span class="op">+</span> <span class="fl">1</span></span></span>

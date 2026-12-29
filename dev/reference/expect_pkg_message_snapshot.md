@@ -73,6 +73,7 @@ Avoid side effects in `object`, or make them idempotent.
 ``` r
 # The counter shows that the expression runs twice.
 calls <- 0
+testthat::local_edition(3)
 expect_pkg_message_snapshot(
   {
     calls <- calls + 1

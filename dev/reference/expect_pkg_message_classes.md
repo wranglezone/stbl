@@ -30,8 +30,14 @@ expect_pkg_message_classes(object, package, ...)
 
 The message condition invisibly. Assignments made inside `object` (e.g.
 `result <- fn_that_informs()`) are visible to the caller after this
-function returns. Unlike most testthat expectations, this expectation
-cannot be usefully chained.
+function returns.
+
+## Details
+
+Only the first message signaled by `object` is checked, and it is
+muffled. To check several messages in order, chain the expectations with
+`|>`: each expectation checks and muffles one message, and passes the
+remaining messages on to the next.
 
 ## Examples
 
@@ -50,4 +56,12 @@ try(
 )
 #> Error : Expected `captured` to have class "stbl-message-different_subclass"/"stbl-message"/"stbl-condition"/"rlang_message"/"message"/"condition".
 #> Actual class: "stbl-message-test_subclass"/"stbl-message"/"stbl-condition"/"rlang_message"/"message"/"condition".
+
+# Check several messages, in order, by chaining the expectations.
+{
+  pkg_inform("stbl", "First message", "first_subclass")
+  pkg_inform("stbl", "Second message", "second_subclass")
+} |>
+  expect_pkg_message_classes("stbl", "first_subclass") |>
+  expect_pkg_message_classes("stbl", "second_subclass")
 ```

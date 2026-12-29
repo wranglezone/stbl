@@ -9,7 +9,7 @@ test that those messages are generated as expected."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9009</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,8 +70,14 @@ most.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The message condition invisibly. Assignments made inside <code>object</code>
 (e.g. <code>result &lt;- fn_that_informs()</code>) are visible to the caller after this
-function returns. Unlike most testthat expectations, this expectation
-cannot be usefully chained.</p>
+function returns.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Only the first message signaled by <code>object</code> is checked, and it is
+muffled. To check several messages in order, chain the expectations with
+<code>|&gt;</code>: each expectation checks and muffles one message, and passes the
+remaining messages on to the next.</p>
     </div>
 
     <div class="section level2">
@@ -90,6 +96,14 @@ cannot be usefully chained.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error : Expected `captured` to have class "stbl-message-different_subclass"/"stbl-message"/"stbl-condition"/"rlang_message"/"message"/"condition".</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Actual class: "stbl-message-test_subclass"/"stbl-message"/"stbl-condition"/"rlang_message"/"message"/"condition".</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Check several messages, in order, by chaining the expectations.</span></span></span>
+<span class="r-in"><span><span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="pkg_inform.html">pkg_inform</a></span><span class="op">(</span><span class="st">"stbl"</span>, <span class="st">"First message"</span>, <span class="st">"first_subclass"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="pkg_inform.html">pkg_inform</a></span><span class="op">(</span><span class="st">"stbl"</span>, <span class="st">"Second message"</span>, <span class="st">"second_subclass"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">expect_pkg_message_classes</span><span class="op">(</span><span class="st">"stbl"</span>, <span class="st">"first_subclass"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">expect_pkg_message_classes</span><span class="op">(</span><span class="st">"stbl"</span>, <span class="st">"second_subclass"</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

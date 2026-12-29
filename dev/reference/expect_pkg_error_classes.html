@@ -9,7 +9,7 @@ test that those errors are generated as expected."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">stbl</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9008</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9009</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,8 +69,9 @@ most.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The classes of the error invisibly on success or the error on
-failure. Unlike most testthat expectations, this expectation cannot be
-usefully chained.</p>
+failure. Unlike <code><a href="expect_pkg_message_classes.html">expect_pkg_message_classes()</a></code> and
+<code><a href="expect_pkg_warning_classes.html">expect_pkg_warning_classes()</a></code>, this expectation cannot be usefully
+chained, because an error ends the evaluation of <code>object</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

@@ -29,8 +29,12 @@ expect_pkg_error_classes(object, package, ...)
 ## Value
 
 The classes of the error invisibly on success or the error on failure.
-Unlike most testthat expectations, this expectation cannot be usefully
-chained.
+Unlike
+[`expect_pkg_message_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_classes.md)
+and
+[`expect_pkg_warning_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_classes.md),
+this expectation cannot be usefully chained, because an error ends the
+evaluation of `object`.
 
 ## Details
 

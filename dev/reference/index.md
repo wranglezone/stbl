@@ -386,3 +386,8 @@
   : Test package message classes
 - [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md)
   : Snapshot-test a package message
+
+## C API
+
+- [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
+  : Use the stbl C API in another package

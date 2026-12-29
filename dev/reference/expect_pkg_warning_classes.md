@@ -30,8 +30,14 @@ expect_pkg_warning_classes(object, package, ...)
 
 The warning condition invisibly. Assignments made inside `object` (e.g.
 `result <- fn_that_warns()`) are visible to the caller after this
-function returns. Unlike most testthat expectations, this expectation
-cannot be usefully chained.
+function returns.
+
+## Details
+
+Only the first warning signaled by `object` is checked, and it is
+muffled. To check several warnings in order, chain the expectations with
+`|>`: each expectation checks and muffles one warning, and passes the
+remaining warnings on to the next.
 
 ## Examples
 
@@ -50,4 +56,12 @@ try(
 )
 #> Error : Expected `captured` to have class "stbl-warning-different_subclass"/"stbl-warning"/"stbl-condition"/"rlang_warning"/"warning"/"condition".
 #> Actual class: "stbl-warning-test_subclass"/"stbl-warning"/"stbl-condition"/"rlang_warning"/"warning"/"condition".
+
+# Check several warnings, in order, by chaining the expectations.
+{
+  pkg_warn("stbl", "First warning", "first_subclass")
+  pkg_warn("stbl", "Second warning", "second_subclass")
+} |>
+  expect_pkg_warning_classes("stbl", "first_subclass") |>
+  expect_pkg_warning_classes("stbl", "second_subclass")
 ```

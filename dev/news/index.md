@@ -288,6 +288,11 @@
   (and their synonyms and related functions) now accept complex values
   with a zero imaginary part
   ([\#450](https://github.com/wranglezone/stbl/issues/450)).
+- New
+  [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
+  sets up your package to use the stbl C API. Its documentation also
+  describes every routine of the stbl C API
+  ([\#457](https://github.com/wranglezone/stbl/issues/457)).
 
 ### Bug fixes
 
