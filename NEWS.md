@@ -36,6 +36,7 @@
 * `to_date()`, `to_dttm()`, `to_date_scalar()`, and `to_dttm_scalar()` (and their synonyms and methods) gain an `accepted_datetime_formats` argument to parse character input with custom `strptime()`-style formats. Defaults preserve the previous behavior (#437, #439).
 * `to_date()`, `to_dttm()`, `to_time()`, and `to_dur()` parse character input in C, making them up to about 100 times faster on large vectors. `stabilize_date()`, `stabilize_dttm()`, and `stabilize_time()` use C for range checks, and an `NA` bound is now ignored instead of failing with an obscure error (#440).
 * `to_lgl()` and `are_lgl_ish()` (and their synonyms and related functions) now accept complex values with a zero imaginary part (#450).
+* New `use_stbl_c()` sets up your package to use the stbl C API. Its documentation also describes every routine of the stbl C API (#457).
 
 ## Bug fixes
 

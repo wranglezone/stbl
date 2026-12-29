@@ -1,6 +1,6 @@
 Package: stbl
 Title: Stabilize Objects
-Version: 0.6.0.9008
+Version: 0.6.0.9009
 Authors@R:
     person("Jon", "Harmon", , "jonthegeek@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0003-4781-4346"))
@@ -21,6 +21,8 @@ Imports:
     vctrs
 Suggests:
     covr,
+    desc,
+    fs,
     hms,
     knitr,
     lubridate,

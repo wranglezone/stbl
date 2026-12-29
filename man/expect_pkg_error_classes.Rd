@@ -16,8 +16,9 @@ most.}
 }
 \value{
 The classes of the error invisibly on success or the error on
-failure. Unlike most testthat expectations, this expectation cannot be
-usefully chained.
+failure. Unlike \code{\link[=expect_pkg_message_classes]{expect_pkg_message_classes()}} and
+\code{\link[=expect_pkg_warning_classes]{expect_pkg_warning_classes()}}, this expectation cannot be usefully
+chained, because an error ends the evaluation of \code{object}.
 }
 \description{
 When you use \code{\link[=pkg_abort]{pkg_abort()}} to signal errors, you can use this function to
