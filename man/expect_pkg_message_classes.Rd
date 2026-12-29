@@ -25,7 +25,7 @@ When you use \code{\link[=pkg_inform]{pkg_inform()}} to signal messages, you can
 test that those messages are generated as expected.
 }
 \examples{
-\dontshow{if (rlang::is_installed("testthat")) withAutoprint(\{ # examplesIf}
+\dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
 expect_pkg_message_classes(
   pkg_inform("stbl", "This is a test message", "test_subclass"),
   "stbl",

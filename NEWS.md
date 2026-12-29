@@ -11,6 +11,7 @@
 
 ## New features
 
+* `expect_pkg_error_snapshot()`, `expect_pkg_message_snapshot()`, and `expect_pkg_warning_snapshot()` now document that they evaluate `object` twice (#468).
 * `stabilize_df()` and `specify_df()` (and their synonyms) gain `.named` to check column names and `.unique` to require distinct rows (#448).
 * `stabilize_lst()` and `stabilize_df()` (and their synonyms) gain a `.to_arg` argument, so `stabilize()` names both `x` and the target when list and data frame conversions fail (#459).
 * New `stabilize()` function (and its synonym `stabilise()`) converts `x` to the type of its `.to` argument and checks the result with the matching `stabilize_*()` function, or with `stabilize_arg()` if there is none (#448, #461).

@@ -89,7 +89,7 @@ compile_pkg_error_classes <- function(package, ...) {
 #'   usefully chained.
 #' @export
 #'
-#' @examplesIf rlang::is_installed("testthat")
+#' @examplesIf rlang::is_installed("testthat", version = "3.0.0")
 #' expect_pkg_error_classes(
 #'   pkg_abort("stbl", "This is a test error", "test_subclass"),
 #'   "stbl",
@@ -217,6 +217,10 @@ expect_pkg_error_classes <- function(
 #'   into `env` if it is not already findable, so this works even when this
 #'   package is not attached.
 #' @inheritParams expect_pkg_error_classes
+#'
+#' @details `object` is evaluated twice: once to check the classes and once by
+#'   [testthat::expect_snapshot()]. Avoid side effects in `object`, or make them
+#'   idempotent.
 #'
 #' @returns The result of [testthat::expect_snapshot()], invisibly.
 #' @export

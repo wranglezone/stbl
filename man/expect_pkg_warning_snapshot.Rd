@@ -42,3 +42,8 @@ A convenience wrapper around \code{\link[testthat:expect_snapshot]{testthat::exp
 \code{\link[=expect_pkg_warning_classes]{expect_pkg_warning_classes()}} that captures both the warning class hierarchy
 and the user-facing message in a single snapshot.
 }
+\details{
+\code{object} is evaluated twice: once to check the classes and once by
+\code{\link[testthat:expect_snapshot]{testthat::expect_snapshot()}}. Avoid side effects in \code{object}, or make them
+idempotent.
+}

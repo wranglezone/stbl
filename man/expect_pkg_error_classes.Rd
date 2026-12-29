@@ -29,7 +29,7 @@ If \code{package} is not \code{"stbl"}, any \code{stbl} classes left on the erro
 classes it replaces) are ignored.
 }
 \examples{
-\dontshow{if (rlang::is_installed("testthat")) withAutoprint(\{ # examplesIf}
+\dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
 expect_pkg_error_classes(
   pkg_abort("stbl", "This is a test error", "test_subclass"),
   "stbl",
