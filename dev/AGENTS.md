@@ -46,10 +46,10 @@ stbl/ ├── R/ \# R source code │ ├── aaa-conditions.R \# Error help
 Shared roxygen parameter definitions │ ├── stbl-package.R \#
 Auto-generated package docs │ └── \*.R \# Function definitions, 1 file
 ~= 1 exported function ├── .github/ │ ├── ISSUE_TEMPLATE/ \# GitHub
-issue templates │ ├── skills/ \# Agent skill definitions │ └──
-workflows/ \# CI/CD configurations ├── tests/testthat/ \# Test suite ├──
-man/ \# Generated documentation ├── AGENTS.md \# Main agent setup file
-├── DESCRIPTION \# Package metadata ├── NAMESPACE \# Auto-generated
+issue templates │ └── workflows/ \# CI/CD configurations ├── .agents/ │
+└── skills/ \# Agent skill definitions ├── tests/testthat/ \# Test suite
+├── man/ \# Generated documentation ├── AGENTS.md \# Main agent setup
+file ├── DESCRIPTION \# Package metadata ├── NAMESPACE \# Auto-generated
 export information ├── NEWS.md \# Changelog └── Various config files \#
 .gitignore, codecov.yml, etc.
 
@@ -136,10 +136,10 @@ Only report what you have changed.
 
 | Triggers | Path |
 |----|----|
-| create GitHub issues | @.github/skills/create-issue/SKILL.md |
-| document functions | @.github/skills/document/SKILL.md |
-| from github | @.github/skills/github/SKILL.md |
-| implement issue / work on \#NNN | @.github/skills/implement-issue/SKILL.md |
-| writing R functions / API design / error handling | @.github/skills/r-code/SKILL.md |
-| search / rewrite code | @.github/skills/search-code/SKILL.md |
-| writing or reviewing tests | @.github/skills/tdd-workflow/SKILL.md |
+| create GitHub issues | @.agents/skills/create-issue/SKILL.md |
+| document functions | @.agents/skills/document/SKILL.md |
+| from github | @.agents/skills/github/SKILL.md |
+| implement issue / work on \#NNN | @.agents/skills/implement-issue/SKILL.md |
+| writing R functions / API design / error handling | @.agents/skills/r-code/SKILL.md |
+| search / rewrite code | @.agents/skills/search-code/SKILL.md |
+| writing or reviewing tests | @.agents/skills/tdd-workflow/SKILL.md |

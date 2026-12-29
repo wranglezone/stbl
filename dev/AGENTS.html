@@ -85,7 +85,7 @@
 <div class="section level3">
 <h3 id="overall-structure">Overall structure<a class="anchor" aria-label="anchor" href="#overall-structure"></a></h3>
 <p>The project follows standard R package conventions with these key directories:</p>
-<p>stbl/ ├── R/ # R source code │ ├── aaa-conditions.R # Error helpers (.stbl_abort, .stop_cant_convert, etc.) │ ├── aaa-shared_params.R # Shared roxygen parameter definitions │ ├── stbl-package.R # Auto-generated package docs │ └── *.R # Function definitions, 1 file ~= 1 exported function ├── .github/ │ ├── ISSUE_TEMPLATE/ # GitHub issue templates │ ├── skills/ # Agent skill definitions │ └── workflows/ # CI/CD configurations ├── tests/testthat/ # Test suite ├── man/ # Generated documentation ├── AGENTS.md # Main agent setup file ├── DESCRIPTION # Package metadata ├── NAMESPACE # Auto-generated export information ├── NEWS.md # Changelog └── Various config files # .gitignore, codecov.yml, etc.</p>
+<p>stbl/ ├── R/ # R source code │ ├── aaa-conditions.R # Error helpers (.stbl_abort, .stop_cant_convert, etc.) │ ├── aaa-shared_params.R # Shared roxygen parameter definitions │ ├── stbl-package.R # Auto-generated package docs │ └── *.R # Function definitions, 1 file ~= 1 exported function ├── .github/ │ ├── ISSUE_TEMPLATE/ # GitHub issue templates │ └── workflows/ # CI/CD configurations ├── .agents/ │ └── skills/ # Agent skill definitions ├── tests/testthat/ # Test suite ├── man/ # Generated documentation ├── AGENTS.md # Main agent setup file ├── DESCRIPTION # Package metadata ├── NAMESPACE # Auto-generated export information ├── NEWS.md # Changelog └── Various config files # .gitignore, codecov.yml, etc.</p>
 <hr></div>
 </div>
 <div class="section level2">
@@ -149,19 +149,19 @@
 <table class="table"><colgroup><col width="62%"><col width="37%"></colgroup><thead><tr><th>Triggers</th>
 <th>Path</th>
 </tr></thead><tbody><tr><td>create GitHub issues</td>
-<td>@.github/skills/create-issue/SKILL.md</td>
+<td>@.agents/skills/create-issue/SKILL.md</td>
 </tr><tr><td>document functions</td>
-<td>@.github/skills/document/SKILL.md</td>
+<td>@.agents/skills/document/SKILL.md</td>
 </tr><tr><td>from github</td>
-<td>@.github/skills/github/SKILL.md</td>
+<td>@.agents/skills/github/SKILL.md</td>
 </tr><tr><td>implement issue / work on #NNN</td>
-<td>@.github/skills/implement-issue/SKILL.md</td>
+<td>@.agents/skills/implement-issue/SKILL.md</td>
 </tr><tr><td>writing R functions / API design / error handling</td>
-<td>@.github/skills/r-code/SKILL.md</td>
+<td>@.agents/skills/r-code/SKILL.md</td>
 </tr><tr><td>search / rewrite code</td>
-<td>@.github/skills/search-code/SKILL.md</td>
+<td>@.agents/skills/search-code/SKILL.md</td>
 </tr><tr><td>writing or reviewing tests</td>
-<td>@.github/skills/tdd-workflow/SKILL.md</td>
+<td>@.agents/skills/tdd-workflow/SKILL.md</td>
 </tr></tbody></table></div>
 </div>
 
