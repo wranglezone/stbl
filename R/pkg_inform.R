@@ -75,7 +75,7 @@ pkg_inform <- function(
 #'   cannot be usefully chained.
 #' @export
 #'
-#' @examplesIf rlang::is_installed("testthat")
+#' @examplesIf rlang::is_installed("testthat", version = "3.0.0")
 #' expect_pkg_message_classes(
 #'   pkg_inform("stbl", "This is a test message", "test_subclass"),
 #'   "stbl",
@@ -130,9 +130,26 @@ expect_pkg_message_classes <- function(
 #'   this package is not attached.
 #' @inheritParams expect_pkg_message_classes
 #'
+#' @details `object` is evaluated twice: once to check the classes and once by
+#'   [testthat::expect_snapshot()]. Avoid side effects in `object`, or make them
+#'   idempotent.
+#'
 #' @returns The result of [testthat::expect_snapshot()], invisibly.
 #'
 #' @export
+#'
+#' @examplesIf rlang::is_installed("testthat", version = "3.0.0")
+#' # The counter shows that the expression runs twice.
+#' calls <- 0
+#' expect_pkg_message_snapshot(
+#'   {
+#'     calls <- calls + 1
+#'     pkg_inform("stbl", "A message.", "test_subclass")
+#'   },
+#'   "stbl",
+#'   "test_subclass"
+#' )
+#' calls
 expect_pkg_message_snapshot <- function(
   object,
   package,

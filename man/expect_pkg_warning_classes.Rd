@@ -25,7 +25,7 @@ When you use \code{\link[=pkg_warn]{pkg_warn()}} to signal warnings, you can use
 test that those warnings are generated as expected.
 }
 \examples{
-\dontshow{if (rlang::is_installed("testthat")) withAutoprint(\{ # examplesIf}
+\dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
 expect_pkg_warning_classes(
   pkg_warn("stbl", "This is a test warning", "test_subclass"),
   "stbl",

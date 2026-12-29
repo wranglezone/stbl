@@ -42,3 +42,23 @@ A convenience wrapper around \code{\link[testthat:expect_snapshot]{testthat::exp
 \code{\link[=expect_pkg_message_classes]{expect_pkg_message_classes()}} that captures both the message class hierarchy
 and the user-facing message in a single snapshot.
 }
+\details{
+\code{object} is evaluated twice: once to check the classes and once by
+\code{\link[testthat:expect_snapshot]{testthat::expect_snapshot()}}. Avoid side effects in \code{object}, or make them
+idempotent.
+}
+\examples{
+\dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
+# The counter shows that the expression runs twice.
+calls <- 0
+expect_pkg_message_snapshot(
+  {
+    calls <- calls + 1
+    pkg_inform("stbl", "A message.", "test_subclass")
+  },
+  "stbl",
+  "test_subclass"
+)
+calls
+\dontshow{\}) # examplesIf}
+}
