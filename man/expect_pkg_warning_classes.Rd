@@ -17,12 +17,17 @@ most.}
 \value{
 The warning condition invisibly. Assignments made inside \code{object}
 (e.g. \code{result <- fn_that_warns()}) are visible to the caller after this
-function returns. Unlike most testthat expectations, this expectation
-cannot be usefully chained.
+function returns.
 }
 \description{
 When you use \code{\link[=pkg_warn]{pkg_warn()}} to signal warnings, you can use this function to
 test that those warnings are generated as expected.
+}
+\details{
+Only the first warning signaled by \code{object} is checked, and it is
+muffled. To check several warnings in order, chain the expectations with
+\verb{|>}: each expectation checks and muffles one warning, and passes the
+remaining warnings on to the next.
 }
 \examples{
 \dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
@@ -38,5 +43,13 @@ try(
     "different_subclass"
   )
 )
+
+# Check several warnings, in order, by chaining the expectations.
+{
+  pkg_warn("stbl", "First warning", "first_subclass")
+  pkg_warn("stbl", "Second warning", "second_subclass")
+} |>
+  expect_pkg_warning_classes("stbl", "first_subclass") |>
+  expect_pkg_warning_classes("stbl", "second_subclass")
 \dontshow{\}) # examplesIf}
 }

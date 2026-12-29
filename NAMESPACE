@@ -430,6 +430,7 @@ export(to_lst)
 export(to_one_of)
 export(to_time)
 export(to_time_scalar)
+export(use_stbl_c)
 importFrom(cli,
   format_inline,
   no,

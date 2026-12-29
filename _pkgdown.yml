@@ -93,3 +93,5 @@ reference:
   - pkg_inform
   - expect_pkg_message_classes
   - expect_pkg_message_snapshot
+- title: C API
+- contents: use_stbl_c

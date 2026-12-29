@@ -71,8 +71,12 @@ pkg_inform <- function(
 #'
 #' @returns The message condition invisibly. Assignments made inside `object`
 #'   (e.g. `result <- fn_that_informs()`) are visible to the caller after this
-#'   function returns. Unlike most testthat expectations, this expectation
-#'   cannot be usefully chained.
+#'   function returns.
+#'
+#' @details Only the first message signaled by `object` is checked, and it is
+#'   muffled. To check several messages in order, chain the expectations with
+#'   `|>`: each expectation checks and muffles one message, and passes the
+#'   remaining messages on to the next.
 #' @export
 #'
 #' @examplesIf rlang::is_installed("testthat", version = "3.0.0")
@@ -88,6 +92,14 @@ pkg_inform <- function(
 #'     "different_subclass"
 #'   )
 #' )
+#'
+#' # Check several messages, in order, by chaining the expectations.
+#' {
+#'   pkg_inform("stbl", "First message", "first_subclass")
+#'   pkg_inform("stbl", "Second message", "second_subclass")
+#' } |>
+#'   expect_pkg_message_classes("stbl", "first_subclass") |>
+#'   expect_pkg_message_classes("stbl", "second_subclass")
 expect_pkg_message_classes <- function(
   object,
   package,
@@ -141,6 +153,7 @@ expect_pkg_message_classes <- function(
 #' @examplesIf rlang::is_installed("testthat", version = "3.0.0")
 #' # The counter shows that the expression runs twice.
 #' calls <- 0
+#' testthat::local_edition(3)
 #' expect_pkg_message_snapshot(
 #'   {
 #'     calls <- calls + 1

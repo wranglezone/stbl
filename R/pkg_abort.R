@@ -85,8 +85,9 @@ compile_pkg_error_classes <- function(package, ...) {
 #'   classes it replaces) are ignored.
 #'
 #' @returns The classes of the error invisibly on success or the error on
-#'   failure. Unlike most testthat expectations, this expectation cannot be
-#'   usefully chained.
+#'   failure. Unlike [expect_pkg_message_classes()] and
+#'   [expect_pkg_warning_classes()], this expectation cannot be usefully
+#'   chained, because an error ends the evaluation of `object`.
 #' @export
 #'
 #' @examplesIf rlang::is_installed("testthat", version = "3.0.0")

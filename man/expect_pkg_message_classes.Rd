@@ -17,12 +17,17 @@ most.}
 \value{
 The message condition invisibly. Assignments made inside \code{object}
 (e.g. \code{result <- fn_that_informs()}) are visible to the caller after this
-function returns. Unlike most testthat expectations, this expectation
-cannot be usefully chained.
+function returns.
 }
 \description{
 When you use \code{\link[=pkg_inform]{pkg_inform()}} to signal messages, you can use this function to
 test that those messages are generated as expected.
+}
+\details{
+Only the first message signaled by \code{object} is checked, and it is
+muffled. To check several messages in order, chain the expectations with
+\verb{|>}: each expectation checks and muffles one message, and passes the
+remaining messages on to the next.
 }
 \examples{
 \dontshow{if (rlang::is_installed("testthat", version = "3.0.0")) withAutoprint(\{ # examplesIf}
@@ -38,5 +43,13 @@ try(
     "different_subclass"
   )
 )
+
+# Check several messages, in order, by chaining the expectations.
+{
+  pkg_inform("stbl", "First message", "first_subclass")
+  pkg_inform("stbl", "Second message", "second_subclass")
+} |>
+  expect_pkg_message_classes("stbl", "first_subclass") |>
+  expect_pkg_message_classes("stbl", "second_subclass")
 \dontshow{\}) # examplesIf}
 }
