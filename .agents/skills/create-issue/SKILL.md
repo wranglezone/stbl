@@ -1,8 +1,9 @@
 ---
 name: create-issue
-trigger: create GitHub issues
 description: Creates GitHub issues for the package repository. Use when asked to create, file, or open a GitHub issue, or when planning new features or functions that need to be tracked.
 compatibility: Requires the `gh` CLI and an authenticated GitHub session.
+metadata:
+  trigger: "create GitHub issues"
 ---
 
 # Create a GitHub issue

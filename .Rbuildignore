@@ -4,6 +4,7 @@
 ^LICENSE\.md$
 ^cran-comments\.md$
 ^\.github$
+^\.agents$
 ^codecov\.yml$
 ^_pkgdown\.yml$
 ^docs$
