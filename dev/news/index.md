@@ -62,6 +62,12 @@
 
 ### New features
 
+- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
+  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
+  and
+  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
+  now document that they evaluate `object` twice
+  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
 - [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   and
   [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)

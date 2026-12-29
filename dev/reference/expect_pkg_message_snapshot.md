@@ -61,3 +61,27 @@ expect_pkg_message_snapshot(
 The result of
 [`testthat::expect_snapshot()`](https://testthat.r-lib.org/reference/expect_snapshot.html),
 invisibly.
+
+## Details
+
+`object` is evaluated twice: once to check the classes and once by
+[`testthat::expect_snapshot()`](https://testthat.r-lib.org/reference/expect_snapshot.html).
+Avoid side effects in `object`, or make them idempotent.
+
+## Examples
+
+``` r
+# The counter shows that the expression runs twice.
+calls <- 0
+expect_pkg_message_snapshot(
+  {
+    calls <- calls + 1
+    pkg_inform("stbl", "A message.", "test_subclass")
+  },
+  "stbl",
+  "test_subclass"
+)
+#> Error in edition_require(3, "expect_snapshot()"): `expect_snapshot()` requires the 3rd edition.
+calls
+#> [1] 1
+```

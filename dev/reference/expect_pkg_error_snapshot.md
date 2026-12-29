@@ -61,3 +61,9 @@ expect_pkg_error_snapshot(
 The result of
 [`testthat::expect_snapshot()`](https://testthat.r-lib.org/reference/expect_snapshot.html),
 invisibly.
+
+## Details
+
+`object` is evaluated twice: once to check the classes and once by
+[`testthat::expect_snapshot()`](https://testthat.r-lib.org/reference/expect_snapshot.html).
+Avoid side effects in `object`, or make them idempotent.

@@ -99,7 +99,30 @@ this package is not attached.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The result of <code><a href="https://testthat.r-lib.org/reference/expect_snapshot.html" class="external-link">testthat::expect_snapshot()</a></code>, invisibly.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p><code>object</code> is evaluated twice: once to check the classes and once by
+<code><a href="https://testthat.r-lib.org/reference/expect_snapshot.html" class="external-link">testthat::expect_snapshot()</a></code>. Avoid side effects in <code>object</code>, or make them
+idempotent.</p>
+    </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># The counter shows that the expression runs twice.</span></span></span>
+<span class="r-in"><span><span class="va">calls</span> <span class="op">&lt;-</span> <span class="fl">0</span></span></span>
+<span class="r-in"><span><span class="fu">expect_pkg_message_snapshot</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="op">{</span></span></span>
+<span class="r-in"><span>    <span class="va">calls</span> <span class="op">&lt;-</span> <span class="va">calls</span> <span class="op">+</span> <span class="fl">1</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="pkg_inform.html">pkg_inform</a></span><span class="op">(</span><span class="st">"stbl"</span>, <span class="st">"A message."</span>, <span class="st">"test_subclass"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">}</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"stbl"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"test_subclass"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in edition_require(3, "expect_snapshot()"):</span> `expect_snapshot()` requires the 3rd edition.</span>
+<span class="r-in"><span><span class="va">calls</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
