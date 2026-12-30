@@ -10,8 +10,12 @@ metadata:
 *All* R functions in `R/` should be documented in roxygen2 `#'` style, including internal/unexported functions.
 
 - Run `air format .` then `devtools::document()` after changing any roxygen2 docs.
+- Changes that `devtools::document()` makes because of a different installed version of roxygen2 or another tool (for example a bumped `RoxygenNote`/`Config/roxygen2/version`, or re-rendered link targets in unrelated `man/*.Rd` files) are always fine. Don't revert them.
 - Use sentence case for all headings.
-- Wrap roxygen comments at 80 characters.
+- Wrap roxygen comments at 80 characters, filling each line as full as possible. After editing a line, re-flow the rest of its paragraph (or `@param`/`@returns` entry, or bullet) so no line ends early just because it was previously wrapped differently. Continuation lines of tags are indented 2 spaces; continuation lines of bullets align with the text after the bullet marker.
+  - It is fine to break a markdown link inside its link text, for example `[Agent` at the end of one line and `Skills specification](url)` at the start of the next. Rd renders it as a single `\href{url}{Agent Skills specification}`. Start the link on the line where it begins to fit, rather than pushing the whole link to the next line.
+  - A URL that is longer than the remaining width cannot be broken. Leave it where it falls, even if the line exceeds 80 characters.
+  - Do not re-flow `@examples`/`@examplesIf` code, fenced code blocks, or tables. Avoid breaking inside a backtick code span.
 - Files matching `R/import-standalone-*.R` are imported from other packages and have their own conventions. Do not modify their documentation.
 - After documenting functions, run `devtools::document(roclets = c('rd', 'collate', 'namespace'))`.
 - Whenever you add a new (non-internal) documentation topic, also add the topic to `_pkgdown.yml`.
@@ -22,7 +26,7 @@ metadata:
 For functions that throw stbl errors, don't hand-write the list of classes. Include `man/rmd/error-classes.md` as a child chunk, then build the bullets with `.doc_errors()` in an asis chunk (see `R/aaa-doc_errors.R`):
 
 ```r
-#' @returns The input as an integer vector, or an error condition with classes
+#' @returns (`integer`) The input as an integer vector, or an error condition with classes
 #'
 #' ```{r child = "man/rmd/error-classes.md"}
 #' ```
@@ -58,6 +62,8 @@ Function-specific `@param` definitions always appear *before* any `@inheritParam
 
 ### Type notation
 
+These are non-exhaustive examples. Other classes (such as `httr2_response`) are possible
+
 | Notation | Meaning |
 |----------|---------|
 | ``(`character`)`` | Character vector |
@@ -70,9 +76,12 @@ Function-specific `@param` definitions always appear *before* any `@inheritParam
 | ``(`vector`)`` | A vector of unspecified type |
 | ``(`list`)`` | List |
 | ``(`data.frame`)`` | Data frame or tibble |
+| ``(`tibble`)`` | Explicit tibble (when we KNOW the return is always a tibble) |
+| ``(`NULL`)`` | NULL only |
 | ``(`function` or `NULL`)`` | A function or NULL |
 | ``(`my_class`)`` | A class-specific type (use the actual class name) |
 | ``(`any`)`` | Any type |
+| ``(`NULL`, invisibly)`` | For returns, note `invisible()` returns with the type |
 
 ### Enumerated values
 
@@ -87,19 +96,19 @@ When a parameter takes one of a fixed set of values, document them with a bullet
 
 ## Returns
 
-Use `@returns` (not `@return`). Include a type when it's informative:
+Use `@returns` (not `@return`). Include a type or types when it's informative:
 
 ```r
-#' @returns A summary tibble.
+#' @returns (`tibble`) A summary tibble.
 #' @returns (`logical(1)`) `TRUE` if `x` is a valid record.
-#' @returns Either a tibble or a list, depending on the input.
-#' @returns `NULL` (invisibly).
+#' @returns (`tibble` or `list`) Either a tibble or a list, depending on the input.
+#' @returns (`NULL`, invisibly) Called for warning side effect.
 ```
 
 **Structured returns with columns:**
 
 ```r
-#' @returns A [tibble::tibble()] with columns:
+#' @returns (`tibble`) A [tibble::tibble()] with columns:
 #'   - `name`: Record name.
 #'   - `value`: Numeric value.
 #'   - `status`: Status (`"active"` or `"inactive"`).
@@ -115,7 +124,7 @@ Use `@returns` (not `@return`). Include a type when it's informative:
 #' @param param_name (`TYPE`) Description.
 #' @inheritParams .shared-params
 #'
-#' @returns Description of return value.
+#' @returns (`TYPE`) Description of return value.
 #' @seealso [related_function()]
 #' @export
 #'
@@ -153,7 +162,7 @@ Use `@rdname` to group related functions under one help page. This applies to:
 #'
 #' @param x (`any`) The object to format.
 #' @param ... Additional arguments passed to methods.
-#' @returns A formatted character string.
+#' @returns (`character(1)`) A formatted summary string.
 #' @keywords internal
 .format_summary <- function(x, ...) {
   UseMethod(".format_summary")
@@ -173,7 +182,7 @@ Use `@rdname` to group related functions under one help page. This applies to:
 #'
 #' @param x (`TYPE`) Description.
 #' @param ... Additional arguments (ignored).
-#' @returns Description.
+#' @returns (`TYPE`) Description.
 #' @exportS3Method pkg::generic
 method.class <- function(x, ...) { ... }
 ```

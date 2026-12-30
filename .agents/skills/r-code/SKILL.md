@@ -7,7 +7,7 @@ metadata:
 
 # R code
 
-This skill covers how to design and write R functions — including naming conventions, signatures, API conventions, input validation, error handling, and common pitfalls. For documenting functions, use the `document` skill. For tests, use the `tdd-workflow` skill.
+This skill covers how to design and write R functions — including naming conventions, signatures, API conventions, input validation, condition handling, and common pitfalls. For documenting functions, use the `document` skill. For tests, use the `tdd-workflow` skill.
 
 ## Naming conventions
 
@@ -44,9 +44,9 @@ fetch_records(fp, ps, ow)
 
 ## Coding style
 
-- Always run `air format .` after generating code.
-- Use the base pipe operator (`|>`) not the magrittr pipe (`%>`).
-- Don't use `_$x` or `_$[["x"]]` since this package must work on R 4.1.
+- Always run `air format .` after generating or editing code.
+- Use the base pipe operator (`|>`) not the magrittr pipe (`%>%`).
+- Don't use features newer than the minimum R version in `DESCRIPTION` (see `AGENTS.md` for the support policy). For example, `_$x` and `_$[["x"]]` need R 4.3.
 - Use `\() ...` for single-line anonymous functions. For all other cases, use `function() {...}`.
 
 ## File organization
@@ -186,9 +186,9 @@ Keep a function internal when:
 
 Internal helpers use a dot prefix (e.g. `.parse_response()`).
 
-## Error handling
+## Condition handling
 
-Use `.stbl_abort()` (defined in `R/aaa-conditions.R`) for all errors within this package. This is the internal wrapper around the exported `pkg_abort()` function. It creates classed errors with hierarchy `stbl-error-{subclass}` that can be caught selectively with `tryCatch()`.
+Use `.stbl_abort()` (defined in `R/aaa-conditions.R`) for all errors within this package. This is the internal wrapper around the exported `pkg_abort()` function. It creates classed errors with hierarchy `stbl-error-{subclass}` that can be caught selectively with `tryCatch()`, `replace_stbl_error()`, etc. Use `.stbl_warn()` and `.stbl_inform()` (same file) for warnings and messages, which wrap `pkg_warn()` and `pkg_inform()`.
 
 ```r
 .stbl_abort(

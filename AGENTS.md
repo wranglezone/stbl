@@ -66,8 +66,8 @@ For any feature, fix, or refactor:
 5. **Implement** — minimal code to pass tests.
 6. **Refactor** — clean up, keep tests green.
 7. **Document** — document any new or changed exports.
-8. **Verify**: `devtools::check(error_on = "warning")`. Resolve warnings, errors, and NOTEs.
-9. **News** — add a bullet at the top of `NEWS.md` for user-facing changes.
+8. **Verify**: Run `devtools::test(reporter = "check")`, then `devtools::check(error_on = "warning")` (as separate calls so the full check doesn't run if there are test failures). Resolve warnings, errors, and NOTEs.
+9. **News** — update `NEWS.md` (see the news skill). Add a bullet at the top of the dev section: user-facing, one line, function name first, ending with `(#N).`; never guess an issue number.
 
 ---
 
@@ -76,6 +76,8 @@ For any feature, fix, or refactor:
 - When working through Posit Assistant, prefer tools like the edit tool over shell edit commands.
 - Use (git) bash for shell, not powershell.
 - R console: use `--quiet --vanilla`.
+- R versions: assume the installed R is the current release. We support the current release and the previous 4 minor versions (e.g. when R 4.6 is current, we support 4.2 through 4.6). `Depends: R (>= ...)` in `DESCRIPTION` is the declared minimum; it must never be newer than the oldest supported version, and is only raised when we need a feature from a newer R. Don't use features newer than that minimum. For example, at the time of this writing, 4.1 is the declared minimum because we don't use anything from 4.2+, but we are "free" to increase that minimum to 4.2 if we need something from 4.2, and we can go to 4.3 once 4.7 is released and we need something from 4.3.
+- Always run `air format .` after generating or editing R code.
 - Comments explain *why*, not *what*.
 - Line-ending-only diffs (CRLF vs LF), e.g. in `tests/testthat/_snaps/` or `man/`, are noise on Windows. `.gitattributes` normalizes them to LF on commit. Ignore them; do not try to fix them. To confirm, use `git diff --ignore-cr-at-eol`.
 - Do not remove comments ending in `----` (RStudio document outline markers) or `# nocov` comments (code coverage exclusions).
@@ -87,14 +89,6 @@ Use `pkg::fn()` for all external package functions, with these exceptions:
 - Functions from `stbl` itself (including explicitly imported functions)
 - Functions from `testthat` (and related packages like `httptest2`, `shinytest2`) when writing tests
 - Functions from `shiny` when working within a Shiny app
-
-### `NEWS.md`
-
-- Every user-facing change should be given a bullet in `NEWS.md`. Do not add bullets for small documentation changes or internal refactorings.
-- Each bullet should briefly describe the change to the end user and mention the related issue in parentheses.
-- A bullet can consist of multiple sentences but should not contain any new lines (i.e. DO NOT line wrap).
-- If the change is related to a function, put the name of the function early in the bullet.
-- Order bullets alphabetically by function name. Put all bullets that don't mention function names at the beginning.
 
 ### Writing
 
@@ -119,6 +113,7 @@ Only report what you have changed.
 | document functions | @.agents/skills/document/SKILL.md |
 | from github | @.agents/skills/github/SKILL.md |
 | implement issue / work on #NNN | @.agents/skills/implement-issue/SKILL.md |
+| add a NEWS bullet / update NEWS.md | @.agents/skills/news/SKILL.md |
 | writing R functions / API design / error handling | @.agents/skills/r-code/SKILL.md |
 | search / rewrite code | @.agents/skills/search-code/SKILL.md |
 | writing or reviewing tests | @.agents/skills/tdd-workflow/SKILL.md |
