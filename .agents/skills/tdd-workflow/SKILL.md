@@ -90,7 +90,7 @@ Snapshots are stored in `tests/testthat/_snaps/`. The filename corresponds to th
 - **Duplication over factoring:** repeat setup code rather than extracting it. Clarity beats DRY in tests.
 - **One concept per test:** a failing test should tell you exactly what broke.
 - **Minimal with few comments:** keep tests lean. Avoid over-commenting.
-- **Issue reference in description:** the `desc` of every new `test_that()` call should end with one or more parenthetical issue references for the issue(s) *verified by those tests* — typically the issue currently being solved. Never guess or invent issue numbers; if no tracked issue applies, use `#noissue`:
+- **Issue reference in description:** the `desc` of every new `test_that()` call should end with one or more parenthetical issue references for the issue(s) *verified by those tests* — typically the issue currently being solved. **Never guess or invent issue numbers.** Determine the number from the user's prompt, the branch name (`git branch --show-current`), or `gh issue list`. Before writing a number, verify you can trace it to one of these sources. If no tracked issue applies, use `#noissue`. The numbers in the examples below are illustrative placeholders — do not copy them:
   ```r
   test_that("fetch_records() returns correct columns (#1)", { ... })
   test_that("build_summary() returns correct columns (#2, #3)", { ... })
@@ -129,15 +129,86 @@ hierarchy and the user-facing message in one snapshot:
 test_that("process_data() errors on empty input (#42)", {
   expect_pkg_error_snapshot(
     process_data(data.frame()),
+    "stbl",
     "empty_input"
   )
 })
 ```
 
-Pass `transform = .transform_path(path)` to scrub volatile values (e.g. temp
-paths) from the snapshot before comparison.
+**Warnings thrown by this package** (via `.stbl_warn()`) should be tested with
+`expect_pkg_warning_snapshot()`:
 
-**Errors from other packages** can be tested with `expect_error()`.
+```r
+test_that("process_data() warns on dropped rows (#42)", {
+  expect_pkg_warning_snapshot(
+    process_data(data.frame(value = c(1, NA))),
+    "stbl",
+    "dropped_rows"
+  )
+})
+```
+
+**Messages thrown by this package** (via `.stbl_inform()`) should be tested with
+`expect_pkg_message_snapshot()`:
+
+```r
+test_that("process_data() informs on defaults used (#42)", {
+  expect_pkg_message_snapshot(
+    process_data(data.frame(value = 1)),
+    "stbl",
+    "used_defaults"
+  )
+})
+```
+
+**Class-only checks** are appropriate when the message text is already locked
+down elsewhere (for example, errors from `to_*()` / `stabilize_*()` exercised
+in another test's snapshot). Use `expect_pkg_error_classes()` to assert only
+the class hierarchy:
+
+```r
+test_that("to_int() errors on non-integer input (#43)", {
+  expect_pkg_error_classes(
+    to_int("abc"),
+    "stbl",
+    "incompatible_values",
+    "integer"
+  )
+})
+```
+
+For **composite** stbl error classes (where the class name contains dashes,
+e.g. `stbl-error-coerce-character`), pass each dash-separated component as a
+separate argument. Underscores within a component are kept as-is:
+
+```r
+test_that("to_chr() errors on non-coercible input (#43)", {
+  expect_pkg_error_classes(
+    to_chr(list(bad = "input")),
+    "stbl",
+    "coerce",
+    "character"
+  )
+})
+```
+
+**Errors from other packages** can be tested with `expect_error()`, optionally
+wrapped in `expect_snapshot()` to lock down the message text:
+
+```r
+expect_error(code, "pattern")
+expect_error(code, class = "some-error-class")
+
+# Lock down both class and message text:
+test_that("fetch_records errors on invalid input (#456)", {
+  expect_snapshot(
+    (expect_error(
+      fetch_records("not valid input"),
+      class = "pkg-error"
+    ))
+  )
+})
+```
 
 ```r
 expect_warning(code)
