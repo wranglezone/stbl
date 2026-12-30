@@ -107,15 +107,17 @@
 <li>
 <strong>Document</strong> — document any new or changed exports.</li>
 <li>
-<strong>Verify</strong>: <code>devtools::check(error_on = "warning")</code>. Resolve warnings, errors, and NOTEs.</li>
+<strong>Verify</strong>: Run <code>devtools::test(reporter = "check")</code>, then <code>devtools::check(error_on = "warning")</code> (as separate calls so the full check doesn’t run if there are test failures). Resolve warnings, errors, and NOTEs.</li>
 <li>
-<strong>News</strong> — add a bullet at the top of <code>NEWS.md</code> for user-facing changes.</li>
+<strong>News</strong> — update <code>NEWS.md</code> (see the news skill). Add a bullet at the top of the dev section: user-facing, one line, function name first, ending with <code>(#N).</code>; never guess an issue number.</li>
 </ol><hr></div>
 <div class="section level2">
 <h2 id="general">General<a class="anchor" aria-label="anchor" href="#general"></a></h2>
 <ul><li>When working through Posit Assistant, prefer tools like the edit tool over shell edit commands.</li>
 <li>Use (git) bash for shell, not powershell.</li>
 <li>R console: use <code>--quiet --vanilla</code>.</li>
+<li>R versions: assume the installed R is the current release. We support the current release and the previous 4 minor versions (e.g. when R 4.6 is current, we support 4.2 through 4.6). <code>Depends: R (&gt;= ...)</code> in <code>DESCRIPTION</code> is the declared minimum; it must never be newer than the oldest supported version, and is only raised when we need a feature from a newer R. Don’t use features newer than that minimum. For example, at the time of this writing, 4.1 is the declared minimum because we don’t use anything from 4.2+, but we are “free” to increase that minimum to 4.2 if we need something from 4.2, and we can go to 4.3 once 4.7 is released and we need something from 4.3.</li>
+<li>Always run <code>air format .</code> after generating or editing R code.</li>
 <li>Comments explain <em>why</em>, not <em>what</em>.</li>
 <li>Line-ending-only diffs (CRLF vs LF), e.g. in <code>tests/testthat/_snaps/</code> or <code>man/</code>, are noise on Windows. <code>.gitattributes</code> normalizes them to LF on commit. Ignore them; do not try to fix them. To confirm, use <code>git diff --ignore-cr-at-eol</code>.</li>
 <li>Do not remove comments ending in <code>----</code> (RStudio document outline markers) or <code># nocov</code> comments (code coverage exclusions).</li>
@@ -123,14 +125,6 @@
 <h3 id="namespacing">Namespacing<a class="anchor" aria-label="anchor" href="#namespacing"></a></h3>
 <p>Use <code>pkg::fn()</code> for all external package functions, with these exceptions: - Functions from the <code>base</code> package - Functions from <code>stbl</code> itself (including explicitly imported functions) - Functions from <code>testthat</code> (and related packages like <code>httptest2</code>, <code>shinytest2</code>) when writing tests - Functions from <code>shiny</code> when working within a Shiny app</p>
 </div>
-<div class="section level3">
-<h3 id="newsmd"><code>NEWS.md</code><a class="anchor" aria-label="anchor" href="#newsmd"></a></h3>
-<ul><li>Every user-facing change should be given a bullet in <code>NEWS.md</code>. Do not add bullets for small documentation changes or internal refactorings.</li>
-<li>Each bullet should briefly describe the change to the end user and mention the related issue in parentheses.</li>
-<li>A bullet can consist of multiple sentences but should not contain any new lines (i.e. DO NOT line wrap).</li>
-<li>If the change is related to a function, put the name of the function early in the bullet.</li>
-<li>Order bullets alphabetically by function name. Put all bullets that don’t mention function names at the beginning.</li>
-</ul></div>
 <div class="section level3">
 <h3 id="writing">Writing<a class="anchor" aria-label="anchor" href="#writing"></a></h3>
 <ul><li>Use sentence case for headings.</li>
@@ -156,6 +150,8 @@
 <td>@.agents/skills/github/SKILL.md</td>
 </tr><tr><td>implement issue / work on #NNN</td>
 <td>@.agents/skills/implement-issue/SKILL.md</td>
+</tr><tr><td>add a NEWS bullet / update NEWS.md</td>
+<td>@.agents/skills/news/SKILL.md</td>
 </tr><tr><td>writing R functions / API design / error handling</td>
 <td>@.agents/skills/r-code/SKILL.md</td>
 </tr><tr><td>search / rewrite code</td>
