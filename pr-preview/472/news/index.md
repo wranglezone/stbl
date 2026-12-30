@@ -41,7 +41,11 @@
   [\#451](https://github.com/wranglezone/stbl/issues/451)).
 - `stbl_to()` (C API) gains an `args` argument for extra arguments such
   as `coerce_function`. Update existing C callers to pass `R_NilValue`
-  for none ([\#447](https://github.com/wranglezone/stbl/issues/447)).
+  for none. A bare function with `coerce_function = TRUE` can’t be
+  converted to its name from C and raises a
+  `<stbl-error-coerce-character>` error; pass a quosure wrapping the
+  function instead
+  ([\#447](https://github.com/wranglezone/stbl/issues/447)).
 - [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) with a data
   frame target now names the column after the variable (rather than
   `x`). [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
@@ -65,6 +69,12 @@
 - New `stbl_stabilize()` C callable is the C API equivalent of
   [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
   ([\#458](https://github.com/wranglezone/stbl/issues/458)).
+- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
+  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
+  and
+  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
+  now document that they evaluate `object` twice
+  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
 - New
   [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
   returns the narrowest common representation of equivalent values, or
@@ -96,40 +106,34 @@
   element ([\#284](https://github.com/wranglezone/stbl/issues/284)).
 - [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions gain `.patterns` to apply specs to
-  every element or column whose name matches a regular expression
-  ([\#292](https://github.com/wranglezone/stbl/issues/292)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions gain `.allow_na` to reject `NA`
-  elements or values. `bad_na` errors for data frames report the column
-  and row of each `NA`
-  ([\#460](https://github.com/wranglezone/stbl/issues/460)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  and their `specify_*()` versions (and synonyms) gain new arguments:
+  `.patterns` applies specs to every element or column whose name
+  matches a regular expression
+  ([\#292](https://github.com/wranglezone/stbl/issues/292)); `.allow_na`
+  rejects `NA` elements or values, and `bad_na` errors for data frames
+  report the column and row of each `NA`
+  ([\#460](https://github.com/wranglezone/stbl/issues/460)); `.to_arg`
+  names the conversion target in error messages
+  ([\#459](https://github.com/wranglezone/stbl/issues/459)); and
+  `.required` accepts a list to express conditional requirements
+  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
   and
   [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
-  (and their synonyms) gain a `.simplify` argument to combine a list of
-  scalars with a common type into an atomic vector
-  ([\#407](https://github.com/wranglezone/stbl/issues/407)).
-- [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md),
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions accept a list for `required` /
-  `.required` to express conditional requirements
-  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
-- [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  also gain `.simplify` to combine a list of scalars with a common type
+  into an atomic vector
+  ([\#407](https://github.com/wranglezone/stbl/issues/407)),
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   and
   [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
-  (and their synonyms) gain `.named` to check column names and `.unique`
-  to require distinct rows
-  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
-  and
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
-  (and their synonyms) gain a `.to_arg` argument to name the conversion
-  target in error messages
-  ([\#459](https://github.com/wranglezone/stbl/issues/459)).
+  gain `.named` to check column names and `.unique` to require distinct
+  rows ([\#448](https://github.com/wranglezone/stbl/issues/448)), and
+  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
+  gains `.allow_na`
+  ([\#460](https://github.com/wranglezone/stbl/issues/460)).
+  [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md)
+  also accepts a list for `required`
+  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
 - [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
   [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
   [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
