@@ -11,13 +11,11 @@
 
 ## New features
 
-* New `stabilize()` function (and its synonym `stabilise()`) converts `x` to the type of its `.to` argument and checks the result with the matching `stabilize_*()` function (#448, #461).
-* New `stbl_stabilize()` C callable is the C API equivalent of `stabilize()` (#458).
-* `expect_pkg_error_snapshot()`, `expect_pkg_message_snapshot()`, and `expect_pkg_warning_snapshot()` now document that they evaluate `object` twice (#468).
-* New `reconcile()` returns the narrowest common representation of equivalent values, or errors if they are not equivalent. `stabilize_all_of()` now accepts specs whose results are equivalent but differ in type (such as integer and double), and returns the same result regardless of spec order. Comparisons are done in C, which makes them much faster for large inputs (#408, #414).
-* New `stabilize_names()` (and its synonym `stabilise_names()`) and `specify_names()` validate and optionally convert only the names of an object (#26).
+* New `stabilize()` function (and its synonym `stabilise()`) converts `x` to the type of its `.to` argument and checks the result with the matching `stabilize_*()` function. The new `stbl_stabilize()` C callable is the C API equivalent (#448, #458, #461).
+* New `reconcile()` returns the narrowest common representation of equivalent values, or errors if they are not equivalent. `stabilize_all_of()` now accepts specs whose results are equivalent but differ in type (such as integer and double), and returns the same result regardless of spec order. Comparisons are done in C, which makes them much faster for large inputs. `stbl_reconcile()` is also available in the C API (#408, #414).
+* New `stabilize_names()` (and its synonym `stabilise_names()`) and `specify_names()` validate and optionally convert only the names of an object. `required` accepts a list to express conditional requirements, like `.required` in `stabilize_lst()` (#26, #291).
 * New `stabilize_lst_positional()` (with synonyms including `stabilize_tuple()`) and `specify_lst_positional()` (with synonyms including `specify_tuple()`) validate a list positionally, applying a different spec to each element (#284).
-* `stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions (and synonyms) gain new arguments: `.patterns` applies specs to every element or column whose name matches a regular expression (#292); `.allow_na` rejects `NA` elements or values, and `bad_na` errors for data frames report the column and row of each `NA` (#460); `.to_arg` names the conversion target in error messages (#459); and `.required` accepts a list to express conditional requirements (#291). `stabilize_lst()` and `specify_lst()` also gain `.simplify` to combine a list of scalars with a common type into an atomic vector (#407), `stabilize_df()` and `specify_df()` gain `.named` to check column names and `.unique` to require distinct rows (#448), and `stabilize_lst_positional()` gains `.allow_na` (#460). `stabilize_names()` also accepts a list for `required` (#291).
+* `stabilize_lst()`, `stabilize_df()`, and their `specify_*()` versions (and synonyms) gain new arguments: `.patterns` applies specs to every element or column whose name matches a regular expression (#292); `.allow_na` (also in `stabilize_lst_positional()`) rejects `NA` elements or values, and `bad_na` errors for data frames report the column and row of each `NA` (#460); `.to_arg` names the conversion target in error messages (#459); and `.required` accepts a list to express conditional requirements (#291). `stabilize_lst()` and `specify_lst()` also gain `.simplify` to combine a list of scalars with a common type into an atomic vector (#407), and `stabilize_df()` and `specify_df()` gain `.named` to check column names and `.unique` to require distinct rows (#448).
 * `stabilize_chr()`, `stabilize_date()`, `stabilize_dbl()`, `stabilize_dttm()`, `stabilize_dur()`, `stabilize_fct()`, `stabilize_int()`, `stabilize_lgl()`, and `stabilize_time()` (and their scalar variants and synonyms) gain a `to_arg` argument to name the conversion target in error messages (#448).
 * `stabilize_arg()` with `unique = TRUE` now compares the rows of a data frame. It now throws classed stbl errors when `x` can't be checked for `NA` values, size, or uniqueness, and no longer warns when checking a function for `NA` values. Conversion errors from `to()` and the `to_*()` functions now include the underlying error as their parent (#448).
 * `to()` gains an explicit `allow_null` argument. `to_each()` gains `to_arg` and `x_class` arguments, and `to_one_of()` and `to_any_of()` gain a `to_arg` argument. `to_lst()` and the `to_df()` and `to_fn()` methods now accept `x_class` like the other `to_*()` functions (#419).
@@ -27,7 +25,7 @@
 * `to_lgl()` and `are_lgl_ish()` (and their synonyms and related functions) now accept complex values with a zero imaginary part (#450).
 * The C API gains conversion and `*_are_*ish()` routines to fill gaps for complex, double, integer, logical, factor, and list inputs. `stbl_to()` now builds factor levels and handles classed input (such as `Date`) the same way as `to()` (#450, #452).
 * New `compile_pkg_error_classes()` builds an error class chain for a package. Use it for the new `new_error_class` argument of `replace_stbl_error()` to create errors that are compatible with `expect_pkg_error_classes()`. `replace_stbl_error()` keeps the original `{stbl}` classes on the new error, and `expect_pkg_error_classes()` ignores `{stbl}` classes when testing errors from other packages. The `subclass` argument of `ignore_stbl_error()` and `replace_stbl_error()` is soft-deprecated in favor of `stbl_error_subclass`, and `additional_class` in `replace_stbl_error()` in favor of `new_error_class` (#430).
-* New `use_stbl_c()` sets up your package to use the stbl C API. Its documentation also describes every routine of the C API (#457).
+* New `use_stbl_c()` sets up your package to use the stbl C API (#457).
 
 ## Bug fixes
 
@@ -37,6 +35,12 @@
 * `to_dttm()` now errors for wall-clock times that fall in a daylight-saving gap when parsed with `accepted_datetime_formats`, instead of silently returning midnight. A literal `.` in `accepted_datetime_formats` is now matched exactly, and a nonexistent local time no longer falls through to a later format (#439, #440).
 * `to_dttm_scalar()`, `stabilize_dttm_scalar()`, and their synonyms and `specify_*()` versions now apply and validate `tz` for length-1 date-times, consistent with `to_dttm()` (#423).
 * All functions that accept `...` now give informative errors when unused arguments are supplied, instead of silently discarding them (#444).
+
+## Documentation
+
+* Error documentation across the package now covers every error class a function can throw, in a standardized format (#420, #422, #426).
+* The documentation of `use_stbl_c()` now describes every routine of the stbl C API (#457).
+* `expect_pkg_error_snapshot()`, `expect_pkg_message_snapshot()`, and `expect_pkg_warning_snapshot()` now document that they evaluate `object` twice. If you use these expectations, avoid side effects in `object` or make such side effects the same whether `object` runs once or twice (#468).
 
 ## Deprecations
 

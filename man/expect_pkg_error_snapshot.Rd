@@ -44,6 +44,6 @@ the user-facing message in a single snapshot.
 }
 \details{
 \code{object} is evaluated twice: once to check the classes and once by
-\code{\link[testthat:expect_snapshot]{testthat::expect_snapshot()}}. Avoid side effects in \code{object}, or make them
-idempotent.
+\code{\link[testthat:expect_snapshot]{testthat::expect_snapshot()}}. Avoid side effects in \code{object}, or make such
+side effects the same whether \code{object} runs once or twice.
 }
