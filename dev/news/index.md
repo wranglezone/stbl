@@ -4,15 +4,14 @@
 
 ### Breaking changes
 
-- Names on an atomic `.required`
-  ([`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
+- Names on an atomic `.required` in
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions) are now significant: a named element
-  is a conditional requirement (see “New features” below). If you
-  generate `.required` programmatically in a way that produces names
-  (e.g., with [`sapply()`](https://rdrr.io/r/base/lapply.html) over a
-  character vector), wrap it in
-  [`unname()`](https://rdrr.io/r/base/unname.html)
+  and their `specify_*()` versions are now significant: a named element
+  is a conditional requirement. If you generate `.required`
+  programmatically in a way that produces names (e.g., with
+  [`sapply()`](https://rdrr.io/r/base/lapply.html) over a character
+  vector), wrap it in [`unname()`](https://rdrr.io/r/base/unname.html)
   ([\#291](https://github.com/wranglezone/stbl/issues/291)).
 - `specify_<vector>()` (and their scalar variants and synonyms),
   [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md),
@@ -24,73 +23,106 @@
   and
   [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
   (and their synonyms) rename `.named` to `.extra_named` and `.unnamed`
-  to `.extra_unnamed`, to avoid overlap with the `named` argument of
-  other functions. The error classes for extra elements are now
+  to `.extra_unnamed`. The error classes for extra elements are now
   `<stbl-error-bad_extra_named>` and `<stbl-error-bad_extra_unnamed>`
   ([\#461](https://github.com/wranglezone/stbl/issues/461)).
 - [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md),
-  [`to_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/to_chr_scalar.md),
   [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
-  [`stabilize_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr_scalar.md),
-  [`specify_chr()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md),
-  and
-  [`specify_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md)
-  (and their synonyms, and so
+  [`specify_chr()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md)
+  (and their scalar variants, synonyms, and so
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) with a
   character target) gain a `coerce_function` argument, defaulting to
   `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior
-  ([\#393](https://github.com/wranglezone/stbl/issues/393)).
+  of converting functions to their names. Function names can also be
+  returned for functions in lists
+  ([\#393](https://github.com/wranglezone/stbl/issues/393),
+  [\#394](https://github.com/wranglezone/stbl/issues/394),
+  [\#395](https://github.com/wranglezone/stbl/issues/395),
+  [\#451](https://github.com/wranglezone/stbl/issues/451)).
 - `stbl_to()` (C API) gains an `args` argument for extra arguments such
-  as `coerce_function` that are forwarded to
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md). Update
-  existing C callers to pass `R_NilValue` for none. A bare function with
-  `coerce_function = TRUE` can’t be converted to its name from C and
-  raises a `<stbl-error-coerce-character>` error; pass a quosure
-  wrapping the function instead
+  as `coerce_function`. Update existing C callers to pass `R_NilValue`
+  for none. A bare function with `coerce_function = TRUE` can’t be
+  converted to its name from C and raises a
+  `<stbl-error-coerce-character>` error; pass a quosure wrapping the
+  function instead
   ([\#447](https://github.com/wranglezone/stbl/issues/447)).
 - [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) with a data
   frame target now names the column after the variable (rather than
   `x`). [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
   and
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
-  follow the same rule: a vector is converted to a one-column data frame
-  named `x_arg` if that is a syntactic name, and is otherwise an error.
-  So
+  follow the same rule, so
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   now accepts a vector passed as a variable
   ([\#462](https://github.com/wranglezone/stbl/issues/462)).
 
 ### New features
 
-- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
-  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
-  and
-  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
-  now document that they evaluate `object` twice
-  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
-- [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
-  and
-  [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
-  (and their synonyms) gain `.named` to check column names and `.unique`
-  to require distinct rows
-  ([\#448](https://github.com/wranglezone/stbl/issues/448)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
-  and
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
-  (and their synonyms) gain a `.to_arg` argument, so
-  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
-  names both `x` and the target when list and data frame conversions
-  fail ([\#459](https://github.com/wranglezone/stbl/issues/459)).
 - New
   [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
   function (and its synonym
   [`stabilise()`](https://stbl.wrangle.zone/dev/reference/stabilize.md))
   converts `x` to the type of its `.to` argument and checks the result
-  with the matching `stabilize_*()` function, or with
-  [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
-  if there is none
+  with the matching `stabilize_*()` function. The new `stbl_stabilize()`
+  C callable is the C API equivalent
   ([\#448](https://github.com/wranglezone/stbl/issues/448),
+  [\#458](https://github.com/wranglezone/stbl/issues/458),
   [\#461](https://github.com/wranglezone/stbl/issues/461)).
+- New
+  [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
+  returns the narrowest common representation of equivalent values, or
+  errors if they are not equivalent.
+  [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md)
+  now accepts specs whose results are equivalent but differ in type
+  (such as integer and double), and returns the same result regardless
+  of spec order. Comparisons are done in C, which makes them much faster
+  for large inputs. `stbl_reconcile()` is also available in the C API
+  ([\#408](https://github.com/wranglezone/stbl/issues/408),
+  [\#414](https://github.com/wranglezone/stbl/issues/414)).
+- New
+  [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md)
+  (and its synonym
+  [`stabilise_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md))
+  and
+  [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md)
+  validate and optionally convert only the names of an object
+  ([\#26](https://github.com/wranglezone/stbl/issues/26),
+  [\#291](https://github.com/wranglezone/stbl/issues/291)).
+- New
+  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
+  (with synonyms including
+  [`stabilize_tuple()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
+  in addition to spelling variants) and
+  [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md)
+  (with equivalent synonyms) validate a list positionally, applying a
+  different spec to each element
+  ([\#284](https://github.com/wranglezone/stbl/issues/284)).
+- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
+  and their `specify_*()` versions (and synonyms) gain new arguments:
+  `.patterns` applies specs to every element or column whose name
+  matches a regular expression
+  ([\#292](https://github.com/wranglezone/stbl/issues/292)); `.allow_na`
+  (also in
+  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md))
+  rejects `NA` elements or values, and `bad_na` errors for data frames
+  report the column and row of each `NA`
+  ([\#460](https://github.com/wranglezone/stbl/issues/460)); `.to_arg`
+  names the conversion target in error messages
+  ([\#459](https://github.com/wranglezone/stbl/issues/459)); and
+  `.required` accepts a list to express conditional requirements
+  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  and
+  [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
+  also gain `.simplify` to combine a list of scalars with a common type
+  into an atomic vector
+  ([\#407](https://github.com/wranglezone/stbl/issues/407)), and
+  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
+  and
+  [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
+  gain `.named` to check column names and `.unique` to require distinct
+  rows ([\#448](https://github.com/wranglezone/stbl/issues/448)).
 - [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
   [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
   [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
@@ -102,42 +134,73 @@
   and
   [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md)
   (and their scalar variants and synonyms) gain a `to_arg` argument to
-  name the conversion target in error messages, as in the `to_*()`
-  functions ([\#448](https://github.com/wranglezone/stbl/issues/448)).
-- [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
-  with `unique = TRUE` now compares the rows of a data frame, instead of
-  giving wrong results
+  name the conversion target in error messages
   ([\#448](https://github.com/wranglezone/stbl/issues/448)).
 - [`stabilize_arg()`](https://stbl.wrangle.zone/dev/reference/stabilize_arg.md)
-  (and so
-  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md))
-  now throws classed stbl errors when `x` can’t be checked for `NA`
-  values, size, or uniqueness, and no longer warns when checking a
-  function for `NA` values. Conversion errors from
+  with `unique = TRUE` now compares the rows of a data frame. It now
+  throws classed stbl errors when `x` can’t be checked for `NA` values,
+  size, or uniqueness, and no longer warns when checking a function for
+  `NA` values. Conversion errors from
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) and the
-  `to_*()` functions now include the underlying error as their parent,
-  which can explain why the conversion failed
+  `to_*()` functions now include the underlying error as their parent
   ([\#448](https://github.com/wranglezone/stbl/issues/448)).
-- New `stbl_stabilize()` C callable is the C API equivalent of
-  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
-  ([\#458](https://github.com/wranglezone/stbl/issues/458)).
+- [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) gains an
+  explicit `allow_null` argument.
+  [`to_each()`](https://stbl.wrangle.zone/dev/reference/to_each.md)
+  gains `to_arg` and `x_class` arguments, and
+  [`to_one_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_one_of.md)
+  and
+  [`to_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md)
+  gain a `to_arg` argument.
+  [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
+  the [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md) and
+  [`to_fn()`](https://stbl.wrangle.zone/dev/reference/to_fn.md) methods
+  now accept `x_class` like the other `to_*()` functions
+  ([\#419](https://github.com/wranglezone/stbl/issues/419)).
 - New
   [`are_date_ish()`](https://stbl.wrangle.zone/dev/reference/are_date_ish.md),
-  [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)
-  (and its synonym
-  [`are_datetime_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md)),
+  [`are_dttm_ish()`](https://stbl.wrangle.zone/dev/reference/are_dttm_ish.md),
   [`are_time_ish()`](https://stbl.wrangle.zone/dev/reference/are_time_ish.md),
   and
   [`are_dur_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)
-  (and its synonym
-  [`are_duration_ish()`](https://stbl.wrangle.zone/dev/reference/are_dur_ish.md)),
-  and the corresponding `is_*_ish()` functions, check whether each
-  element of an object can be converted to a date, date-time,
-  time-of-day, or duration
-  ([\#439](https://github.com/wranglezone/stbl/issues/439)). The C API
-  gains `stbl_chr_are_dateish()`, `stbl_chr_are_dttmish()`,
-  `stbl_chr_are_timeish()`, and `stbl_chr_are_durish()` for checking
-  character vectors in C.
+  (with synonyms) and the corresponding `is_*_ish()` functions check
+  whether elements can be converted to a date, date-time, time-of-day,
+  or duration. The C API gains matching `stbl_chr_are_*ish()` routines
+  ([\#439](https://github.com/wranglezone/stbl/issues/439)).
+- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md), and
+  their scalar variants gain an `accepted_datetime_formats` argument to
+  parse character input with custom
+  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style formats
+  ([\#437](https://github.com/wranglezone/stbl/issues/437),
+  [\#439](https://github.com/wranglezone/stbl/issues/439)).
+- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
+  [`to_time()`](https://stbl.wrangle.zone/dev/reference/to_time.md), and
+  [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md) parse
+  character input in C, making them much faster on large vectors.
+  [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
+  [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
+  and
+  [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md)
+  also check ranges in C, and an `NA` bound is now ignored instead of
+  failing with an obscure error. The C API gains `stbl_chr_to_date()`,
+  `stbl_chr_to_dttm()`, `stbl_chr_to_time()`, `stbl_chr_to_dur()`, and
+  `stbl_check_range_dbl()`
+  ([\#440](https://github.com/wranglezone/stbl/issues/440),
+  [\#441](https://github.com/wranglezone/stbl/issues/441)).
+- [`to_lgl()`](https://stbl.wrangle.zone/dev/reference/to_lgl.md) and
+  [`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md)
+  (and their synonyms and related functions) now accept complex values
+  with a zero imaginary part
+  ([\#450](https://github.com/wranglezone/stbl/issues/450)).
+- The C API gains conversion and `*_are_*ish()` routines to fill gaps
+  for complex, double, integer, logical, factor, and list inputs.
+  `stbl_to()` now builds factor levels and handles classed input (such
+  as `Date`) the same way as
+  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md)
+  ([\#450](https://github.com/wranglezone/stbl/issues/450),
+  [\#452](https://github.com/wranglezone/stbl/issues/452)).
 - New
   [`compile_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/compile_pkg_error_classes.md)
   builds an error class chain for a package. Use it for the new
@@ -147,151 +210,14 @@
   [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md).
   [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
   keeps the original [stbl](https://stbl.wrangle.zone/) classes on the
-  new error (so calls can be chained), and
+  new error, and
   [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md)
   ignores [stbl](https://stbl.wrangle.zone/) classes when testing errors
-  from other packages. The `subclass` argument of
-  [`ignore_stbl_error()`](https://stbl.wrangle.zone/dev/reference/ignore_stbl_error.md)
-  and
-  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
-  is soft-deprecated in favor of `stbl_error_subclass`, and
-  `additional_class` in
-  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
-  in favor of `new_error_class`
+  from other packages
   ([\#430](https://github.com/wranglezone/stbl/issues/430)).
 - New
-  [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
-  returns the narrowest common representation of equivalent values, or
-  errors if they are not equivalent
-  ([\#408](https://github.com/wranglezone/stbl/issues/408)).
-- [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
-  and
-  [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md)
-  now do their comparisons in C, which is faster for large inputs: in
-  benchmarks on 1e6-element vectors, comparing integer and double
-  vectors was about 9x faster, and comparing nested lists of 1e4
-  elements was about 150x faster. `stbl_reconcile()` is also registered
-  as a C callable in the public C API
-  ([\#414](https://github.com/wranglezone/stbl/issues/414)).
-- [`stabilize_all_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_all_of.md)
-  now accepts specs whose results are equivalent but differ in type
-  (such as integer and double), and returns the same result regardless
-  of spec order
-  ([\#408](https://github.com/wranglezone/stbl/issues/408)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions gain `.allow_na` to reject `NA`
-  elements (lists) or values (data frames). `bad_na` errors for data
-  frames now report the column and row of each `NA` instead of matrix
-  indices, including from
-  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
-  ([\#460](https://github.com/wranglezone/stbl/issues/460)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md),
-  and
-  [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
-  gain `.patterns` to apply specs to every element or column whose name
-  matches a regular expression
-  ([\#292](https://github.com/wranglezone/stbl/issues/292)).
-- [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
-  and
-  [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
-  (and their synonyms) gain a `.simplify` argument (default `FALSE`) to
-  combine a list of scalars with a common type into an atomic vector
-  ([\#407](https://github.com/wranglezone/stbl/issues/407)).
-- New
-  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
-  (and its synonyms
-  [`stabilise_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  [`stabilize_list_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  [`stabilise_list_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  [`stabilize_tuple()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md),
-  and
-  [`stabilise_tuple()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md))
-  and
-  [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md)
-  (with synonyms
-  [`specify_list_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md)
-  and
-  [`specify_tuple()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md))
-  validate a list positionally, applying a different spec to each
-  element, like JSON Schema tuple arrays
-  ([\#284](https://github.com/wranglezone/stbl/issues/284)).
-- [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md),
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
-  and their `specify_*()` versions accept a list for `required` /
-  `.required` to express conditional requirements, similar to JSON
-  Schema `dependentRequired`
-  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
-- New
-  [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md)
-  (and its synonym
-  [`stabilise_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md))
-  and
-  [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md)
-  validate and optionally convert only the names of an object, leaving
-  its class and values alone
-  ([\#26](https://github.com/wranglezone/stbl/issues/26)).
-- The C API fills the gaps in its conversion routines. It gains
-  `stbl_cpx_to_chr()`, `stbl_cpx_to_fct()`, `stbl_cpx_to_lgl()`,
-  `stbl_dbl_to_fct()`, `stbl_fct_to_fct()`, `stbl_int_to_lgl()`, and
-  `stbl_lgl_to_fct()`, the matching `stbl_*_are_*ish()` routines,
-  `stbl_int_are_fctish()`, `stbl_lst_are_chrish()`,
-  `stbl_lst_are_dblish()`, `stbl_lst_are_fctish()`,
-  `stbl_lst_are_intish()`, and `stbl_lst_are_lglish()`
-  ([\#450](https://github.com/wranglezone/stbl/issues/450)).
-- The C API gains `stbl_chr_to_date()`, `stbl_chr_to_dttm()`,
-  `stbl_chr_to_time()`, and `stbl_chr_to_dur()` for parsing character
-  vectors in C, and `stbl_check_range_dbl()` for checking whether a
-  number falls within a range. All are declared in `stbl.h`
-  ([\#440](https://github.com/wranglezone/stbl/issues/440),
-  [\#441](https://github.com/wranglezone/stbl/issues/441)).
-- [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) gains an
-  explicit `allow_null` argument.
-  [`to_each()`](https://stbl.wrangle.zone/dev/reference/to_each.md)
-  gains `to_arg` and `x_class` arguments (forwarded to `spec` when
-  supplied), and
-  [`to_one_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_one_of.md)
-  and
-  [`to_any_of()`](https://stbl.wrangle.zone/dev/reference/stabilize_any_of.md)
-  gain a `to_arg` argument
-  ([\#419](https://github.com/wranglezone/stbl/issues/419)).
-- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
-  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
-  [`to_date_scalar()`](https://stbl.wrangle.zone/dev/reference/to_date_scalar.md),
-  and
-  [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md)
-  (and their synonyms and methods) gain an `accepted_datetime_formats`
-  argument to parse character input with custom
-  [`strptime()`](https://rdrr.io/r/base/strptime.html)-style formats.
-  Defaults preserve the previous behavior
-  ([\#437](https://github.com/wranglezone/stbl/issues/437),
-  [\#439](https://github.com/wranglezone/stbl/issues/439)).
-- [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
-  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
-  [`to_time()`](https://stbl.wrangle.zone/dev/reference/to_time.md), and
-  [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md) parse
-  character input in C, making them up to about 100 times faster on
-  large vectors.
-  [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
-  [`stabilize_dttm()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm.md),
-  and
-  [`stabilize_time()`](https://stbl.wrangle.zone/dev/reference/stabilize_time.md)
-  use C for range checks, and an `NA` bound is now ignored instead of
-  failing with an obscure error
-  ([\#440](https://github.com/wranglezone/stbl/issues/440)).
-- [`to_lgl()`](https://stbl.wrangle.zone/dev/reference/to_lgl.md) and
-  [`are_lgl_ish()`](https://stbl.wrangle.zone/dev/reference/are_lgl_ish.md)
-  (and their synonyms and related functions) now accept complex values
-  with a zero imaginary part
-  ([\#450](https://github.com/wranglezone/stbl/issues/450)).
-- New
   [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
-  sets up your package to use the stbl C API. Its documentation also
-  describes every routine of the stbl C API
+  sets up your package to use the stbl C API
   ([\#457](https://github.com/wranglezone/stbl/issues/457)).
 
 ### Bug fixes
@@ -300,42 +226,15 @@
   and
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   (and their `specify_*()` versions) now require every name in
-  `.required`, not just names that have a spec in `...`. A call with
-  `.extra_named = FALSE` (or `.extra_cols = FALSE`) and a required name
-  that has no spec now errors early with class
-  `<stbl-error-bad_required>`
+  `.required`, not just names that have a spec in `...`. A required name
+  with no spec and `.extra_named = FALSE` (or `.extra_cols = FALSE`) now
+  errors early with class `<stbl-error-bad_required>`
   ([\#291](https://github.com/wranglezone/stbl/issues/291),
   [\#461](https://github.com/wranglezone/stbl/issues/461)).
 - [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
   gains the `.allow_duplicate_names` argument of
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
-  so a specified list stabilizer can allow duplicate names
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
   ([\#400](https://github.com/wranglezone/stbl/issues/400)).
-- `stbl_to()` (C API) now builds factor levels the same way as
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md): levels
-  inferred from doubles are in numeric order, and a factor input keeps
-  its levels ([\#450](https://github.com/wranglezone/stbl/issues/450)).
-- `stbl_to()` (C API) now sends classed input other than factors, such
-  as a `Date`, to
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md), so it gives
-  the same result or error as
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) instead of
-  converting by base type
-  ([\#452](https://github.com/wranglezone/stbl/issues/452)).
-- [`to_chr()`](https://stbl.wrangle.zone/dev/reference/to_chr.md) now
-  honors `coerce_function = TRUE` for function and quosure elements in
-  lists, so `to_chr(list(cli::cli_abort), coerce_function = TRUE)`
-  returns `"cli::cli_abort"`
-  ([\#451](https://github.com/wranglezone/stbl/issues/451)).
-- [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
-  the [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md) and
-  [`to_fn()`](https://stbl.wrangle.zone/dev/reference/to_fn.md) methods
-  now accept an `x_class` argument, like the other `to_*()` functions,
-  and [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) now passes
-  `x_class` along to
-  [`to_lst()`](https://stbl.wrangle.zone/dev/reference/to_lst.md) and
-  [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)
-  ([\#419](https://github.com/wranglezone/stbl/issues/419)).
 - [`to_date()`](https://stbl.wrangle.zone/dev/reference/to_date.md),
   [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md),
   [`to_dur()`](https://stbl.wrangle.zone/dev/reference/to_dur.md),
@@ -343,46 +242,59 @@
   [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md), and
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) for those
   classes now convert an empty list to an empty vector of the target
-  type (or a zero-row, zero-column data frame for
-  [`to_df()`](https://stbl.wrangle.zone/dev/reference/to_df.md)),
-  consistent with the other `to_*()` functions
-  ([\#392](https://github.com/wranglezone/stbl/issues/392)).
+  type (or a zero-row data frame), consistent with the other `to_*()`
+  functions ([\#392](https://github.com/wranglezone/stbl/issues/392)).
 - [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md) now
-  errors for wall-clock times that fall in a daylight-saving gap (such
-  as `"2024-03-10 02:30:00"` in `America/New_York`) when parsed with
-  `accepted_datetime_formats`, instead of silently returning midnight of
-  that day. A literal `.` (or other regex metacharacter) in
-  `accepted_datetime_formats` is now matched exactly, and (with multiple
-  formats) a nonexistent local time no longer falls through to a later
-  format ([\#440](https://github.com/wranglezone/stbl/issues/440),
-  [\#439](https://github.com/wranglezone/stbl/issues/439)).
+  errors for wall-clock times that fall in a daylight-saving gap when
+  parsed with `accepted_datetime_formats`, instead of silently returning
+  midnight. A literal `.` in `accepted_datetime_formats` is now matched
+  exactly, and a nonexistent local time no longer falls through to a
+  later format ([\#439](https://github.com/wranglezone/stbl/issues/439),
+  [\#440](https://github.com/wranglezone/stbl/issues/440)).
 - [`to_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/to_dttm_scalar.md),
   [`stabilize_dttm_scalar()`](https://stbl.wrangle.zone/dev/reference/stabilize_dttm_scalar.md),
   and their synonyms and `specify_*()` versions now apply and validate
   `tz` for length-1 date-times, consistent with
-  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md).
-  Previously a length-1 date-time was returned unchanged, so `tz` was
-  ignored and an invalid `tz` did not error
+  [`to_dttm()`](https://stbl.wrangle.zone/dev/reference/to_dttm.md)
   ([\#423](https://github.com/wranglezone/stbl/issues/423)).
-- [`specify_chr()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md)
-  and
-  [`specify_chr_scalar()`](https://stbl.wrangle.zone/dev/reference/specify_chr.md)
-  (and their synonyms) and
-  [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) now return the
-  function’s name instead of `"x"` when `coerce_function = TRUE`, e.g.,
-  `specify_chr(coerce_function = TRUE)(mean)` returns `"base::mean"`, as
-  does `to(mean, "a", coerce_function = TRUE)`
-  ([\#394](https://github.com/wranglezone/stbl/issues/394),
-  [\#395](https://github.com/wranglezone/stbl/issues/395)).
 - All functions that accept `...` now give informative errors when
   unused arguments are supplied, instead of silently discarding them
   ([\#444](https://github.com/wranglezone/stbl/issues/444)).
+
+### Documentation
+
+- Error documentation across the package now covers every error class a
+  function can throw, in a standardized format
+  ([\#420](https://github.com/wranglezone/stbl/issues/420),
+  [\#422](https://github.com/wranglezone/stbl/issues/422),
+  [\#426](https://github.com/wranglezone/stbl/issues/426)).
+- The documentation of
+  [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
+  now describes every routine of the stbl C API
+  ([\#457](https://github.com/wranglezone/stbl/issues/457)).
+- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
+  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
+  and
+  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
+  now document that they evaluate `object` twice. If you use these
+  expectations, avoid side effects in `object` or make such side effects
+  the same whether `object` runs once or twice
+  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
 
 ### Deprecations
 
 - `stabilize_df(.col_names)` and `specify_df(.col_names)` are deprecated
   in favor of `.required`
   ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+- The `subclass` argument of
+  [`ignore_stbl_error()`](https://stbl.wrangle.zone/dev/reference/ignore_stbl_error.md)
+  and
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  is soft-deprecated in favor of `stbl_error_subclass`, and
+  `additional_class` in
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  in favor of `new_error_class`
+  ([\#430](https://github.com/wranglezone/stbl/issues/430)).
 
 ## stbl 0.6.0
 
