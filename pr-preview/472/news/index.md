@@ -33,8 +33,8 @@
   [`to()`](https://stbl.wrangle.zone/dev/reference/to.md) with a
   character target) gain a `coerce_function` argument, defaulting to
   `FALSE`. Use `coerce_function = TRUE` to restore the previous behavior
-  of converting functions to their names. It returns the function’s name
-  (e.g., `"base::mean"`), including for functions in lists
+  of converting functions to their names. Function names can also be
+  returned for functions in lists
   ([\#393](https://github.com/wranglezone/stbl/issues/393),
   [\#394](https://github.com/wranglezone/stbl/issues/394),
   [\#395](https://github.com/wranglezone/stbl/issues/395),
@@ -85,22 +85,18 @@
   [`stabilise_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md))
   and
   [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md)
-  validate and optionally convert only the names of an object.
-  `required` accepts a list to express conditional requirements, like
-  `.required` in
-  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  validate and optionally convert only the names of an object
   ([\#26](https://github.com/wranglezone/stbl/issues/26),
   [\#291](https://github.com/wranglezone/stbl/issues/291)).
 - New
   [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
   (with synonyms including
-  [`stabilize_tuple()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md))
-  and
+  [`stabilize_tuple()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
+  in addition to spelling variants) and
   [`specify_lst_positional()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md)
-  (with synonyms including
-  [`specify_tuple()`](https://stbl.wrangle.zone/dev/reference/specify_lst_positional.md))
-  validate a list positionally, applying a different spec to each
-  element ([\#284](https://github.com/wranglezone/stbl/issues/284)).
+  (with equivalent synonyms) validate a list positionally, applying a
+  different spec to each element
+  ([\#284](https://github.com/wranglezone/stbl/issues/284)).
 - [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md),
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md),
   and their `specify_*()` versions (and synonyms) gain new arguments:
@@ -217,14 +213,7 @@
   new error, and
   [`expect_pkg_error_classes()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_classes.md)
   ignores [stbl](https://stbl.wrangle.zone/) classes when testing errors
-  from other packages. The `subclass` argument of
-  [`ignore_stbl_error()`](https://stbl.wrangle.zone/dev/reference/ignore_stbl_error.md)
-  and
-  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
-  is soft-deprecated in favor of `stbl_error_subclass`, and
-  `additional_class` in
-  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
-  in favor of `new_error_class`
+  from other packages
   ([\#430](https://github.com/wranglezone/stbl/issues/430)).
 - New
   [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
@@ -297,6 +286,15 @@
 - `stabilize_df(.col_names)` and `specify_df(.col_names)` are deprecated
   in favor of `.required`
   ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+- The `subclass` argument of
+  [`ignore_stbl_error()`](https://stbl.wrangle.zone/dev/reference/ignore_stbl_error.md)
+  and
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  is soft-deprecated in favor of `stbl_error_subclass`, and
+  `additional_class` in
+  [`replace_stbl_error()`](https://stbl.wrangle.zone/dev/reference/replace_stbl_error.md)
+  in favor of `new_error_class`
+  ([\#430](https://github.com/wranglezone/stbl/issues/430)).
 
 ## stbl 0.6.0
 

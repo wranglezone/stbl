@@ -1350,8 +1350,8 @@ dir.create(pkg)
 writeLines(c("Package: mypkg", "Version: 0.0.1"), file.path(pkg, "DESCRIPTION"))
 
 use_stbl_c(pkg, ask = FALSE)
-#> ✔ Wrote /tmp/Rtmp4BYEzn/mypkg/src/stbl.c, /tmp/Rtmp4BYEzn/mypkg/src/stbl.h, and
-#>   /tmp/Rtmp4BYEzn/mypkg/DESCRIPTION.
+#> ✔ Wrote /tmp/RtmpWX92Fa/mypkg/src/stbl.c, /tmp/RtmpWX92Fa/mypkg/src/stbl.h, and
+#>   /tmp/RtmpWX92Fa/mypkg/DESCRIPTION.
 #> ℹ Call `stbl_init_api()` from `R_init_<pkg>()`, and make sure stbl is loaded
 #>   with your package. See `?stbl::use_stbl_c`.
 list.files(file.path(pkg, "src"))
