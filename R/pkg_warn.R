@@ -143,8 +143,8 @@ expect_pkg_warning_classes <- function(
 #' @inheritParams expect_pkg_warning_classes
 #'
 #' @details `object` is evaluated twice: once to check the classes and once by
-#'   [testthat::expect_snapshot()]. Avoid side effects in `object`, or make them
-#'   idempotent.
+#'   [testthat::expect_snapshot()]. Avoid side effects in `object`, or make such
+#'   side effects the same whether `object` runs once or twice.
 #'
 #' @returns The result of [testthat::expect_snapshot()], invisibly.
 #' @export
