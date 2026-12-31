@@ -66,7 +66,8 @@ invisibly.
 
 `object` is evaluated twice: once to check the classes and once by
 [`testthat::expect_snapshot()`](https://testthat.r-lib.org/reference/expect_snapshot.html).
-Avoid side effects in `object`, or make them idempotent.
+Avoid side effects in `object`, or make such side effects the same
+whether `object` runs once or twice.
 
 ## Examples
 

@@ -63,18 +63,11 @@
   function (and its synonym
   [`stabilise()`](https://stbl.wrangle.zone/dev/reference/stabilize.md))
   converts `x` to the type of its `.to` argument and checks the result
-  with the matching `stabilize_*()` function
+  with the matching `stabilize_*()` function. The new `stbl_stabilize()`
+  C callable is the C API equivalent
   ([\#448](https://github.com/wranglezone/stbl/issues/448),
+  [\#458](https://github.com/wranglezone/stbl/issues/458),
   [\#461](https://github.com/wranglezone/stbl/issues/461)).
-- New `stbl_stabilize()` C callable is the C API equivalent of
-  [`stabilize()`](https://stbl.wrangle.zone/dev/reference/stabilize.md)
-  ([\#458](https://github.com/wranglezone/stbl/issues/458)).
-- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
-  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
-  and
-  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
-  now document that they evaluate `object` twice
-  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
 - New
   [`reconcile()`](https://stbl.wrangle.zone/dev/reference/reconcile.md)
   returns the narrowest common representation of equivalent values, or
@@ -83,7 +76,7 @@
   now accepts specs whose results are equivalent but differ in type
   (such as integer and double), and returns the same result regardless
   of spec order. Comparisons are done in C, which makes them much faster
-  for large inputs
+  for large inputs. `stbl_reconcile()` is also available in the C API
   ([\#408](https://github.com/wranglezone/stbl/issues/408),
   [\#414](https://github.com/wranglezone/stbl/issues/414)).
 - New
@@ -92,8 +85,12 @@
   [`stabilise_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md))
   and
   [`specify_names()`](https://stbl.wrangle.zone/dev/reference/specify_names.md)
-  validate and optionally convert only the names of an object
-  ([\#26](https://github.com/wranglezone/stbl/issues/26)).
+  validate and optionally convert only the names of an object.
+  `required` accepts a list to express conditional requirements, like
+  `.required` in
+  [`stabilize_lst()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst.md)
+  ([\#26](https://github.com/wranglezone/stbl/issues/26),
+  [\#291](https://github.com/wranglezone/stbl/issues/291)).
 - New
   [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
   (with synonyms including
@@ -110,6 +107,8 @@
   `.patterns` applies specs to every element or column whose name
   matches a regular expression
   ([\#292](https://github.com/wranglezone/stbl/issues/292)); `.allow_na`
+  (also in
+  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md))
   rejects `NA` elements or values, and `bad_na` errors for data frames
   report the column and row of each `NA`
   ([\#460](https://github.com/wranglezone/stbl/issues/460)); `.to_arg`
@@ -122,18 +121,12 @@
   [`specify_lst()`](https://stbl.wrangle.zone/dev/reference/specify_lst.md)
   also gain `.simplify` to combine a list of scalars with a common type
   into an atomic vector
-  ([\#407](https://github.com/wranglezone/stbl/issues/407)),
+  ([\#407](https://github.com/wranglezone/stbl/issues/407)), and
   [`stabilize_df()`](https://stbl.wrangle.zone/dev/reference/stabilize_df.md)
   and
   [`specify_df()`](https://stbl.wrangle.zone/dev/reference/specify_df.md)
   gain `.named` to check column names and `.unique` to require distinct
-  rows ([\#448](https://github.com/wranglezone/stbl/issues/448)), and
-  [`stabilize_lst_positional()`](https://stbl.wrangle.zone/dev/reference/stabilize_lst_positional.md)
-  gains `.allow_na`
-  ([\#460](https://github.com/wranglezone/stbl/issues/460)).
-  [`stabilize_names()`](https://stbl.wrangle.zone/dev/reference/stabilize_names.md)
-  also accepts a list for `required`
-  ([\#291](https://github.com/wranglezone/stbl/issues/291)).
+  rows ([\#448](https://github.com/wranglezone/stbl/issues/448)).
 - [`stabilize_chr()`](https://stbl.wrangle.zone/dev/reference/stabilize_chr.md),
   [`stabilize_date()`](https://stbl.wrangle.zone/dev/reference/stabilize_date.md),
   [`stabilize_dbl()`](https://stbl.wrangle.zone/dev/reference/stabilize_dbl.md),
@@ -235,8 +228,7 @@
   ([\#430](https://github.com/wranglezone/stbl/issues/430)).
 - New
   [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
-  sets up your package to use the stbl C API. Its documentation also
-  describes every routine of the C API
+  sets up your package to use the stbl C API
   ([\#457](https://github.com/wranglezone/stbl/issues/457)).
 
 ### Bug fixes
@@ -279,6 +271,26 @@
 - All functions that accept `...` now give informative errors when
   unused arguments are supplied, instead of silently discarding them
   ([\#444](https://github.com/wranglezone/stbl/issues/444)).
+
+### Documentation
+
+- Error documentation across the package now covers every error class a
+  function can throw, in a standardized format
+  ([\#420](https://github.com/wranglezone/stbl/issues/420),
+  [\#422](https://github.com/wranglezone/stbl/issues/422),
+  [\#426](https://github.com/wranglezone/stbl/issues/426)).
+- The documentation of
+  [`use_stbl_c()`](https://stbl.wrangle.zone/dev/reference/use_stbl_c.md)
+  now describes every routine of the stbl C API
+  ([\#457](https://github.com/wranglezone/stbl/issues/457)).
+- [`expect_pkg_error_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_error_snapshot.md),
+  [`expect_pkg_message_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_message_snapshot.md),
+  and
+  [`expect_pkg_warning_snapshot()`](https://stbl.wrangle.zone/dev/reference/expect_pkg_warning_snapshot.md)
+  now document that they evaluate `object` twice. If you use these
+  expectations, avoid side effects in `object` or make such side effects
+  the same whether `object` runs once or twice
+  ([\#468](https://github.com/wranglezone/stbl/issues/468)).
 
 ### Deprecations
 
